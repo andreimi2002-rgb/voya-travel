@@ -1,0 +1,10 @@
+---
+/** Logo textual minimalist: „VOYA” în serif, „Travel” discret, separate de un punct mediteranean. */
+type Props = { tone?: 'dark' | 'light'; href?: string };
+const { tone = 'dark', href = '/' } = Astro.props;
+---
+<a class={`logo logo--${tone}`} href={href} aria-label="VOYA Travel — pagina principală">
+  <span class="logo__word" aria-hidden="true">VOYA</span>
+  <span class="logo__dot" aria-hidden="true"></span>
+  <span class="logo__sub" aria-hidden="true">Travel</span>
+</a>

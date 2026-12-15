@@ -1,0 +1,36 @@
+{
+  "meta": { "supplierId": "demo-voya", "note": "Fixture de test — entități fictive, nu sunt date reale." },
+  "suppliers": [
+    { "id": "demo-voya", "name": "Furnizor demonstrativ", "active": true, "defaultCommission": { "type": "percent", "value": 8 } }
+  ],
+  "destinations": [
+    { "id": "dest-exemplu", "name": "Stațiunea Exemplu", "country": "Țara Exemplu", "media": [] }
+  ],
+  "hotels": [
+    {
+      "id": "hotel-exemplu", "name": "Hotel Exemplu (fictiv)", "destinationId": "dest-exemplu", "stars": 4, "facilities": ["Piscină"],
+      "media": [
+        {
+          "id": "img-1", "url": "/media/exemplu.jpg", "alt": "Fațada unui hotel fictiv",
+          "credit": { "author": "Autor exemplu", "source": "Sursă exemplu", "sourceUrl": "https://example.org", "license": "CC0", "verifiedAt": "2026-12-15" }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-exemplu", "source": { "externalId": "EX-1" }, "productType": "sejur", "title": "Sejur demonstrativ", "destinationIds": ["dest-exemplu"],
+      "hotelIds": ["hotel-exemplu"], "nights": 7, "transport": "avion", "mealPlan": "all-inclusive",
+      "inclusions": ["Zbor", "Cazare"], "exclusions": ["Asigurare"], "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "off-exemplu", "packageId": "pkg-exemplu", "source": { "externalId": "EX-1-0710" },
+      "departureDate": "2027-07-10", "returnDate": "2027-07-17", "departureCity": "București",
+      "occupancy": { "adults": 2, "childrenAges": [] },
+      "price": { "amount": 1000, "currency": "EUR", "basis": "per-person", "taxesIncluded": true },
+      "availability": "confirmed", "verifiedAt": "2026-12-15T08:00:00Z", "expiresAt": "2026-12-31T23:59:59Z"
+    }
+  ]
+}
