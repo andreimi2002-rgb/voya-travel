@@ -1,4 +1,4 @@
-# VOYA Travel — 0.2.2 (prototip privat)
+# VOYA Travel — 0.2.3 (prototip privat)
 
 > **Lumea te așteaptă.**
 
@@ -25,6 +25,11 @@ npm.cmd run dev        # http://localhost:4321
 npm.cmd run build      # astro check + verificare catalog + build static în dist/
 npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 ```
+
+## Ce conține 0.2.3
+
+- Căutare și filtre în catalog, cu filtrele salvate în adresa paginii. Configuratorul de pe prima pagină deschide catalogul cu criteriile aplicate ([docs/CATALOG.md](docs/CATALOG.md#căutare-și-filtre-023)).
+- Paleta de culori a siglei pe tot site-ul.
 
 ## Ce conține 0.2.2
 

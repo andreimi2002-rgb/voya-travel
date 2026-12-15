@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.3 — Căutare și filtre (15.12.2026, branch `feat/search-023`, nepublicat)
+
+- **Căutare pe `/pachete/`**, cu filtre după:
+  - destinație (țară, oraș, stațiune sau hotel; fără diacritice și fără majuscule);
+  - tipul vacanței (mai multe deodată);
+  - perioada plecării și durată;
+  - buget de persoană;
+  - regim de masă („cel puțin”);
+  - categoria hotelului;
+  - transport și oraș de plecare.
+- **Sortare** după preț, data plecării și durată. Se afișează 12 rezultate o dată, cu butonul „Arată mai multe”.
+- **Filtrele apar în adresa paginii**, de exemplu `/pachete/?q=grecia&tip=charter&buget=750`. Un link păstrează căutarea. Filtrele active apar ca etichete, fiecare cu buton de eliminare.
+- **Când nu există rezultate**, pagina propune filtrele de eliminat și arată câte oferte ar aduce fiecare.
+- **Configuratorul de pe homepage** este legat de catalog: butonul „Vezi ofertele potrivite” deschide catalogul cu criteriile aplicate.
+  - Bugetul total în lei devine prețul maxim de persoană, în euro, la cursul BNR din 15.12.2026 (1 € = 5,3452 lei, în `src/config/exchange.ts`).
+  - Categoriile fără filtru propriu (exotice, croaziere, early booking, last minute) afișează un mesaj explicativ.
+- **Ofertele expirate** sunt excluse automat, la momentul căutării, nu la build.
+- Pagina funcționează și fără JavaScript: formularul trimite filtrele în adresă, iar pagina arată toate ofertele.
+- **Paleta siglei pe tot site-ul:**
+  - bleumarin `#0f172a`, fundal alb-rece, secțiuni în nuanță de teal, accent portocaliu și text de accent teal;
+  - punctul de revenire la culorile vechi este tag-ul `paleta-veche-0.2.2`;
+  - schimbarea este un commit separat, ușor de anulat.
+- Motor de căutare pur, testabil (`src/catalog/search.ts`), plus 12 teste noi (57 în total).
+
 ## 0.2.2 — Oferte reale observate în piață (15.12.2026, branch `feat/market-offers-022`, nepublicat)
 
 Decizia proprietarului: pachetele demonstrative devin oferte reale, disponibile acum la agenții din România, cu câte o singură plecare. Ele sunt afișate ca research de piață, nu ca oferte VOYA.

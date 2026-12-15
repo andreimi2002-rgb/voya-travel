@@ -28,7 +28,7 @@ Tot site-ul folosește Montserrat, ca sigla (`@fontsource-variable/montserrat`, 
 | Mentă | `#ccfbf1` | `--brand-mint` |
 | Portocaliu (pin) | `#fb923c` | `--brand-orange` |
 
-Culorile sunt măsurate din planșă. Restul site-ului folosește încă paleta din 0.1.0: bleumarin `#11283f`, crem, teracotă. Alinierea întregului site la paleta siglei este o decizie separată.
+Culorile sunt măsurate din planșă. Din 0.2.3, tot site-ul folosește această paletă (tokens în `src/styles/tokens.css`). Ilustrațiile din hero și de pe cardurile de destinații își păstrează culorile până la înlocuirea lor cu fotografii (0.2.5). Paleta veche, din 0.1.0 (bleumarin `#11283f`, crem, teracotă), se poate recupera de la tag-ul `paleta-veche-0.2.2`.
 
 ## Fișiere
 

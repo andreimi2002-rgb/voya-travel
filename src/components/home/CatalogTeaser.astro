@@ -24,7 +24,7 @@ const isDemo = countDemo(catalog) > 0;
       </div>
       <ul class="catalog-teaser__groups">
         {groups.map(g => (
-          <li><a href={`/pachete/#${g.id}`}><span>{g.label}</span><strong>{g.count}</strong></a></li>
+          <li><a href={`/pachete/?tip=${g.id}#rezultate`}><span>{g.label}</span><strong>{g.count}</strong></a></li>
         ))}
       </ul>
     </div>

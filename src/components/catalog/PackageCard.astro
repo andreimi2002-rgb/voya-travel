@@ -9,7 +9,7 @@ const observed = card.observation;
 const credit = card.image?.credit;
 const stars = card.hotel?.stars ? '★'.repeat(card.hotel.stars) : '';
 ---
-<article class="package-card" aria-labelledby={`pkg-${card.id}`}>
+<article class="package-card" aria-labelledby={`pkg-${card.id}`} data-package-id={card.id}>
   <figure class="package-card__media">
     {card.image ? (
       <img src={card.image.url} alt={card.image.alt} width={card.image.width} height={card.image.height}

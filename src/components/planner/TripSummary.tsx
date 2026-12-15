@@ -2,10 +2,10 @@ import type { Ref } from 'react';
 import type { SummaryItem } from '../../domain/trip-request.ts';
 import { Icon } from '../brand/Icon.tsx';
 
-type Props = { items: SummaryItem[]; onEdit: () => void; ref?: Ref<HTMLDivElement> };
+type Props = { items: SummaryItem[]; href: string; onEdit: () => void; ref?: Ref<HTMLDivElement> };
 
-/** Afișează local criteriile validate. Nu transmite date și nu generează pachete. */
-export function TripSummary({ items, onEdit, ref }: Props) {
+/** Afișează local criteriile validate și linkul spre ofertele potrivite din catalog. Nu transmite date. */
+export function TripSummary({ items, href, onEdit, ref }: Props) {
   return (
     <div ref={ref} className="trip-summary" tabIndex={-1} aria-labelledby="rezumat-title">
       <div className="trip-summary__head">
@@ -25,11 +25,13 @@ export function TripSummary({ items, onEdit, ref }: Props) {
       </dl>
       <div className="trip-summary__foot">
         <p>
-          Criteriile sunt afișate doar în browserul tău. Nu au fost transmise, nu am interogat tour-operatori și nu există
-          o rezervare. Bugetul este o limită orientativă, nu un tarif verificat. Căutarea în catalogul partenerilor va fi
-          disponibilă într-o versiune viitoare.
+          Criteriile rămân doar în browserul tău: nu au fost transmise și nu există o rezervare. Bugetul este o limită
+          orientativă, împărțită la numărul de călători; prețurile copiilor nu sunt încă incluse.
         </p>
-        <button type="button" className="button button--ghost" onClick={onEdit}>Modifică criteriile</button>
+        <div className="trip-summary__actions">
+          <a className="button" href={href}>Vezi ofertele potrivite <Icon name="arrow" size={18} /></a>
+          <button type="button" className="button button--ghost" onClick={onEdit}>Modifică criteriile</button>
+        </div>
       </div>
     </div>
   );

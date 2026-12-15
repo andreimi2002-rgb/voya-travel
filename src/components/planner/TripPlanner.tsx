@@ -15,6 +15,7 @@ import { onPreset } from '../../lib/preset-bus.ts';
 import { Icon } from '../brand/Icon.tsx';
 import { Stepper } from './Stepper.tsx';
 import { TripSummary } from './TripSummary.tsx';
+import { queryFromTripRequest, searchHref } from '../../catalog/search.ts';
 
 const fieldId = (f: TripField) => `trip-${f}`;
 const errorId = (f: TripField) => `trip-${f}-error`;
@@ -49,8 +50,8 @@ export function TripPlanner() {
   }), []);
   const [attempted, setAttempted] = useState(false);
   // Rezumatul este legat de cererea exactă validată; orice modificare ulterioară îl ascunde.
-  const [result, setResult] = useState<{ source: TripRequest; items: SummaryItem[] } | null>(null);
-  const visibleResult = result && result.source === request ? result.items : null;
+  const [result, setResult] = useState<{ source: TripRequest; items: SummaryItem[]; href: string } | null>(null);
+  const visibleResult = result && result.source === request ? result : null;
   const summaryRef = useRef<HTMLDivElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
@@ -72,7 +73,7 @@ export function TripPlanner() {
     }
     const clean = normalizeTripRequest(request);
     onChange(clean);
-    setResult({ source: clean, items: summarizeTripRequest(clean) });
+    setResult({ source: clean, items: summarizeTripRequest(clean), href: searchHref(queryFromTripRequest(clean)) });
     requestAnimationFrame(() => summaryRef.current?.focus());
   }
 
@@ -278,7 +279,7 @@ export function TripPlanner() {
             </div>
           </form>
 
-          {visibleResult && <TripSummary ref={summaryRef} items={visibleResult} onEdit={() => document.getElementById(fieldId('vacationType'))?.focus()} />}
+          {visibleResult && <TripSummary ref={summaryRef} items={visibleResult.items} href={visibleResult.href} onEdit={() => document.getElementById(fieldId('vacationType'))?.focus()} />}
         </div>
       </div>
     </section>

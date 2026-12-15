@@ -280,3 +280,4 @@
   .planner__actions .button { flex: 1 1 100%; }
   .planner__actions p { margin-right: 0; }
 }
+.trip-summary__actions { display: flex; flex-wrap: wrap; gap: 12px; }

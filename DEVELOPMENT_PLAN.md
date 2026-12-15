@@ -48,7 +48,8 @@ Ce conține:
 
 Reverificarea se face manual, la cerere, prin `scripts/demo/packages.ts` și `generate-catalog.ts`. Lista ofertelor: docs/MARKET_OFFERS.md.
 
-## 0.2.3 — Motor de căutare și filtre avansate
+## 0.2.3 — Motor de căutare și filtre avansate (branch `feat/search-023`)
+Realizat. Include și paleta siglei pe tot site-ul (punct de revenire: tag-ul `paleta-veche-0.2.2`). Detalii în docs/CATALOG.md.
 Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
 
 ## 0.2.4 — Pagini individuale de hotel

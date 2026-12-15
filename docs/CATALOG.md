@@ -87,7 +87,45 @@ node --experimental-strip-types scripts/demo/fetch-media.ts       # descarcă fo
 node --experimental-strip-types scripts/demo/generate-catalog.ts  # scrie catalog-data/demo/piata-*.json și docs/MARKET_OFFERS.md
 ```
 
+## Căutare și filtre (0.2.3)
+
+Codul este în `src/catalog/search.ts`, ca logică pură. La build, pagina `/pachete/` primește un index cu datele publice ale ofertelor. În browser, `src/scripts/catalog-search.ts` filtrează și reordonează cardurile deja randate. Nu există cereri în rețea și nu se salvează nimic.
+
+- **Filtre și parametrii lor în adresă:**
+
+  | Parametru | Filtru |
+  |---|---|
+  | `q` | destinație |
+  | `tip` | grupe (listă) |
+  | `de-la`, `pana-la` | fereastra datelor de plecare |
+  | `nopti` | 1-3, 4-6, 7-9, 10+ |
+  | `buget` | € de persoană |
+  | `masa` | regim de masă, „cel puțin” |
+  | `stele` | categoria hotelului |
+  | `transport` | transport |
+  | `plecare` | oraș de plecare |
+  | `sortare` | ordinea rezultatelor |
+  | `categorie` | numai pentru mesaj |
+
+  Valorile necunoscute sunt ignorate.
+- **Bugetul** se compară cu un preț estimat de persoană, în euro:
+  - prețul total se împarte la numărul de adulți din ofertă;
+  - prețul în lei se convertește la cursul din `src/config/exchange.ts` (BNR, actualizat manual).
+  - Prețurile afișate rămân cele din ofertă. Copiii nu sunt încă incluși în calcul.
+- **Expirarea:** ofertele expirate sunt excluse la momentul căutării, în browser. Un build nou nu este necesar.
+- **Cazuri speciale:**
+  - Ofertele fără transport inclus se potrivesc oricărui oraș de plecare.
+  - Regimul de masă „conform ofertei” și pachetele fără hotel nominalizat nu trec de filtrele de masă, respectiv de stele, pentru că valoarea lor nu e cunoscută.
+- **Configurator → căutare** (`queryFromTripRequest`):
+  - tipul vacanței devine grupă (sejur = charter + cazare; România = destinația „România”);
+  - data, cu flexibilitatea, devine o fereastră de plecare;
+  - durata devine un interval de nopți;
+  - bugetul total în lei, împărțit la călători, devine euro de persoană;
+  - „Mașina proprie” devine „Transport propriu”;
+  - „Alt oraș” și „Tren” nu filtrează.
+- Când nu există rezultate, `relaxations` propune filtrele de eliminat, cu numărul de oferte pentru fiecare.
+- Același motor va funcționa pe pachetele comerciale, fără modificări: citește numai modelul universal.
+
 ## Ce urmează
 
-- 0.2.3: căutare și filtre peste acest model, pornind de la criteriile configuratorului.
 - 0.2.4: pagini de hotel generate static de Astro.
