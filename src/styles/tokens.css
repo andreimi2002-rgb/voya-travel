@@ -28,8 +28,9 @@
   --c-error-bg: #fbeee9;
 
   /* Tipografie */
-  --f-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --f-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Montserrat — același font ca sigla (titluri ExtraBold/Bold, text Regular/Medium) */
+  --f-display: 'Montserrat Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body: 'Montserrat Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Spațiere și formă */
   --shell: 1200px;

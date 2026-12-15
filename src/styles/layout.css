@@ -125,8 +125,8 @@
     display: block;
     padding: 14px 0;
     font-family: var(--f-display);
-    font-size: 1.4rem;
-    font-weight: 400;
+    font-size: 1.25rem;
+    font-weight: 600;
     border-bottom: 1px solid var(--c-line);
   }
   .site-nav ul a::after { display: none; }
@@ -170,8 +170,8 @@
 .site-footer__brand p { max-width: 340px; margin-top: 14px; }
 .site-footer__slogan {
   font-family: var(--f-display);
-  font-style: italic;
-  font-size: 1.35rem;
+  font-weight: 500;
+  font-size: 1.2rem;
   color: var(--c-paper);
 }
 .site-footer h2 {
@@ -214,5 +214,5 @@
 .site-header.is-open .menu-toggle__icon--close { display: inline-flex; }
 
 /* Pagina 404 */
-.not-found h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 340; margin-bottom: 20px; }
+.not-found h1 { font-size: clamp(2.2rem, 5.4vw, 4rem); font-weight: 800; margin-bottom: 20px; }
 .not-found p:not(.eyebrow) { max-width: 520px; color: var(--c-muted); margin-bottom: 32px; }

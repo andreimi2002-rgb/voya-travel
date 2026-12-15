@@ -11,7 +11,7 @@ body {
   margin: 0;
   font-family: var(--f-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--c-text);
   background: var(--c-paper);
   font-synthesis: none;
@@ -22,17 +22,18 @@ body {
 
 h1, h2, h3 {
   font-family: var(--f-display);
-  font-weight: 380;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin: 0;
   color: var(--c-navy);
   text-wrap: balance;
 }
 
-h2 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); }
-h3 { font-size: 1.35rem; font-weight: 450; }
-h2 em, h1 em { font-style: italic; font-weight: 340; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+/* accentul din titluri imită „travel” din siglă: teal, mai subțire, fără italic */
+h2 em, h1 em { font-style: normal; font-weight: 500; color: var(--brand-teal); }
 
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }

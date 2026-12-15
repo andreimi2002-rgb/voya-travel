@@ -39,7 +39,7 @@ npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 
 ## Ce conține 0.1.0
 
-- Identitate vizuală: albastru marin, alb cald, crem, accente mediteraneene; Fraunces + Inter găzduite local; logo textual (înlocuit în 0.2.2 de sigla oficială, vezi [docs/BRAND.md](docs/BRAND.md)).
+- Identitate vizuală: albastru marin, alb cald, crem, accente mediteraneene; Fraunces + Inter găzduite local; logo textual (în 0.2.2 înlocuite de sigla oficială și fontul Montserrat, vezi [docs/BRAND.md](docs/BRAND.md)).
 - Homepage: header cu meniu mobil, hero, configurator de vacanțe, 8 categorii, destinații populare (inspirație, nu oferte), conceptul VOYA, consultanță personalizată (în curând), footer.
 - Configurator: tip vacanță, țară, destinație, oraș de plecare, perioadă, flexibilitate, adulți, copii cu vârste, durată, buget în lei, transport, masă, categoria hotelului; validare și rezumat afișat **doar local**.
 - Fără apeluri API, date de furnizor, costuri externe, cookie-uri sau stocare de date.

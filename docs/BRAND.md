@@ -9,6 +9,14 @@ Sigla oficială a fost primită de la proprietar pe 15.12.2026, ca planșă de b
 - „travel”: Montserrat Medium (500);
 - sloganul: „Lumea te așteaptă”.
 
+## Tipografia site-ului
+
+Tot site-ul folosește Montserrat, ca sigla (`@fontsource-variable/montserrat`, găzduit local, cu diacritice românești):
+- titlurile mari sunt ExtraBold (800), cu litere apropiate, ca „voya”;
+- celelalte titluri sunt Bold (700);
+- textul este Regular sau Medium;
+- accentele din titluri (`<em>`) sunt teal, Medium, fără italic, ca „travel”.
+
 ## Culori
 
 | Rol | Culoare | Token CSS |

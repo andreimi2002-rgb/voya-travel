@@ -22,6 +22,10 @@ Decizia proprietarului: pachetele demonstrative devin oferte reale, disponibile 
   - Favicon nou, varianta simplificată; iconițe PNG noi (32 px și apple-touch); avatar pentru rețele sociale.
   - Fișiere de brand în `public/brand/`, culorile siglei ca tokens `--brand-*`.
   - Detalii: [docs/BRAND.md](docs/BRAND.md).
+- **Tipografie unificată cu sigla:**
+  - Tot site-ul folosește acum Montserrat, găzduit local (SIL OFL 1.1), în locul fonturilor Fraunces și Inter.
+  - Titlurile sunt ExtraBold/Bold, cu litere apropiate.
+  - Accentele din titluri sunt în teal, fără italic, ca „travel” din siglă.
 
 ## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
 
