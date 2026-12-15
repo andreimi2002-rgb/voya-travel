@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0 — Motor universal de pachete turistice (15.12.2026, branch `feat/catalog-engine-020`, nepublicat)
+
+### Framework
+- Migrare de la Vite SPA la **Astro 7** (output static, fără adaptor Netlify) cu `@astrojs/react`. Doar configuratorul rămâne componentă React interactivă; restul paginii este HTML static.
+- Componente statice rescrise în `.astro` (header, footer, hero, categorii, destinații, concept, consultanță); meniul mobil și animațiile folosesc scripturi mici, fără React.
+- Pagină 404; eliminat redirect-ul global de tip SPA din `netlify.toml`; Node 24 pe Netlify.
+- `npm run build` = `astro check` + verificarea catalogului + `astro build`.
+
+### Motorul de pachete (`src/catalog/`)
+- Model universal: furnizor, destinație, hotel, pachet (stabil) și ofertă (volatilă: dată, preț, disponibilitate, verificare, expirare), cu marcaj `demo`/`commercial` și sursă (furnizor, cod extern, canal).
+- Adaptoare JSON (format universal), CSV (tarife, mapare de coloane, formate românești) și manual; contract comun pentru XML/API.
+- Validare de integritate, normalizare (masă, transport, monedă, numere, date), actualizarea tarifelor cu deduplicare, starea ofertelor (disponibilă / neverificată / la cerere / epuizată / expirată), comisioane interne excluse din datele publice.
+- Separarea mediilor Development / Deploy Preview / Production, cu detectare fail-safe; `scripts/verify-catalog.ts` oprește build-ul de producție dacă găsește date demo.
+- `catalog-data/demo` și `catalog-data/commercial` (goale; catalogul demo vine în 0.2.1).
+
+### Teste și documentație
+- 36 de teste (14 noi pentru catalog, inclusiv garda de producție rulată ca proces separat).
+- `docs/CATALOG.md` nou; actualizate `docs/ARCHITECTURE.md`, `README.md`, `AGENTS.md`, `DEVELOPMENT_PLAN.md` (Astro; catalog demo de 40 de pachete: 10 sejururi charter, 10 circuite, 10 city break-uri, 10 cazări individuale în RO/BG/GR).
+- `npm audit`: 4 vulnerabilități moderate în `css-what` (dependență de build a Astro, prin `svgo`); afectează doar procesarea SVG-urilor proprii la build. Singura remediere oferită este revenirea la Astro 5, deci nu s-a aplicat.
+
 ## 0.1.0 — Fundație și identitate vizuală (15.12.2026, branch `feat/foundation-010`, nepublicat)
 
 ### Identitate vizuală

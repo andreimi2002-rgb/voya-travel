@@ -206,3 +206,13 @@
 @media (max-width: 520px) {
   .site-footer__top { grid-template-columns: 1fr; }
 }
+
+/* Iconițele butonului de meniu (Astro, fără React) */
+.menu-toggle__icon { display: inline-flex; }
+.menu-toggle__icon--close,
+.site-header.is-open .menu-toggle__icon--open { display: none; }
+.site-header.is-open .menu-toggle__icon--close { display: inline-flex; }
+
+/* Pagina 404 */
+.not-found h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 340; margin-bottom: 20px; }
+.not-found p:not(.eyebrow) { max-width: 520px; color: var(--c-muted); margin-bottom: 32px; }

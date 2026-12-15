@@ -6,7 +6,7 @@
 # Bariera 2: chiar dacă `ignore` ar fi ocolit (ex. primul deploy după conectare sau
 #   „Trigger deploy” din interfață), comenzile de mai jos eșuează intenționat în
 #   production și branch-deploy, deci nu se publică nimic.
-# Configurația este standard (build static Vite în dist/), fără funcții, Edge sau
+# Configurația este standard (build static Astro în dist/), fără funcții, Edge sau
 # alte servicii proprietare, pentru a permite migrarea ușoară la alt furnizor.
 
 [build]
@@ -15,7 +15,7 @@
   ignore = "if [ \"$CONTEXT\" = \"deploy-preview\" ]; then exit 1; else exit 0; fi"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 [context.deploy-preview]
   command = "npm run build"
@@ -37,7 +37,5 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Fără redirect global: Astro generează câte un fișier HTML pe pagină, iar dist/404.html
+# este servit automat pentru adrese inexistente.

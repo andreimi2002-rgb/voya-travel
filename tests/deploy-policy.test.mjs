@@ -49,7 +49,7 @@ test('producția și branch deploy au o a doua barieră care eșuează intențio
 
 test('preview-urile nu sunt indexabile', () => {
   assert.match(toml, /X-Robots-Tag\s*=\s*"noindex/);
-  assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
   const robots = new URL('../public/robots.txt', import.meta.url);
   assert.ok(existsSync(robots));
   assert.match(readFileSync(robots, 'utf8'), /Disallow: \//);

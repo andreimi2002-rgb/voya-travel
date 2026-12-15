@@ -1,4 +1,4 @@
-# VOYA Travel — 0.1.0 (prototip privat)
+# VOYA Travel — 0.2.0 (prototip privat)
 
 > **Lumea te așteaptă.**
 
@@ -16,15 +16,20 @@ Flux: VS Code → localhost → commit pe branch dedicat → push → Pull Reque
 
 ## Pornire locală (Windows / VS Code)
 
-Necesită Node.js 22.13+ (seria 22) sau 24+. În PowerShell folosește `npm.cmd`:
+Necesită Node.js 22.23.4+ (seria 22) sau 24+ (cerință Astro 7). În PowerShell folosește `npm.cmd`:
 
 ```powershell
 npm.cmd install
 npm.cmd test
-npm.cmd run dev        # http://localhost:5173
-npm.cmd run build      # verificare TypeScript + build în dist/
-npm.cmd run preview    # servește dist/ local
+npm.cmd run dev        # http://localhost:4321
+npm.cmd run build      # astro check + verificare catalog + build static în dist/
+npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 ```
+
+## Ce conține 0.2.0
+
+- Site migrat pe **Astro** (HTML static, React doar pentru configurator), aspect și funcționalitate identice cu 0.1.0.
+- **Motorul universal de pachete** (`src/catalog/`): model independent de furnizor, adaptoare JSON/CSV/manual, validare, actualizarea tarifelor, expirare, comisioane interne, separarea mediilor și blocarea datelor demo în producție. Detalii: [docs/CATALOG.md](docs/CATALOG.md).
 
 ## Ce conține 0.1.0
 
@@ -38,5 +43,5 @@ Detalii tehnice: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Plan: [DEVELOPMEN
 
 ## Teste
 
-`npm.cmd test` rulează testele `node:test` pentru validarea configuratorului, formatare și politica de deployment
+`npm.cmd test` rulează testele `node:test` pentru configurator, motorul de pachete, formatare și politica de deployment
 (execută local comanda `ignore` din `netlify.toml` pentru fiecare context, fără a contacta Netlify).

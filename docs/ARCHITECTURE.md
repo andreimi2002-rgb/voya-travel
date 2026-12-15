@@ -1,28 +1,38 @@
-# Arhitectură — VOYA Travel 0.1.0
+# Arhitectură — VOYA Travel 0.2.0
 
-Aplicație React 19 + TypeScript (strict) + Vite 7, build static în `dist/`, portabil pe orice furnizor de hosting
-(Netlify, Cloudflare Pages, Vercel, un server nginx etc.). Nu există backend, API-uri externe sau colectare de date.
+Site **Astro 7** (output static în `dist/`) + **React 19** numai pentru componentele interactive („islands”) + TypeScript strict.
+Portabil pe orice furnizor de hosting static (Netlify, Cloudflare Pages, Vercel, nginx etc.), fără adaptor sau servicii Netlify.
+Nu există backend, API-uri externe sau colectare de date.
 
 ## Structură
 
 ```
 src/
+  pages/        index.astro, 404.astro — fiecare pagină devine un fișier HTML la build
+  layouts/      BaseLayout.astro — <head>, noindex, fonturi, header, footer, animații la derulare
+  components/
+    brand/      Logo.astro, Icon.tsx (SVG inline, randat static și în React)
+    layout/     Header.astro (+ banner preview, meniu mobil cu script mic), Footer.astro
+    home/       Hero, Categories, Destinations, Concept, Consultancy, SectionHeading (.astro, fără JS)
+    planner/    TripPlanner.tsx (island React, client:load), Stepper, TripSummary
+  catalog/      motorul universal de pachete — vezi docs/CATALOG.md
   config/       site.ts — nume, slogan, versiune, navigare
   data/         conținut static: categorii, destinații, opțiuni configurator
-  domain/       logică pură, fără React: trip-request.ts (model, validare, rezumat)
-  lib/          utilitare: date calendaristice, formatare lei, plural românesc
-  hooks/        useReveal — animații discrete la derulare
-  components/
-    brand/      Logo, Icon (SVG inline)
-    layout/     Header (+ banner preview), Footer
-    home/       Hero, Categories, Destinations, Concept, Consultancy, SectionHeading
-    planner/    TripPlanner, Stepper, TripSummary
+  domain/       trip-request.ts — criteriile configuratorului (model, validare, rezumat)
+  lib/          date calendaristice, formatare lei, plural românesc, preset-bus (secțiuni statice → configurator)
+  scripts/      scripturi mici de pagină (navigare către configurator)
   styles/       tokens.css (culori, tipografie), base, layout, home, planner
-tests/          node:test — domeniu și politica de deployment
+catalog-data/   demo/ și commercial/ — fișierele de catalog (originea = folderul)
+scripts/        verify-catalog.ts — validare + gardă „fără date demo în producție”, rulată la build
+tests/          node:test — configurator, catalog, politica de deployment
 ```
 
-Regula de dependență: `components → domain/data/lib → (nimic)`. `domain/` și `lib/` nu importă React, deci pot fi
-testate direct cu Node și refolosite de module viitoare (inclusiv pe server).
+Regula de dependență: `pages/components → catalog/domain/data/lib → (nimic)`. `catalog/`, `domain/` și `lib/` nu importă
+React sau Astro, deci sunt testate direct cu Node și refolosite la build, în paginile viitoare și pe server.
+`catalog/load-files.ts` folosește `node:fs` și se importă numai la build, niciodată în browser.
+
+Comunicarea dintre secțiunile statice (categorii, destinații) și configurator trece prin `lib/preset-bus.ts`.
+O preselecție făcută înainte ca React să se încarce este păstrată și aplicată la montare.
 
 ## Identitate vizuală
 
@@ -48,11 +58,11 @@ rezumat focusat după validare, anunțuri `aria-live` la preselecții, contrast 
 
 | Modul | Punct de pornire |
 |---|---|
-| Catalog de pachete | `TripRequest` devine criteriul de filtrare; `data/planner-options.ts` are valori stabile (id) pentru mapare. Model separat pachet / hotel / destinație / plecare / furnizor (vezi DEVELOPMENT_PLAN 0.2.0). |
-| Integrări tour-operatori (API/XML/JSON/CSV) | Un strat `src/integrations/<furnizor>/` cu adaptoare care normalizează datele în modelul de catalog; rulare pe server, nu în browser (chei API). |
+| Catalog de pachete | **Implementat în 0.2.0** (`src/catalog/`, vezi docs/CATALOG.md). `TripRequest` devine criteriul de filtrare în 0.2.2. |
+| Integrări tour-operatori (API/XML/JSON/CSV) | Contractul `SourceAdapter` și adaptoarele JSON, CSV și manual există (`src/catalog/adapters/`). XML/API se adaugă per furnizor, rulate la build sau pe server, niciodată în browser (chei API). |
 | Panou de administrare | Aplicație sau rută separată, cu autentificare, înainte de orice date personale reale. |
 | VOYA Offer Studio | Consumă `TripRequest` + pachete din catalog; reutilizează `domain/` și `lib/`. |
 | CRM | Solicitările pornesc din rezumatul configuratorului, după definirea bazei legale GDPR. |
 | Motor de rezervări | Numai după contracte, verificare preț/disponibilitate în timp real și formalități juridice. |
 
-Odată cu primul modul cu mai multe pagini se recomandă introducerea unui router (ex. React Router) și separarea pe `src/features/<modul>/`.
+Rutarea este dată de `src/pages/` (Astro). Paginile de hotel și ofertă (0.2.3) se vor genera static din catalog.

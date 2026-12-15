@@ -1,0 +1,37 @@
+---
+import { destinations } from '../../data/destinations.ts';
+import { Icon } from '../brand/Icon.tsx';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section section--tinted" id="destinatii" aria-labelledby="destinatii-title">
+  <div class="shell">
+    <SectionHeading id="destinatii-title" eyebrow="Destinații populare" title="Unde te poartă gândul?"
+      lead="Câteva dintre destinațiile pe care turiștii din România le aleg des. Sunt idei de inspirație — nu oferte și nu indică disponibilitate." />
+    <ul class="destination-grid" data-reveal>
+      {destinations.map((d, i) => (
+        <li>
+          <button type="button" class={`destination-card destination-card--${d.tone}`} data-preset-country={d.country}
+            aria-label={`${d.country}: ${d.description} Adaugă în configurator.`}>
+            <span class="destination-card__art" aria-hidden="true"><span></span></span>
+            <span class="destination-card__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="destination-card__name">{d.country}</span>
+            <span class="destination-card__desc">{d.description}</span>
+            <span class="destination-card__tags" aria-hidden="true">{d.highlights.join(' · ')}</span>
+            <span class="destination-card__cta" aria-hidden="true">Planifică <Icon name="arrow" size={15} /></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { goToPlanner } from '../../scripts/planner-nav.ts';
+  import { sendPreset } from '../../lib/preset-bus.ts';
+  document.querySelectorAll<HTMLButtonElement>('[data-preset-country]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sendPreset({ country: btn.dataset.presetCountry ?? '' });
+      goToPlanner('trip-country');
+    });
+  });
+</script>

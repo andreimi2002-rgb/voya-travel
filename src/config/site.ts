@@ -5,7 +5,7 @@
 export const site = {
   name: 'VOYA Travel',
   slogan: 'Lumea te așteaptă.',
-  version: '0.1.0',
+  version: '0.2.0',
   stage: 'Preview privat',
   locale: 'ro-RO',
   currency: 'RON',

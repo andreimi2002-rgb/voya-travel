@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode, SubmitEvent } from 'react';
 import { categories } from '../../data/categories.ts';
 import {
   countrySuggestions, departureCities, flexibilityOptions, hotelCategoryOptions, limits, mealPlanOptions, transportOptions,
@@ -11,16 +11,10 @@ import {
 import type { SummaryItem, TripErrors, TripField, TripRequest } from '../../domain/trip-request.ts';
 import { addDays, daysBetween, todayIso } from '../../lib/dates.ts';
 import { formatLei } from '../../lib/format.ts';
+import { onPreset } from '../../lib/preset-bus.ts';
 import { Icon } from '../brand/Icon.tsx';
 import { Stepper } from './Stepper.tsx';
 import { TripSummary } from './TripSummary.tsx';
-
-type Props = {
-  request: TripRequest;
-  onChange: (next: TripRequest) => void;
-  /** Mesaj anunțat după o preselecție din categorii sau destinații. */
-  notice: string;
-};
 
 const fieldId = (f: TripField) => `trip-${f}`;
 const errorId = (f: TripField) => `trip-${f}-error`;
@@ -41,8 +35,18 @@ function syncNights(r: TripRequest): TripRequest {
   return span !== null && span >= limits.nights.min && span <= limits.nights.max ? { ...r, nights: span } : r;
 }
 
-export function TripPlanner({ request, onChange, notice }: Props) {
+/** Configuratorul de vacanțe — singura componentă interactivă React a paginii (Astro island). */
+export function TripPlanner() {
   const today = useMemo(() => todayIso(), []);
+  const [request, onChange] = useState<TripRequest>(initialTripRequest);
+  // Mesaj anunțat (aria-live) după o preselecție din categorii sau destinații.
+  const [notice, setNotice] = useState('');
+
+  useEffect(() => onPreset(preset => {
+    onChange(r => ({ ...r, ...preset }));
+    if (preset.vacationType) setNotice(`Am preselectat tipul de vacanță: ${categories.find(c => c.id === preset.vacationType)?.label}.`);
+    else if (preset.country) setNotice(`Am preselectat țara: ${preset.country}.`);
+  }), []);
   const [attempted, setAttempted] = useState(false);
   // Rezumatul este legat de cererea exactă validată; orice modificare ulterioară îl ascunde.
   const [result, setResult] = useState<{ source: TripRequest; items: SummaryItem[] } | null>(null);
@@ -57,7 +61,7 @@ export function TripPlanner({ request, onChange, notice }: Props) {
     onChange(syncNights({ ...request, ...patch }));
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  function submit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setAttempted(true);
     const issues = validateTripRequest(request, today);

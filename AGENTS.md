@@ -12,8 +12,8 @@ până la aprobarea explicită a lansării comerciale de către proprietar.
 
 ## 2. Reguli obligatorii de dezvoltare
 
-- Lucrează într-un branch dedicat (pentru 0.1.0: `feat/foundation-010`). Nu face merge automat în `main`.
-- Păstrează React, TypeScript și Vite. Păstrează componentele care funcționează; nu reconstrui inutil.
+- Lucrează într-un branch dedicat (0.1.0: `feat/foundation-010`, 0.2.0: `feat/catalog-engine-020`). Nu face merge automat în `main`.
+- Stack: Astro (output static) + React pentru componentele interactive + TypeScript strict (decizie 15.12.2026; în 0.1.0: React + Vite). Păstrează componentele care funcționează; nu reconstrui inutil.
 - Nu utiliza Netlify Agent Runner.
 - Nu activa servicii sau API-uri plătite și nu crea conturi fără aprobare.
 - Nu introduce chei API, secrete sau date personale în repository, loguri sau Git.
@@ -28,14 +28,14 @@ până la aprobarea explicită a lansării comerciale de către proprietar.
 
 Cerințe pentru etapele următoare (detalii în [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)); nu se implementează înainte de versiunea respectivă.
 
-- În perioada de dezvoltare se folosește un catalog de aproximativ 100 de pachete turistice demonstrative, distribuite între destinații și categorii diverse.
+- În perioada de dezvoltare se folosește un catalog de 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia.
 - Se pot folosi hoteluri și destinații reale, cu informații documentate și fotografii autorizate, dar tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca date de test. Aceasta este singura excepție de la regula „nu inventa prețuri sau oferte” și se aplică numai datelor marcate ca test.
 - Se construiește un model universal de date pentru produsele turistice, independent de furnizor, care permite integrarea prin API, XML, JSON, CSV și introducere manuală din panoul de administrare.
 - Trecerea de la date demonstrative la pachete comerciale reale trebuie să fie posibilă fără reconstruirea interfeței sau a motorului de căutare.
 - Mediile Development, Deploy Preview și Production sunt strict separate. Datele demonstrative nu trebuie să ajungă niciodată în producție.
 - Arhitectura se pregătește pentru mai mulți tour-operatori, actualizarea tarifelor, verificarea disponibilității, expirarea ofertelor și gestionarea comisioanelor interne.
 - Se menține politica PREVIEW ONLY: fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
-- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog cu 100 de pachete demonstrative · 0.2.2 Motor de căutare și filtre avansate · 0.2.3 Pagini individuale de hotel și ofertă.
+- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog cu 40 de pachete demonstrative · 0.2.2 Motor de căutare și filtre avansate · 0.2.3 Pagini individuale de hotel și ofertă.
 
 ## 3. Politică permanentă de deployment — PREVIEW ONLY
 

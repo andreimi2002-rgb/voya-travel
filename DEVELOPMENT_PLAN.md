@@ -19,7 +19,7 @@ Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și D
 
 Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implementare în 0.1.0.
 
-- **Catalog demonstrativ:** în perioada de dezvoltare folosim un catalog de aproximativ 100 de pachete turistice demonstrative, distribuite între destinații și categorii diverse.
+- **Catalog demonstrativ:** în perioada de dezvoltare folosim un catalog de 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia.
 - **Date reale vs. date de test:** putem folosi hoteluri și destinații reale, cu informații documentate (sursă, dată a verificării) și fotografii autorizate. Tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca **date de test**, atât în date, cât și vizibil în interfață.
 - **Model universal de produs turistic:** independent de furnizor, cu import prin API, XML, JSON, CSV și introducere manuală din panoul de administrare; fiecare sursă trece printr-un adaptor care normalizează datele în același model.
 - **Fără reconstruire la trecerea în comercial:** interfața și motorul de căutare consumă exclusiv modelul universal, deci înlocuirea datelor demonstrative cu pachete comerciale reale nu necesită rescrierea lor.
@@ -32,8 +32,8 @@ Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implem
 
 Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
 
-## 0.2.1 — Catalog cu 100 de pachete demonstrative
-Aproximativ 100 de pachete distribuite pe cele 8 categorii și pe destinații diverse. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
+## 0.2.1 — Catalog cu 40 de pachete demonstrative
+40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia. Cazările individuale folosesc transportul `fara-transport` din model. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
 
 ## 0.2.2 — Motor de căutare și filtre avansate
 Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
