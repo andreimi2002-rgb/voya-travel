@@ -1,0 +1,43 @@
+# VOYA Travel — politică PREVIEW ONLY (vezi AGENTS.md).
+# Nu elimina și nu relaxa aceste reguli fără aprobarea explicită a proprietarului.
+#
+# Bariera 1: `ignore` anulează orice build Git automat în afara contextului deploy-preview.
+#   Convenția Netlify: exit 0 = build anulat, exit 1 = build continuă.
+# Bariera 2: chiar dacă `ignore` ar fi ocolit (ex. primul deploy după conectare sau
+#   „Trigger deploy” din interfață), comenzile de mai jos eșuează intenționat în
+#   production și branch-deploy, deci nu se publică nimic.
+# Configurația este standard (build static Vite în dist/), fără funcții, Edge sau
+# alte servicii proprietare, pentru a permite migrarea ușoară la alt furnizor.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  ignore = "if [ \"$CONTEXT\" = \"deploy-preview\" ]; then exit 1; else exit 0; fi"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[context.deploy-preview]
+  command = "npm run build"
+
+[context.production]
+  command = "echo 'VOYA: build-urile de productie sunt blocate pana la aprobarea proprietarului.' && exit 1"
+
+[context.branch-deploy]
+  command = "echo 'VOYA: branch deploy dezactivat; se folosesc doar Deploy Previews.' && exit 1"
+
+# Preview-urile nu trebuie indexate. `noindex` NU înlocuiește protecția accesului
+# (Password / Netlify Visitor Access), care se configurează din interfața Netlify.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
