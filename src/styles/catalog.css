@@ -1,0 +1,302 @@
+/* Catalog de pachete (0.2.1) */
+
+/* Etichetă „date de test” — vizibilă, dar sobră */
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff3d6;
+  border: 1px solid #e3c27a;
+  color: #6b4a07;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.demo-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c98a0b; }
+.demo-badge--overlay { position: absolute; top: 12px; left: 12px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); }
+
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 16px 20px;
+  border: 1px solid #ecd49c;
+  border-radius: var(--radius-m);
+  background: #fffaf0;
+  max-width: 860px;
+}
+.demo-notice p { font-size: 0.92rem; color: #5a4a2a; }
+.demo-notice strong { color: #3f330f; font-weight: 600; }
+
+/* Antet pagină */
+.catalog-hero { padding-block: clamp(40px, 6vw, 72px) 8px; }
+.catalog-hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); font-weight: 800; letter-spacing: -0.04em; }
+.catalog-hero h1 em { color: var(--brand-teal); font-weight: 500; }
+.catalog-hero__lead { max-width: 620px; margin-top: 18px; color: var(--c-muted); font-size: 1.05rem; }
+
+.catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--c-line);
+}
+.catalog-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--c-navy);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.catalog-tabs a:hover { background: var(--c-cream); border-color: var(--c-navy); }
+.catalog-tabs span {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--c-cream);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.catalog-group { padding-block: clamp(40px, 6vw, 64px); }
+.catalog-group:nth-of-type(odd) { background: var(--c-cream); }
+.catalog-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 28px;
+}
+.catalog-group__head h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.catalog-group__head p { color: var(--c-muted); max-width: 440px; }
+
+/* Grilă și card */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.package-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: #fff;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.package-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+.package-card__media { position: relative; margin: 0; background: var(--c-sand); }
+.package-card__media img,
+.package-card__placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.package-card__placeholder { background: linear-gradient(160deg, var(--c-sand), var(--c-cream)); }
+.package-card__media figcaption {
+  padding: 6px 14px;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--c-muted);
+  background: var(--c-paper);
+  border-bottom: 1px solid var(--c-line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.package-card__media figcaption a { color: inherit; text-underline-offset: 2px; }
+
+.package-card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.package-card__place {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-terracotta-ink);
+}
+.package-card h3 { margin-top: 6px; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+.package-card__route { margin-top: 6px; font-size: 0.85rem; color: var(--c-muted); }
+.package-card__hotel { margin-top: 10px; font-size: 0.9rem; color: var(--c-text); }
+.stars { color: #c98a0b; letter-spacing: 1px; font-size: 0.8rem; margin-left: 2px; }
+.package-card__area {
+  color: var(--c-muted);
+  font-weight: 400;
+}
+.package-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--c-navy);
+}
+.package-card__facts li { display: inline-flex; align-items: center; gap: 6px; }
+.package-card__facts svg { color: var(--c-terracotta); }
+.package-card__departures { margin-top: 12px; font-size: 0.82rem; color: var(--c-muted); }
+
+.package-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-line);
+}
+.package-card__body > :last-child { margin-top: auto; }
+.package-card__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 0.82rem; color: var(--c-muted); }
+.package-card__price strong { font-family: var(--f-display); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: var(--c-navy); }
+.package-card__price em { flex-basis: 100%; font-style: normal; font-size: 0.72rem; font-weight: 600; color: #8a5f08; text-transform: uppercase; letter-spacing: 0.08em; }
+.package-card__state {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--c-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--c-navy);
+}
+
+.catalog-empty { max-width: 560px; }
+.catalog-empty h2 { margin-bottom: 14px; }
+.catalog-empty p { color: var(--c-muted); margin-bottom: 24px; }
+
+/* Credite foto */
+.credits h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); font-weight: 800; }
+.credits__lead { max-width: 720px; margin: 16px 0 32px; color: var(--c-muted); }
+.credits__table-wrap { overflow-x: auto; border: 1px solid var(--c-line); border-radius: var(--radius-m); background: #fff; }
+.credits__table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.credits__table th, .credits__table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+.credits__table thead th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); background: var(--c-paper); }
+.credits__table tbody th { font-weight: 600; color: var(--c-navy); }
+.credits__table a { color: var(--c-navy); text-underline-offset: 3px; }
+.credits__table tr:last-child > * { border-bottom: 0; }
+
+@media (max-width: 560px) {
+  .package-grid { grid-template-columns: 1fr; }
+  .demo-notice { flex-direction: column; gap: 8px; }
+}
+
+/* Secțiunea de catalog de pe homepage */
+.catalog-teaser { padding-top: 0; }
+.catalog-teaser__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-l);
+  background: var(--c-cream);
+}
+.catalog-teaser .eyebrow .demo-badge { margin-left: 4px; }
+.catalog-teaser h2 { margin-bottom: 14px; }
+.catalog-teaser__lead { color: var(--c-muted); max-width: 440px; margin-bottom: 26px; }
+.catalog-teaser__groups { display: grid; gap: 10px; }
+.catalog-teaser__groups a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 20px;
+  border-radius: var(--radius-m);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  text-decoration: none;
+  color: var(--c-navy);
+  transition: border-color 0.2s, transform 0.3s var(--ease);
+}
+.catalog-teaser__groups a:hover { border-color: var(--c-navy); transform: translateX(3px); }
+.catalog-teaser__groups span { font-family: var(--f-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.catalog-teaser__groups strong { font-size: 0.85rem; color: var(--c-terracotta-ink); }
+@media (max-width: 820px) { .catalog-teaser__inner { grid-template-columns: 1fr; } }
+
+/* ── 0.2.2: oferte observate în piață și pagina ofertei ─────────────────── */
+.demo-badge--observed { background: #e6f0f4; border-color: #9cc0d0; color: #1d4b61; }
+.demo-badge--observed::before { background: var(--c-aegean); }
+
+.package-card__link { color: inherit; text-decoration: none; }
+.package-card__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.package-card__price em { text-transform: none; letter-spacing: 0; color: var(--c-aegean); }
+.package-card__stale { margin-top: 10px; font-size: 0.78rem; color: var(--c-error); }
+.package-card__body > .package-card__cta { margin-top: 14px; align-self: flex-start; }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--c-muted); }
+.breadcrumb a { color: var(--c-navy); }
+
+.offer-hero { padding-block: clamp(28px, 4vw, 48px) 8px; }
+.offer-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 20px; align-items: start; }
+.offer-hero__media { margin: 0; border-radius: var(--r-lg, 18px); overflow: hidden; background: var(--c-cream); }
+.offer-hero__media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.offer-hero__media figcaption { padding: 8px 14px; font-size: 0.72rem; color: var(--c-muted); }
+.offer-hero__media figcaption a { color: inherit; }
+.offer-hero__info h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; }
+.offer-hero__route { margin-top: 8px; color: var(--c-muted); }
+.offer-hero__hotel { margin-top: 14px; font-size: 1.05rem; color: var(--c-navy); }
+
+.source-note { display: grid; gap: 10px; margin-top: 24px; padding: 18px 20px; border: 1px solid #b9d3de; border-radius: 14px; background: #f1f7f9; font-size: 0.92rem; }
+.source-note .demo-badge { justify-self: start; }
+.source-note a { font-weight: 600; color: var(--c-aegean); }
+.source-note__stale { color: var(--c-error); font-weight: 600; }
+
+.offer-body__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.offer-body h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; margin-bottom: 18px; }
+.offer-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+
+.departure-list { display: grid; gap: 12px; }
+.departure { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto; gap: 12px 18px; align-items: center; padding: 18px 20px; border: 1px solid var(--c-line); border-radius: 14px; background: #fff; }
+.departure__when { display: grid; gap: 2px; }
+.departure__when span { font-size: 0.85rem; color: var(--c-muted); }
+.departure__price { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; font-size: 0.82rem; color: var(--c-muted); }
+.departure__price strong { font-family: var(--f-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--c-navy); }
+.departure__book:disabled { opacity: 0.5; cursor: not-allowed; }
+.departure .package-card__state { justify-self: start; }
+
+.offer-notes { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: var(--c-cream); }
+.offer-notes ul { display: grid; gap: 6px; padding-left: 18px; list-style: disc; font-size: 0.92rem; }
+
+.offer-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+.check-list, .dash-list { display: grid; gap: 8px; font-size: 0.93rem; }
+.check-list li, .dash-list li { position: relative; padding-left: 22px; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--c-success); font-weight: 700; }
+.dash-list li::before { content: '–'; position: absolute; left: 2px; color: var(--c-muted); }
+.muted { color: var(--c-muted); }
+
+.offer-side { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--c-line); border-radius: 16px; background: var(--c-paper); }
+.offer-side h2 { font-size: 1.3rem; margin-bottom: 0; }
+.offer-side__conditions { font-size: 0.85rem; }
+.offer-side .button { justify-self: start; }
+
+.booking-dialog { width: min(520px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 18px; box-shadow: 0 24px 60px rgb(17 40 63 / 0.3); color: var(--c-text); }
+.booking-dialog::backdrop { background: rgb(17 40 63 / 0.55); }
+.booking-dialog__inner { display: grid; gap: 14px; padding: clamp(22px, 4vw, 32px); }
+.booking-dialog h2 { font-size: 1.5rem; font-weight: 700; }
+.booking-dialog__summary { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 14px 16px; border-radius: 12px; background: var(--c-cream); font-size: 0.9rem; }
+.booking-dialog__summary dt { color: var(--c-muted); }
+.booking-dialog__summary dd { margin: 0; font-weight: 550; }
+.booking-dialog__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .offer-hero__grid, .offer-body__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .departure { grid-template-columns: 1fr auto; }
+  .departure__book { grid-column: 1 / -1; }
+  .offer-services { grid-template-columns: 1fr; }
+}

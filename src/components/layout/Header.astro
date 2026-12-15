@@ -1,0 +1,47 @@
+---
+import { primaryNav, site } from '../../config/site.ts';
+import Logo from '../brand/Logo.astro';
+import { Icon } from '../brand/Icon.tsx';
+---
+<div class="preview-banner" role="note">
+  <strong>{site.stage} · v{site.version}</strong>
+  <span>Prototip în dezvoltare — fără oferte comerciale, rezervări sau plăți.</span>
+</div>
+<header class="site-header" data-header>
+  <div class="shell site-header__inner">
+    <Logo />
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigare-principala" data-menu-toggle>
+      <span class="menu-toggle__icon menu-toggle__icon--open"><Icon name="menu" /></span>
+      <span class="menu-toggle__icon menu-toggle__icon--close"><Icon name="close" /></span>
+      <span data-menu-label>Meniu</span>
+    </button>
+    <nav id="navigare-principala" class="site-nav" aria-label="Navigare principală">
+      <ul>
+        {primaryNav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <a class="button button--small" href="/#configurator">Configurează vacanța</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  if (header && toggle && label) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Închide' : 'Meniu';
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    header.querySelectorAll('.site-nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) setOpen(false); });
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

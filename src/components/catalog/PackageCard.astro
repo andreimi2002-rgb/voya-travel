@@ -1,0 +1,61 @@
+---
+import type { PackageCard } from '../../catalog/view.ts';
+import { Icon } from '../brand/Icon.tsx';
+
+type Props = { card: PackageCard; eager?: boolean };
+const { card, eager = false } = Astro.props;
+const isDemo = card.origin === 'demo';
+const observed = card.observation;
+const credit = card.image?.credit;
+const stars = card.hotel?.stars ? '★'.repeat(card.hotel.stars) : '';
+---
+<article class="package-card" aria-labelledby={`pkg-${card.id}`}>
+  <figure class="package-card__media">
+    {card.image ? (
+      <img src={card.image.url} alt={card.image.alt} width={card.image.width} height={card.image.height}
+        loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    ) : <div class="package-card__placeholder" aria-hidden="true"></div>}
+    {isDemo && (
+      <span class={`demo-badge demo-badge--overlay${observed ? ' demo-badge--observed' : ''}`}>{observed ? 'Ofertă observată' : 'Date de test'}</span>
+    )}
+    {credit && (
+      <figcaption>
+        Foto: {credit.author} ·{' '}
+        {credit.licenseUrl ? <a href={credit.licenseUrl} rel="noopener license" target="_blank">{credit.license}</a> : credit.license}
+        {' '}· <a href={credit.sourceUrl} rel="noopener" target="_blank">{credit.source}</a>
+      </figcaption>
+    )}
+  </figure>
+  <div class="package-card__body">
+    <p class="package-card__place">{card.place}</p>
+    <h3 id={`pkg-${card.id}`}><a class="package-card__link" href={card.href}>{card.title}</a></h3>
+    {card.destinations.length > 1 && <p class="package-card__route">{card.destinations.join(' → ')}</p>}
+    {card.hotel ? (
+      <p class="package-card__hotel">
+        {card.hotel.name} {stars && <span class="stars" aria-label={`${card.hotel.stars} stele`}>{stars}</span>}
+        {card.hotel.area && <span class="package-card__area">· {card.hotel.area}</span>}
+      </p>
+    ) : card.accommodation && <p class="package-card__hotel">{card.accommodation}</p>}
+    <ul class="package-card__facts">
+      <li><Icon name="calendar" size={16} /> {card.nights}</li>
+      <li><Icon name={card.transport === 'Fără transport' ? 'mountain' : 'route'} size={16} /> {card.transport}</li>
+      <li><Icon name="sun" size={16} /> {card.mealPlan}</li>
+    </ul>
+    <p class="package-card__departures">
+      {card.departures.count > 0
+        ? <>{card.departures.count === 1 ? 'Plecare' : `${card.departures.count} plecări, următoarea`}: {card.departures.next}{card.departures.cities.length ? ` · din ${card.departures.cities.join(', ')}` : ''}</>
+        : card.expired ? 'Data plecării a trecut' : 'Nicio plecare disponibilă'}
+    </p>
+    <div class="package-card__foot">
+      {card.fromPrice ? (
+        <p class="package-card__price">
+          {card.fromPrice.isFrom && <span>de la</span>} <strong>{card.fromPrice.label}</strong> <span>{card.fromPrice.basis}</span>
+          {isDemo && <em>{observed ? `observat la ${observed.seller}` : 'preț de test'}</em>}
+        </p>
+      ) : <p class="package-card__price"><span>{card.expired ? 'Oferta a expirat' : 'Preț indisponibil'}</span></p>}
+      {card.availability && <span class="package-card__state">{card.availability}</span>}
+    </div>
+    {observed?.stale && <p class="package-card__stale">Preț observat pe {observed.observedOn} — de reverificat.</p>}
+    <a class="button button--ghost button--small package-card__cta" href={card.href} aria-label={`Vezi oferta: ${card.title}`}>Vezi oferta <Icon name="arrow" size={16} /></a>
+  </div>
+</article>
