@@ -1,0 +1,70 @@
+# Changelog
+
+## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
+
+- 40 de pachete demonstrative în formatul universal, de la doi furnizori demonstrativi: 10 sejururi charter, 10 circuite, 10 city break-uri și 10 cazări individuale (România, Bulgaria, Grecia).
+- Destinații și hoteluri reale (informații publice, orientative). Prețurile, plecările și disponibilitatea sunt de test și sunt etichetate ca atare. Hotelurile nu au fotografii.
+- Fotografiile destinațiilor vin de pe Wikimedia Commons, cu licențe libere. Autorul și licența sunt citite din metadatele oficiale.
+- Pagini noi:
+  - `/pachete/`: catalog pe categorii; carduri cu preț „de la”, plecări și eticheta „date de test”.
+  - `/credite-foto/`.
+- Secțiune de catalog pe homepage și „Pachete” în navigare.
+- Prețurile de test sunt calibrate pe ofertele publice ale agențiilor din România: [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md).
+- Câmp nou `area` (zonă/stațiune) pentru hoteluri în modelul universal.
+- Producția nu încarcă catalogul demo, iar build-ul de producție se oprește dacă există date demo.
+- Scripturi noi:
+  - `scripts/demo/fetch-media.ts`: fotografii și licențe, cu limitare de ritm.
+  - `scripts/demo/generate-catalog.ts`: oferte deterministe.
+- Teste noi pentru catalogul demo: distribuție, țări, marcaje, licențe, carduri.
+
+## 0.2.0 — Motor universal de pachete turistice (15.12.2026, branch `feat/catalog-engine-020`, nepublicat)
+
+### Framework
+- Migrare de la Vite SPA la **Astro 7** (output static, fără adaptor Netlify) cu `@astrojs/react`. Doar configuratorul rămâne componentă React interactivă; restul paginii este HTML static.
+- Componente statice rescrise în `.astro` (header, footer, hero, categorii, destinații, concept, consultanță); meniul mobil și animațiile folosesc scripturi mici, fără React.
+- Pagină 404; eliminat redirect-ul global de tip SPA din `netlify.toml`; Node 24 pe Netlify.
+- `npm run build` = `astro check` + verificarea catalogului + `astro build`.
+
+### Motorul de pachete (`src/catalog/`)
+- Model universal: furnizor, destinație, hotel, pachet (stabil) și ofertă (volatilă: dată, preț, disponibilitate, verificare, expirare), cu marcaj `demo`/`commercial` și sursă (furnizor, cod extern, canal).
+- Adaptoare JSON (format universal), CSV (tarife, mapare de coloane, formate românești) și manual; contract comun pentru XML/API.
+- Validare de integritate, normalizare (masă, transport, monedă, numere, date), actualizarea tarifelor cu deduplicare, starea ofertelor (disponibilă / neverificată / la cerere / epuizată / expirată), comisioane interne excluse din datele publice.
+- Separarea mediilor Development / Deploy Preview / Production, cu detectare fail-safe; `scripts/verify-catalog.ts` oprește build-ul de producție dacă găsește date demo.
+- `catalog-data/demo` și `catalog-data/commercial` (goale; catalogul demo vine în 0.2.1).
+
+### Teste și documentație
+- 36 de teste (14 noi pentru catalog, inclusiv garda de producție rulată ca proces separat).
+- `docs/CATALOG.md` nou; actualizate `docs/ARCHITECTURE.md`, `README.md`, `AGENTS.md`, `DEVELOPMENT_PLAN.md` (Astro; catalog demo de 40 de pachete: 10 sejururi charter, 10 circuite, 10 city break-uri, 10 cazări individuale în RO/BG/GR).
+- `npm audit`: 4 vulnerabilități moderate în `css-what` (dependență de build a Astro, prin `svgo`); afectează doar procesarea SVG-urilor proprii la build. Singura remediere oferită este revenirea la Astro 5, deci nu s-a aplicat.
+
+## 0.1.0 — Fundație și identitate vizuală (15.12.2026, branch `feat/foundation-010`, nepublicat)
+
+### Identitate vizuală
+- Paletă: albastru marin, alb cald, crem, accente mediteraneene (teracotă, albastru egeean, ocru, oliv).
+- Tipografie Fraunces + Inter, găzduită local (`@fontsource-variable`, SIL OFL 1.1), cu diacritice românești.
+- Logo textual „VOYA · Travel”, favicon SVG, ilustrație SVG originală în hero (fără fotografii cu drepturi nedocumentate).
+- Animații discrete, dezactivate la `prefers-reduced-motion`.
+
+### Homepage
+- Header fix cu meniu mobil accesibil, hero cu sloganul „Lumea te așteaptă.”, configurator central.
+- 8 categorii: Sejururi, Circuite, City break, Destinații exotice, Croaziere, Vacanțe în România, Early Booking, Last Minute — preselectează tipul în configurator.
+- Destinații populare (inspirație, fără oferte) — preselectează țara în configurator.
+- Secțiuni „Conceptul VOYA” și „Consultanță personalizată” (în curând), footer profesional cu informații legale în pregătire.
+
+### Configurator
+- Câmpuri noi: țară, perioadă (plecare/întoarcere), flexibilitatea datelor, copii cu vârste, regim de masă, categoria hotelului, transport.
+- Validare pe câmp, sumar de erori cu linkuri, durata calculată automat pentru date exacte, rezumat local cu buget/persoană.
+- Nu generează pachete, nu simulează disponibilitatea, nu transmite și nu salvează date.
+
+### Tehnic
+- Cod reorganizat în `config/`, `data/`, `domain/`, `lib/`, `hooks/`, `components/`, `styles/`; adăugat `vite.config.ts` și `@vitejs/plugin-react`.
+- Teste noi (22): validare, rezumat, date, formatare lei, plural românesc, politica de deployment.
+- Starter-ul a fost integrat în repository-ul Git `voya-travel`.
+
+### Deployment (PREVIEW ONLY)
+- `netlify.toml`: păstrată bariera `ignore`; adăugată a doua barieră (build care eșuează în `production` și `branch-deploy`), antete `X-Robots-Tag: noindex` și antete de securitate.
+- `public/robots.txt` cu `Disallow: /`.
+- Politica integrală în `AGENTS.md`; repository-ul rămâne temporar public, prin decizia proprietarului; pași de conectare fără publicare inițială în `docs/NETLIFY_SETUP.md`.
+
+### Documentație de planificare
+- `DEVELOPMENT_PLAN.md` și `AGENTS.md`: direcția tehnică pentru 0.2.x (catalog demonstrativ de ~100 de pachete marcate ca date de test, model universal de produs turistic, medii separate, mai mulți tour-operatori, comisioane interne) și roadmap-ul 0.2.0–0.2.3. Neimplementate în 0.1.0.
