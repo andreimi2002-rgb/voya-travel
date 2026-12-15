@@ -39,7 +39,7 @@ Cerințe pentru etapele următoare (detalii în [DEVELOPMENT_PLAN.md](DEVELOPMEN
 - Mediile Development, Deploy Preview și Production sunt strict separate. Datele demonstrative nu trebuie să ajungă niciodată în producție.
 - Arhitectura se pregătește pentru mai mulți tour-operatori, actualizarea tarifelor, verificarea disponibilității, expirarea ofertelor și gestionarea comisioanelor interne.
 - Se menține politica PREVIEW ONLY: fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
-- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog demonstrativ (40 de pachete) · 0.2.2 Oferte reale observate în piață și pagini de ofertă cu „Rezervă” informativ · 0.2.3 Motor de căutare și filtre avansate · 0.2.4 Pagini de hotel · 0.2.5 Pagini de destinație (descriere, ce poți vedea, vremea pe luni, „când e cel mai bine să mergi”, hartă) și „Destinația zilei” pe homepage, în locul ilustrației din hero (neîncepute; nu se implementează înainte de versiunea respectivă).
+- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog demonstrativ (40 de pachete) · 0.2.2 Oferte reale observate în piață și pagini de ofertă cu „Rezervă” informativ · 0.2.3 Motor de căutare și filtre avansate · 0.2.4 Pagini de hotel · 0.2.5 Pagini de destinație (descriere, ce poți vedea, vremea pe luni, „când e cel mai bine să mergi”, hartă) și „Destinația zilei” pe homepage, în locul ilustrației din hero (realizate în 0.2.5, vezi [docs/DESTINATIONS.md](docs/DESTINATIONS.md)).
 
 ## 3. Politică permanentă de deployment — PREVIEW ONLY
 

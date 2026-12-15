@@ -9,6 +9,8 @@ import { Icon } from '../../components/brand/Icon.tsx';
 import { getCatalog } from '../../lib/catalog-build.ts';
 import { buildHotelCards, buildHotelDetail } from '../../catalog/view.ts';
 import { plural } from '../../lib/format.ts';
+import { countrySlugOf } from '../../data/countries/view.ts';
+import { countryHref } from '../../data/countries/countries.ts';
 
 export function getStaticPaths() {
   return buildHotelCards(getCatalog().catalog, new Date()).map(h => ({ params: { slug: h.slug }, props: { id: h.id } }));
@@ -21,13 +23,14 @@ const stars = hotel.stars ? '★'.repeat(hotel.stars) : '';
 const [cover, ...more] = hotel.gallery;
 const place = [hotel.area, hotel.destination, hotel.country].filter(Boolean).join(', ');
 const isDemo = hotel.origin === 'demo';
+const countrySlug = countrySlugOf(hotel.country);
 ---
 <BaseLayout title={hotel.name} description={`${hotel.name} — ${place}. Informații și oferte. Prototip VOYA Travel.`}>
   <section class="offer-hero">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Navigare">
         <a href="/hoteluri/">Hoteluri</a> <span aria-hidden="true">/</span>
-        <span>{hotel.country}</span> <span aria-hidden="true">/</span>
+        {countrySlug ? <a href={countryHref(countrySlug)}>{hotel.country}</a> : <span>{hotel.country}</span>} <span aria-hidden="true">/</span>
         <span aria-current="page">{hotel.name}</span>
       </nav>
 

@@ -389,3 +389,97 @@ details[open] > .search-form__toggle::after { transform: rotate(-135deg); }
 .hotel-gallery__grid figcaption { font-size: 0.7rem; color: var(--c-muted); margin-top: 4px; }
 .hotel-offers { padding-top: 0; }
 .hotel-offers h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; margin-bottom: 18px; }
+
+/* ── 0.2.5 Destinații ─────────────────────────────────────────────── */
+.country-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.country-card { display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-m); overflow: hidden; background: #fff; box-shadow: var(--shadow-card); color: inherit; text-decoration: none; transition: transform 0.25s var(--ease); }
+.country-card:hover, .country-card:focus-visible { transform: translateY(-3px); }
+.country-card__media { aspect-ratio: 16 / 10; background: var(--c-sand); overflow: hidden; }
+.country-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.country-card__body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.country-card__types { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-terracotta-ink); font-weight: 600; }
+.country-card__name { font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; }
+.country-card__tagline { color: var(--c-muted); font-size: 0.95rem; flex: 1; }
+.country-card__count { font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
+.country-grid__note { margin-top: 28px; font-size: 0.85rem; }
+.country-hero__placeholder { display: block; width: 100%; height: 100%; min-height: 220px; background: linear-gradient(135deg, var(--c-sand), var(--brand-mint)); }
+.country-places a { color: var(--c-terracotta-ink); }
+.country-tagline { font-weight: 600; font-size: 1.12rem; margin-bottom: 14px; }
+.country-intro { margin: 0 0 12px; color: var(--c-muted); }
+.country-intro:last-of-type { margin-bottom: 20px; }
+
+.country-see__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.country-highlights { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 18px; }
+.country-highlights li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+.country-highlights h3 { margin: 4px 0 4px; font-size: 1.05rem; }
+.country-highlights p { margin: 0; color: var(--c-muted); }
+.country-highlights__n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--c-navy); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.country-map { margin: 0; position: sticky; top: calc(var(--header-h) + 16px); }
+.country-map svg { width: 100%; height: auto; max-height: 72vh; display: block; border-radius: var(--radius-m); }
+.country-map__sea { fill: #e6f4f4; }
+.country-map__neighbors { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; stroke-linejoin: round; }
+.country-map__land { fill: #fff; stroke: var(--c-aegean); stroke-width: 2; stroke-linejoin: round; }
+.country-map__pin circle { fill: var(--c-navy); stroke: #fff; stroke-width: 3; }
+.country-map__pin text { fill: #fff; font-weight: 700; font-family: var(--f-body); }
+.country-map figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--c-muted); }
+
+.country-best__summary { font-size: 1.15rem; max-width: 62ch; margin: 12px 0 28px; }
+.season-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
+.season-strip__m { padding: 12px 0; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
+.season-strip__m:first-child { border-radius: var(--radius-s) 0 0 var(--radius-s); }
+.season-strip__m:last-child { border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+.season-strip__m--best { background: var(--c-aegean); color: #fff; }
+.season-strip__m--good { background: #99d5d3; color: var(--c-navy); }
+.season-strip__m--other { background: #fff; color: var(--c-muted); background-image: repeating-linear-gradient(135deg, transparent 0 6px, #e2e8f0 6px 7px); }
+.season-legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.85rem; color: var(--c-muted); }
+.season-legend li { display: flex; align-items: center; gap: 8px; }
+.season-legend__key { width: 18px; height: 12px; border-radius: 3px; display: inline-block; padding: 0; border: 1px solid var(--c-line-strong); }
+.season-advice { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; }
+.season-advice article { background: #fff; border-radius: var(--radius-m); padding: 20px 22px; box-shadow: var(--shadow-card); }
+.season-advice h3 { margin: 6px 0 8px; font-size: 1.05rem; }
+.season-advice p { margin: 0; color: var(--c-muted); }
+.season-advice .eyebrow { margin: 0; }
+.country-best__crowds { margin: 28px 0 0; max-width: 70ch; }
+
+.country-climate { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px; margin-top: 24px; }
+.country-climate__intro { max-width: 70ch; }
+.country-climate__source { font-size: 0.82rem; margin-top: 24px; max-width: 90ch; }
+.climate { margin: 0; background: #fff; border-radius: var(--radius-m); padding: 20px 20px 16px; box-shadow: var(--shadow-card); }
+.climate__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; margin-bottom: 8px; }
+.climate__head h3 { margin: 0; font-size: 1.1rem; }
+.climate__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--c-muted); }
+.climate__legend li { display: flex; align-items: center; gap: 6px; }
+.climate__key { display: inline-block; }
+.climate__key--air { width: 10px; height: 16px; border-radius: 4px; background: #ea580c; }
+.climate__key--sea { width: 10px; height: 10px; border-radius: 50%; background: #0891b2; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #cbd5e1; }
+.climate__plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.climate__grid line { stroke: #e2e8f0; stroke-width: 1; }
+.climate__grid text, .climate__month { fill: var(--c-muted); font-size: 13px; font-family: var(--f-body); }
+.climate__label { fill: var(--c-text); font-size: 13px; font-weight: 700; font-family: var(--f-body); }
+.climate__hit { fill: transparent; }
+.climate__col { cursor: default; outline: none; }
+.climate__col.is-active .climate__hit, .climate__col:focus-visible .climate__hit { fill: #f1f5f9; }
+.climate__air { fill: #ea580c; }
+.climate__sea { fill: #0891b2; stroke: #fff; stroke-width: 2; }
+.climate__rain { fill: #64748b; }
+.climate__sub { margin: 14px 0 0; font-size: 0.8rem; color: var(--c-muted); }
+.climate__tip { margin: 8px 0 0; min-height: 2.6em; font-size: 0.85rem; }
+.climate__table { margin-top: 8px; font-size: 0.85rem; }
+.climate__table summary { cursor: pointer; color: var(--c-terracotta-ink); font-weight: 600; }
+.table-scroll { overflow-x: auto; }
+.climate__table table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.climate__table th, .climate__table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--c-line); white-space: nowrap; }
+.climate__table th[scope="row"], .climate__table thead th:first-child { text-align: left; text-transform: capitalize; }
+.country-offers__more { margin-top: 24px; }
+.country-sources ul { margin: 12px 0 24px; padding-left: 1.2em; }
+
+@media (max-width: 860px) {
+  .country-see__grid { grid-template-columns: 1fr; }
+  .country-map { position: static; }
+  .country-map svg { max-height: 60vh; }
+}
+@media (max-width: 560px) {
+  .season-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .season-strip__m { border-radius: 0 !important; }
+  .climate { padding: 16px 12px 12px; }
+}

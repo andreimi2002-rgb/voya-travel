@@ -56,7 +56,13 @@ Căutare peste modelul universal, pornind de la criteriile configuratorului din 
 Realizat: fișe unice de hotel, legate automat de feed-urile furnizorilor (registrul VOYA + consolidare), dicționar de facilități, pagini `/hoteluri/`. Detalii în docs/CATALOG.md.
 Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele asociate. Paginile de ofertă există din 0.2.2. Fără rezervare sau plată.
 
-## 0.2.5 — Pagini de destinație și „Destinația zilei” (idei ale proprietarului, 15.12.2026; neîncepute)
+## 0.2.5 — Pagini de destinație și „Destinația zilei” (idei ale proprietarului, 15.12.2026; realizată pe 16.12.2026, branch `feat/destinations-025`)
+
+**Realizat:** câte o pagină pentru fiecare dintre cele 14 țări din catalog și „Destinația zilei” pe homepage. Detalii și pașii pentru o țară nouă: [docs/DESTINATIONS.md](docs/DESTINATIONS.md). În aceeași etapă, ofertele expirate din Mamaia și Sinaia au fost înlocuite cu oferte noi observate pe 16.12.2026.
+
+**De reconfirmat înainte de lansare:** condițiile de utilizare a datelor de vreme calculate prin API-ul gratuit Open-Meteo, care este destinat uzului necomercial (vezi documentul de mai sus).
+
+Specificația inițială:
 
 **Pagini de destinație.** Pentru început, câte o pagină pentru fiecare țară, de exemplu `/destinatii/grecia/`. Mai târziu se pot adăuga și regiuni sau orașe. Fiecare pagină are:
 - o scurtă descriere a destinației;

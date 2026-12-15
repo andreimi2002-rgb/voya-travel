@@ -1,5 +1,12 @@
 ---
 import { Icon } from '../brand/Icon.tsx';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildDailyPicks, dayNumber, pickForDay } from '../../data/countries/view.ts';
+
+// „Destinația zilei” (0.2.5): lista se pregătește la build; browserul alege după data zilei, fără build zilnic.
+const now = new Date();
+const picks = buildDailyPicks(getCatalog().catalog, now);
+const today = pickForDay(picks, dayNumber(now.getFullYear(), now.getMonth() + 1, now.getDate()), now);
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="shell hero__inner">
@@ -16,7 +23,26 @@ import { Icon } from '../brand/Icon.tsx';
       </div>
     </div>
 
-    <!-- Ilustrație originală (SVG): orizont mediteranean văzut printr-o arcadă. Fără fotografii cu drepturi nedocumentate. -->
+    {today ? (
+      <figure class="daily" data-daily>
+        <p class="daily__label">Destinația zilei</p>
+        <a class="daily__media" href={today.countryHref ?? today.offersHref} data-daily-link>
+          <img src={today.image.url} alt={today.image.alt} width={today.image.width} height={today.image.height} fetchpriority="high" data-daily-img />
+        </a>
+        <figcaption class="daily__caption">
+          <span class="daily__place"><strong data-daily-name>{today.name}</strong><span data-daily-country>{today.country}</span></span>
+          <span class="daily__links">
+            <a href={today.offersHref} data-daily-offers>Vezi ofertele <Icon name="arrow" size={15} /></a>
+            <a href={today.countryHref ?? '/destinatii/'} data-daily-about>Despre destinație</a>
+          </span>
+          <span class="daily__credit" data-daily-credit>
+            Foto: {today.image.author} · {today.image.licenseUrl ? <a href={today.image.licenseUrl} rel="noopener license" target="_blank">{today.image.license}</a> : today.image.license} · <a href={today.image.sourceUrl} rel="noopener" target="_blank">Wikimedia Commons</a>
+          </span>
+        </figcaption>
+        <script is:inline type="application/json" data-daily-list set:html={JSON.stringify(picks).replace(/</g, '\\u003c')} />
+      </figure>
+    ) : (
+    /* Rezervă: ilustrație originală (SVG), folosită când nicio destinație nu are oferte valabile. */
     <figure class="hero-art">
       <svg viewBox="0 0 480 600" role="img" aria-labelledby="hero-art-title">
         <title id="hero-art-title">Ilustrație: marea și soarele văzute printr-o arcadă mediteraneană</title>
@@ -46,5 +72,37 @@ import { Icon } from '../brand/Icon.tsx';
       </svg>
       <figcaption><span>Fig. 01</span> Orizont mediteranean</figcaption>
     </figure>
+    )}
   </div>
 </section>
+
+<script>
+  // Destinația zilei: aceeași pentru toți vizitatorii dintr-o zi (data locală), aleasă din lista pregătită la build.
+  // Se sar destinațiile ale căror oferte au expirat între timp; dacă nu mai rămâne niciuna, păstrăm alegerea din build.
+  import { dayNumber, pickForDay } from '../../data/countries/daily.ts';
+  import type { DailyPick } from '../../data/countries/daily.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-daily]');
+  const list = root?.querySelector('[data-daily-list]')?.textContent;
+  if (root && list) {
+    const now = new Date();
+    const pick = pickForDay(JSON.parse(list) as DailyPick[], dayNumber(now.getFullYear(), now.getMonth() + 1, now.getDate()), now);
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel);
+    const img = $<HTMLImageElement>('[data-daily-img]');
+    if (pick && img && img.getAttribute('src') !== pick.image.url) {
+      img.src = pick.image.url; img.alt = pick.image.alt; img.width = pick.image.width; img.height = pick.image.height;
+      $('[data-daily-name]')!.textContent = pick.name;
+      $('[data-daily-country]')!.textContent = pick.country;
+      $<HTMLAnchorElement>('[data-daily-link]')!.href = pick.countryHref ?? pick.offersHref;
+      $<HTMLAnchorElement>('[data-daily-offers]')!.href = pick.offersHref;
+      $<HTMLAnchorElement>('[data-daily-about]')!.href = pick.countryHref ?? '/destinatii/';
+      const credit = $('[data-daily-credit]')!;
+      credit.replaceChildren(`Foto: ${pick.image.author} · `);
+      const license = document.createElement(pick.image.licenseUrl ? 'a' : 'span');
+      license.textContent = pick.image.license;
+      if (license instanceof HTMLAnchorElement) { license.href = pick.image.licenseUrl!; license.rel = 'noopener license'; license.target = '_blank'; }
+      const source = Object.assign(document.createElement('a'), { href: pick.image.sourceUrl, rel: 'noopener', target: '_blank', textContent: 'Wikimedia Commons' });
+      credit.append(license, ' · ', source);
+    }
+  }
+</script>

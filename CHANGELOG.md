@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.5 — Pagini de destinație și „Destinația zilei” (16.12.2026, branch `feat/destinations-025`, nepublicat)
+
+- **Pagini de destinație** `/destinatii/[țară]/` pentru cele 14 țări din catalog, plus lista `/destinatii/` și link „Destinații” în meniu. Fiecare pagină are:
+  - o descriere și „Ce poți vedea”: 6–7 obiective, scrise de VOYA, cu sursele notate (oficiile de turism, lista UNESCO);
+  - o hartă statică SVG cu obiectivele numerotate, generată din Natural Earth (domeniu public), fără servicii de hărți, chei API sau cookie-uri;
+  - „Când e cel mai bine să mergi”: recomandarea, un calendar pe luni, sfaturi pe tipuri de vacanță și aglomerația;
+  - vremea pe luni: grafic cu temperaturile aerului și ale apei, grafic separat cu precipitațiile, tabel cu valorile;
+  - ofertele din catalog pentru țara respectivă și linkul spre căutare.
+- **Vremea** este calculată o singură dată și salvată în date (`src/data/countries/climate.generated.json`). Site-ul nu face apeluri la vizită.
+  - Aer: ERA5-Land (temperaturi) și ERA5 (precipitații), media 1991–2020, prin Open-Meteo.
+  - Apă: Open-Meteo Marine, media 2023–2025.
+- **„Destinația zilei”** pe homepage, în locul ilustrației din hero.
+  - Lista se pregătește la build: numai destinațiile cu fotografie documentată și ofertă valabilă.
+  - Browserul alege destinația după data zilei și sare peste cele expirate între timp, fără build zilnic. Ilustrația rămâne ca rezervă.
+- Breadcrumb-ul paginii de hotel duce la pagina țării; secțiunea „Destinații” de pe homepage are link spre toate destinațiile.
+- **Oferte reînnoite** (observate pe Travelminit, 16.12.2026):
+  - Mamaia: Hotel Sulina Internațional, 02.01.2027, în locul ofertei expirate de la Hotel Splendid;
+  - Sinaia: Pensiunea Argeșu, 01.03.2027 (2 nopți), în locul ofertei de la Hotel Sinaia, care expira pe 20.12.2026.
+  - Fișele celor două hoteluri noi au data proprie de verificare.
+
 ## 0.2.4 — Pagini de hotel (15.12.2026, branch `feat/hotels-024`, nepublicat)
 
 - **Pagini de hotel** `/hoteluri/[nume]/`, generate static. Conțin:
