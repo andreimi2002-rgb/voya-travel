@@ -17,6 +17,11 @@ Decizia proprietarului: pachetele demonstrative devin oferte reale, disponibile 
 - **Cardurile** au eticheta „Ofertă observată”, numele agenției, data plecării, baza prețului (per persoană sau total) și linkul „Vezi oferta”.
 - Furnizorii demo sunt acum agențiile observate, fără comision și fără contract. Producția rămâne blocată pentru orice date demo.
 - Teste rescrise pentru catalogul de piață (45 în total).
+- **Sigla oficială** (planșa de brand primită de la proprietar):
+  - Sigla nouă (simbolul cu traseu, bifă și pin, plus „voya travel”) înlocuiește logo-ul textual în header și footer.
+  - Favicon nou, varianta simplificată; iconițe PNG noi (32 px și apple-touch); avatar pentru rețele sociale.
+  - Fișiere de brand în `public/brand/`, culorile siglei ca tokens `--brand-*`.
+  - Detalii: [docs/BRAND.md](docs/BRAND.md).
 
 ## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
 

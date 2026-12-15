@@ -30,6 +30,7 @@ npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 
 - 30 de oferte reale observate (9 charter, 10 circuite, 6 city break, 5 cazări), fiecare cu o singură plecare, agenția sursă și data observației.
 - Pagini de ofertă `/pachete/[id]/`, generate static, cu ecranul informativ „Rezervă”.
+- Sigla oficială VOYA Travel, favicon și fișiere de brand ([docs/BRAND.md](docs/BRAND.md)).
 
 ## Ce conține 0.2.0
 
@@ -38,7 +39,7 @@ npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 
 ## Ce conține 0.1.0
 
-- Identitate vizuală: albastru marin, alb cald, crem, accente mediteraneene; Fraunces + Inter găzduite local; logo textual.
+- Identitate vizuală: albastru marin, alb cald, crem, accente mediteraneene; Fraunces + Inter găzduite local; logo textual (înlocuit în 0.2.2 de sigla oficială, vezi [docs/BRAND.md](docs/BRAND.md)).
 - Homepage: header cu meniu mobil, hero, configurator de vacanțe, 8 categorii, destinații populare (inspirație, nu oferte), conceptul VOYA, consultanță personalizată (în curând), footer.
 - Configurator: tip vacanță, țară, destinație, oraș de plecare, perioadă, flexibilitate, adulți, copii cu vârste, durată, buget în lei, transport, masă, categoria hotelului; validare și rezumat afișat **doar local**.
 - Fără apeluri API, date de furnizor, costuri externe, cookie-uri sau stocare de date.

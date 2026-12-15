@@ -38,7 +38,7 @@ O preselecție făcută înainte ca React să se încarce este păstrată și ap
 
 - Culori: albastru marin `#11283f`, alb cald `#fbf8f2`, crem `#f3ebdd`; accente mediteraneene: teracotă `#b4552f`, albastru egeean `#2c6e8f`, ocru `#e0a54b`, oliv `#6b7550`.
 - Tipografie: Fraunces (titluri, serif editorial) și Inter (text), găzduite local prin `@fontsource-variable` (licență SIL OFL 1.1), cu subset latin-ext pentru diacritice. Fără Google Fonts sau alte CDN-uri.
-- Logo textual: „VOYA” serif cu spațiere largă, punct teracotă, „Travel” italic.
+- Sigla oficială (din 0.2.2): simbol cu traseu, bifă și pin, plus „voya travel” în contururi SVG; culori `--brand-*`. Detalii: docs/BRAND.md.
 - Ilustrații: SVG originale, fără fotografii (nu există încă drepturi documentate).
 - Animații: intrare discretă în hero, apariție la derulare, mișcare lentă a valurilor; toate dezactivate la `prefers-reduced-motion`.
 
