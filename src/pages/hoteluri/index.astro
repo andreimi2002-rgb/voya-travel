@@ -1,0 +1,45 @@
+---
+/**
+ * Lista hotelurilor din catalog, grupate pe țări. Fiecare hotel are o singură fișă, oricâți furnizori l-ar vinde.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HotelCard from '../../components/catalog/HotelCard.astro';
+import DemoNotice from '../../components/catalog/DemoNotice.astro';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildHotelCards } from '../../catalog/view.ts';
+import { countDemo } from '../../catalog/environment.ts';
+
+const { catalog } = getCatalog();
+const hotels = buildHotelCards(catalog, new Date());
+const countries = [...new Set(hotels.map(h => h.country))];
+---
+<BaseLayout title="Hoteluri" description="Hotelurile din catalogul VOYA Travel — în dezvoltare.">
+  <section class="catalog-hero">
+    <div class="shell">
+      <p class="eyebrow">Hoteluri</p>
+      <h1>Unde te <em>cazezi</em></h1>
+      <p class="catalog-hero__lead">
+        Fiecare hotel are o pagină proprie, cu informațiile verificate, facilitățile și toate ofertele în care apare.
+      </p>
+      {countDemo(catalog) > 0 && <DemoNotice />}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      {hotels.length === 0 ? (
+        <div class="catalog-empty">
+          <h2>Hotelurile vor fi publicate în curând.</h2>
+          <p>Fișele de hotel apar odată cu ofertele tour-operatorilor parteneri.</p>
+        </div>
+      ) : countries.map(country => (
+        <section class="hotel-country" aria-labelledby={`tara-${country}`}>
+          <h2 id={`tara-${country}`}>{country}</h2>
+          <div class="hotel-grid">
+            {hotels.filter(h => h.country === country).map(h => <HotelCard hotel={h} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildPackageCards, packageGroups } from '../../catalog/view.ts';
+import { countDemo } from '../../catalog/environment.ts';
+import { Icon } from '../brand/Icon.tsx';
+
+const { catalog } = getCatalog();
+const cards = buildPackageCards(catalog, new Date());
+const groups = packageGroups.map(g => ({ ...g, count: cards.filter(c => c.group === g.id).length })).filter(g => g.count > 0);
+const isDemo = countDemo(catalog) > 0;
+---
+{groups.length > 0 && (
+  <section class="section catalog-teaser" aria-labelledby="catalog-teaser-title">
+    <div class="shell catalog-teaser__inner" data-reveal>
+      <div>
+        <p class="eyebrow">Catalog {isDemo && <span class="demo-badge demo-badge--observed">Oferte observate</span>}</p>
+        <h2 id="catalog-teaser-title">{cards.length} oferte de răsfoit.</h2>
+        <p class="catalog-teaser__lead">
+          {isDemo
+            ? 'Oferte reale, observate la agenții din România, afișate ca reper de piață cât timp pregătim colaborările cu tour-operatorii.'
+            : 'Pachete de la tour-operatorii parteneri, pe categorii.'}
+        </p>
+        <a class="button" href="/pachete/">Vezi ofertele <Icon name="arrow" size={18} /></a>
+      </div>
+      <ul class="catalog-teaser__groups">
+        {groups.map(g => (
+          <li><a href={`/pachete/?tip=${g.id}#rezultate`}><span>{g.label}</span><strong>{g.count}</strong></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

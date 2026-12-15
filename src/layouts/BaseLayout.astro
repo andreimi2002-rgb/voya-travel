@@ -1,0 +1,57 @@
+---
+// Fonturi găzduite local (licență SIL OFL 1.1), fără servicii externe; includ subsetul latin-ext pentru ă, â, î, ș, ț.
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/montserrat/wght-italic.css';
+import '../styles/index.css';
+import { site } from '../config/site.ts';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+type Props = { title?: string; description?: string };
+const {
+  title = `${site.name} — ${site.slogan}`,
+  description = `${site.name} — ${site.slogan} Prototip privat al unei agenții de turism în curs de înființare.`,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Preview privat: indexarea este interzisă (vezi AGENTS.md, politica PREVIEW ONLY). -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{title} | Preview {site.version}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#continut">Sari la conținut</a>
+    <Header />
+    <main id="continut" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Animație discretă la apariția secțiunilor ([data-reveal]). Conținutul rămâne vizibil fără JS
+      // sau când utilizatorul preferă mișcare redusă.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        nodes.forEach(n => { if (n.getBoundingClientRect().top < window.innerHeight) n.classList.add('is-visible'); });
+        document.documentElement.classList.add('reveal-ready');
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        nodes.forEach(n => { if (!n.classList.contains('is-visible')) observer.observe(n); });
+      }
+    </script>
+  </body>
+</html>

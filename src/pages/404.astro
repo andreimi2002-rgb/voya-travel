@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Icon } from '../components/brand/Icon.tsx';
+---
+<BaseLayout title="Pagina nu există">
+  <section class="section not-found" aria-labelledby="nf-title">
+    <div class="shell">
+      <p class="eyebrow">Eroare 404</p>
+      <h1 id="nf-title">Această pagină nu există.</h1>
+      <p>Poate a fost mutată sau adresa conține o greșeală. Lumea te așteaptă în continuare de pe pagina principală.</p>
+      <a class="button" href="/">Înapoi la pagina principală <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+</BaseLayout>

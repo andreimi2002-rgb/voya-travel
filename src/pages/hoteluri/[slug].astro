@@ -1,0 +1,116 @@
+---
+/**
+ * Pagina unui hotel: fișa consolidată (registrul VOYA + feed-urile furnizorilor) și ofertele în care apare.
+ * Informațiile provin din surse publice sau de la furnizori; sursa și data verificării sunt afișate.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageCard from '../../components/catalog/PackageCard.astro';
+import { Icon } from '../../components/brand/Icon.tsx';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildHotelCards, buildHotelDetail } from '../../catalog/view.ts';
+import { plural } from '../../lib/format.ts';
+
+export function getStaticPaths() {
+  return buildHotelCards(getCatalog().catalog, new Date()).map(h => ({ params: { slug: h.slug }, props: { id: h.id } }));
+}
+
+const { id } = Astro.props as { id: string };
+const hotel = buildHotelDetail(getCatalog().catalog, id, new Date());
+if (!hotel) throw new Error(`Hotel inexistent: ${id}`);
+const stars = hotel.stars ? '★'.repeat(hotel.stars) : '';
+const [cover, ...more] = hotel.gallery;
+const place = [hotel.area, hotel.destination, hotel.country].filter(Boolean).join(', ');
+const isDemo = hotel.origin === 'demo';
+---
+<BaseLayout title={hotel.name} description={`${hotel.name} — ${place}. Informații și oferte. Prototip VOYA Travel.`}>
+  <section class="offer-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Navigare">
+        <a href="/hoteluri/">Hoteluri</a> <span aria-hidden="true">/</span>
+        <span>{hotel.country}</span> <span aria-hidden="true">/</span>
+        <span aria-current="page">{hotel.name}</span>
+      </nav>
+
+      <div class="offer-hero__grid">
+        <figure class="offer-hero__media">
+          {cover && <img src={cover.url} alt={hotel.imageIsDestination ? `${hotel.destination}, ${hotel.country}` : cover.alt} width={cover.width} height={cover.height} />}
+          {cover && (
+            <figcaption>
+              {hotel.imageIsDestination ? 'Fotografie a destinației, nu a hotelului' : 'Foto'}: {cover.credit.author} ·{' '}
+              {cover.credit.licenseUrl ? <a href={cover.credit.licenseUrl} rel="noopener license" target="_blank">{cover.credit.license}</a> : cover.credit.license}
+              {' '}· <a href={cover.credit.sourceUrl} rel="noopener" target="_blank">{cover.credit.source}</a>
+            </figcaption>
+          )}
+        </figure>
+
+        <div class="offer-hero__info">
+          <p class="eyebrow">{place}</p>
+          <h1>{hotel.name}</h1>
+          {stars && <p class="hotel-hero__stars"><span class="stars" aria-label={`${hotel.stars} stele`}>{stars}</span></p>}
+          {hotel.description && <p class="hotel-hero__lead">{hotel.description}</p>}
+          <dl class="hotel-facts">
+            {hotel.address && <><dt>Adresa</dt><dd>{hotel.address}</dd></>}
+            <dt>Oferte</dt>
+            <dd>{hotel.activeCount > 0 ? plural(hotel.activeCount, 'ofertă disponibilă', 'oferte disponibile') : 'Nicio ofertă disponibilă acum'}</dd>
+            {hotel.website && <><dt>Site oficial</dt><dd><a href={hotel.website} rel="noopener nofollow" target="_blank">{new URL(hotel.website).hostname.replace(/^www\./, '')} ↗</a></dd></>}
+          </dl>
+          <div class="hotel-hero__actions">
+            {hotel.packages.length > 0 && <a class="button" href="#oferte">Vezi ofertele <Icon name="arrow" size={18} /></a>}
+            <a class="button button--ghost" href={hotel.searchHref}>Caută în catalog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offer-body">
+    <div class="shell offer-body__grid">
+      <div>
+        <h2>Facilități</h2>
+        {hotel.facilities.length ? (
+          <div class="hotel-facilities">
+            {hotel.facilities.map(g => (
+              <div>
+                <h3>{g.label}</h3>
+                <ul class="check-list">{g.items.map(i => <li>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        ) : <p class="muted">Facilitățile nu sunt încă documentate. Le vom completa din informațiile furnizorilor.</p>}
+
+        {more.length > 0 && (
+          <div class="hotel-gallery">
+            <h2>Galerie</h2>
+            <div class="hotel-gallery__grid">
+              {more.map(m => (
+                <figure>
+                  <img src={m.url} alt={m.alt} width={m.width} height={m.height} loading="lazy" decoding="async" />
+                  <figcaption>{m.credit.author} · {m.credit.license}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <aside class="offer-side">
+        <h2>Despre informații</h2>
+        {hotel.info
+          ? <p>Date din surse publice, verificate pe {hotel.info.verifiedOn}: <a href={hotel.info.url} rel="noopener nofollow" target="_blank">sursa ↗</a>. Detaliile (facilități, program, taxe) se pot schimba; confirmarea finală vine de la hotel sau de la tour-operator.</p>
+          : <p>Datele provin de la furnizorii ofertelor. Confirmarea finală vine de la hotel sau de la tour-operator.</p>}
+        {isDemo && <p class="muted offer-side__conditions">Hotel real, prezentat în prototip împreună cu oferte observate în piață. VOYA nu are încă un contract pentru el.</p>}
+        {hotel.destinationText && <p><strong>{hotel.destination}.</strong> {hotel.destinationText}</p>}
+        <a class="button button--ghost" href="/hoteluri/">Toate hotelurile</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section hotel-offers" id="oferte" aria-labelledby="oferte-titlu">
+    <div class="shell">
+      <h2 id="oferte-titlu">Oferte la {hotel.name}</h2>
+      {hotel.packages.length
+        ? <div class="package-grid">{hotel.packages.map(c => <PackageCard card={c} />)}</div>
+        : <p class="muted">Nu avem încă oferte pentru acest hotel.</p>}
+    </div>
+  </section>
+</BaseLayout>
