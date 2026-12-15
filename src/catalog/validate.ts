@@ -97,6 +97,14 @@ export function validateCatalog(c: Catalog): CatalogIssue[] {
     if (o.price?.basis !== 'per-person' && o.price?.basis !== 'total') err('offers', o.id, 'Baza de preț trebuie să fie „per-person” sau „total”.');
     if (!availabilityValues.includes(o.availability)) err('offers', o.id, `Stare de disponibilitate necunoscută: „${o.availability}”.`);
 
+    if (o.observation) {
+      // Observațiile de piață sunt research, nu oferte vândute de VOYA: numai în date demo, cu sursă verificabilă.
+      if (o.origin !== 'demo') err('offers', o.id, 'O observație de piață poate exista numai în date demo.');
+      if (!o.observation.seller?.trim()) err('offers', o.id, 'Observația de piață trebuie să numească agenția sau platforma.');
+      if (!/^https:\/\//.test(o.observation.url ?? '')) err('offers', o.id, 'Observația de piață trebuie să aibă un link https către sursă.');
+      if (!isDateTime(o.observation.observedAt)) err('offers', o.id, 'Lipsește momentul observării (ISO 8601).');
+    }
+
     if (!isDateTime(o.verifiedAt)) err('offers', o.id, 'Lipsește momentul verificării (ISO 8601).');
     if (!isDateTime(o.expiresAt)) err('offers', o.id, 'Lipsește data expirării (ISO 8601).');
     else if (isDateTime(o.verifiedAt) && Date.parse(o.expiresAt) <= Date.parse(o.verifiedAt)) err('offers', o.id, 'Oferta expiră înainte de verificare.');

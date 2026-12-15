@@ -13,14 +13,14 @@ const isDemo = countDemo(catalog) > 0;
   <section class="section catalog-teaser" aria-labelledby="catalog-teaser-title">
     <div class="shell catalog-teaser__inner" data-reveal>
       <div>
-        <p class="eyebrow">Catalog {isDemo && <span class="demo-badge">Date de test</span>}</p>
-        <h2 id="catalog-teaser-title">{cards.length} pachete de răsfoit.</h2>
+        <p class="eyebrow">Catalog {isDemo && <span class="demo-badge demo-badge--observed">Oferte observate</span>}</p>
+        <h2 id="catalog-teaser-title">{cards.length} oferte de răsfoit.</h2>
         <p class="catalog-teaser__lead">
           {isDemo
-            ? 'Un catalog demonstrativ, cu destinații și hoteluri reale și prețuri de test, pentru a testa felul în care vor arăta ofertele.'
+            ? 'Oferte reale, observate la agenții din România, afișate ca reper de piață cât timp pregătim colaborările cu tour-operatorii.'
             : 'Pachete de la tour-operatorii parteneri, pe categorii.'}
         </p>
-        <a class="button" href="/pachete/">Vezi pachetele <Icon name="arrow" size={18} /></a>
+        <a class="button" href="/pachete/">Vezi ofertele <Icon name="arrow" size={18} /></a>
       </div>
       <ul class="catalog-teaser__groups">
         {groups.map(g => (

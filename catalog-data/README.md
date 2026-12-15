@@ -12,5 +12,5 @@ Originea este dată de folder, nu de conținutul fișierului. Fiecare fișier JS
 { "meta": { "supplierId": "demo-voya" }, "suppliers": [], "destinations": [], "hotels": [], "packages": [], "offers": [] }
 ```
 
-Catalogul demonstrativ (40 de pachete) se adaugă în 0.2.1. În `commercial/` nu se adaugă nimic înainte de
+Din 0.2.2, `demo/` conține ofertele reale observate în piață (`piata-*.json`, câte un fișier pe agenție, generate de `scripts/demo/generate-catalog.ts`). În `commercial/` nu se adaugă nimic înainte de
 contracte, iar repository-ul trebuie să fie privat înainte de primele date reale ale furnizorilor.

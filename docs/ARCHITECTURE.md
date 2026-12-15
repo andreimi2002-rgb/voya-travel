@@ -58,11 +58,11 @@ rezumat focusat după validare, anunțuri `aria-live` la preselecții, contrast 
 
 | Modul | Punct de pornire |
 |---|---|
-| Catalog de pachete | **Implementat în 0.2.0** (`src/catalog/`, vezi docs/CATALOG.md). `TripRequest` devine criteriul de filtrare în 0.2.2. |
+| Catalog de pachete | **Implementat în 0.2.0** (`src/catalog/`, vezi docs/CATALOG.md). `TripRequest` devine criteriul de filtrare în 0.2.3. |
 | Integrări tour-operatori (API/XML/JSON/CSV) | Contractul `SourceAdapter` și adaptoarele JSON, CSV și manual există (`src/catalog/adapters/`). XML/API se adaugă per furnizor, rulate la build sau pe server, niciodată în browser (chei API). |
 | Panou de administrare | Aplicație sau rută separată, cu autentificare, înainte de orice date personale reale. |
 | VOYA Offer Studio | Consumă `TripRequest` + pachete din catalog; reutilizează `domain/` și `lib/`. |
 | CRM | Solicitările pornesc din rezumatul configuratorului, după definirea bazei legale GDPR. |
 | Motor de rezervări | Numai după contracte, verificare preț/disponibilitate în timp real și formalități juridice. |
 
-Rutarea este dată de `src/pages/` (Astro). Paginile de hotel și ofertă (0.2.3) se vor genera static din catalog.
+Rutarea este dată de `src/pages/` (Astro). Paginile de ofertă `/pachete/[id]/` (0.2.2) se generează static din catalog; paginile de hotel urmează în 0.2.4.

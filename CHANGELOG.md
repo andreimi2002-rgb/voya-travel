@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.2 — Oferte reale observate în piață (15.12.2026, branch `feat/market-offers-022`, nepublicat)
+
+Decizia proprietarului: pachetele demonstrative devin oferte reale, disponibile acum la agenții din România, cu câte o singură plecare. Ele sunt afișate ca research de piață, nu ca oferte VOYA.
+
+- **30 de oferte observate pe 15.12.2026:** 9 sejururi charter, 10 circuite, 6 city break-uri și 5 cazări sau sejururi scurte. Surse: Coral Travel, Eximtur, Europa Travel, Montana Travel, Ecovoyage Tour (prin Infoturism), Ocazii Turistice, Dolphin Travel, Travelminit și Avraam Travel. Lista completă este în [docs/MARKET_OFFERS.md](docs/MARKET_OFFERS.md).
+- **Eliminate complet** cele 10 pachete fără o ofertă reală cu dată: Zakynthos, Barcelona, Viena, Budapesta, Amsterdam, Albena, Bansko, Thassos, Halkidiki și Paralia Katerini. Au fost eliminate și destinațiile și fotografiile lor.
+- **Datele preluate sunt doar faptele ofertei:** hotel, dată, nopți, masă, preț, servicii. Nu am copiat texte sau fotografii ale agențiilor. Fiecare ofertă are un link către sursă și data observației.
+- **Model:**
+  - `Offer.observation` (agenție, URL, data observației, preț „de la”, observații), acceptat numai în date demo;
+  - regimul de masă `conform-ofertei`;
+  - `TravelPackage.accommodation` pentru circuite fără hotel nominalizat.
+- **Expirare și vechime:** ofertele expiră cu o zi înainte de plecare. După 7 zile, observația apare ca „de reverificat”. Reverificarea se face manual, la cerere, fără scraping.
+- **Pagini noi `/pachete/[id]/`** pentru fiecare ofertă: fotografie, hotel, plecare și preț, observații, servicii incluse și neincluse, sursa.
+  - Butonul **„Rezervă”** deschide un ecran informativ: rezervările nu sunt active și nu se trimit și nu se salvează date.
+- **Cardurile** au eticheta „Ofertă observată”, numele agenției, data plecării, baza prețului (per persoană sau total) și linkul „Vezi oferta”.
+- Furnizorii demo sunt acum agențiile observate, fără comision și fără contract. Producția rămâne blocată pentru orice date demo.
+- Teste rescrise pentru catalogul de piață (45 în total).
+
 ## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
 
 - 40 de pachete demonstrative în formatul universal, de la doi furnizori demonstrativi: 10 sejururi charter, 10 circuite, 10 city break-uri și 10 cazări individuale (România, Bulgaria, Grecia).

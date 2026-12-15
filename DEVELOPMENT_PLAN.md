@@ -19,8 +19,8 @@ Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și D
 
 Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implementare în 0.1.0.
 
-- **Catalog demonstrativ:** în perioada de dezvoltare folosim un catalog de 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia.
-- **Date reale vs. date de test:** putem folosi hoteluri și destinații reale, cu informații documentate (sursă, dată a verificării) și fotografii autorizate. Tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca **date de test**, atât în date, cât și vizibil în interfață.
+- **Catalog de dezvoltare:** din 0.2.2 folosim oferte reale observate în piață, la agenții din România: 30 de oferte, câte o plecare fiecare (decizie 15.12.2026). Acestea înlocuiesc cele 40 de pachete de test din 0.2.1. Ofertele sunt afișate ca research de piață, cu sursa, și nu sunt comercializate de VOYA.
+- **Date reale vs. date de test:** putem folosi hoteluri și destinații reale, cu informații documentate (sursă, dată a verificării) și fotografii autorizate. Tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca **date de test**, atât în date, cât și vizibil în interfață. Din 0.2.2, ofertele reale observate se marchează „Ofertă observată”, cu agenția sursă și data observației.
 - **Model universal de produs turistic:** independent de furnizor, cu import prin API, XML, JSON, CSV și introducere manuală din panoul de administrare; fiecare sursă trece printr-un adaptor care normalizează datele în același model.
 - **Fără reconstruire la trecerea în comercial:** interfața și motorul de căutare consumă exclusiv modelul universal, deci înlocuirea datelor demonstrative cu pachete comerciale reale nu necesită rescrierea lor.
 - **Medii strict separate:** Development (localhost), Deploy Preview și Production au configurații și surse de date separate. Datele demonstrative nu trebuie să ajungă niciodată în producție (verificare automată la build: build-ul de producție eșuează dacă găsește înregistrări marcate ca test).
@@ -28,7 +28,7 @@ Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implem
 - **PREVIEW ONLY rămâne în vigoare:** fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
 
 ## 0.2.0 — Motor universal de pachete turistice
-**Framework (decizie 15.12.2026): Astro**, cu `@astrojs/react` pentru componentele interactive existente (configuratorul devine „island”). Output static (`dist/`), fără adaptor Netlify, pentru portabilitate; paginile de hotel/ofertă (0.2.3) se generează ca HTML la build. Migrarea păstrează `domain/`, `lib/`, `data/` și stilurile din 0.1.0.
+**Framework (decizie 15.12.2026): Astro**, cu `@astrojs/react` pentru componentele interactive existente (configuratorul devine „island”). Output static (`dist/`), fără adaptor Netlify, pentru portabilitate; paginile de ofertă (0.2.2) și de hotel (0.2.4) se generează ca HTML la build. Migrarea păstrează `domain/`, `lib/`, `data/` și stilurile din 0.1.0.
 
 Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
 
@@ -36,11 +36,23 @@ Model de date independent de furnizor: pachet, hotel, destinație, plecare, furn
 Realizat: hoteluri reale (informații publice, fără fotografii), fotografii de destinații de pe Wikimedia Commons cu licență liberă, pagini `/pachete/` și `/credite-foto/`. Detalii în docs/CATALOG.md.
 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia. Cazările individuale folosesc transportul `fara-transport` din model. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
 
-## 0.2.2 — Motor de căutare și filtre avansate
+## 0.2.2 — Oferte reale observate în piață (branch `feat/market-offers-022`)
+Decizie 15.12.2026. Fiecare pachet demo devine o ofertă reală disponibilă acum la o agenție din România, cu o singură plecare. Cele 10 pachete fără ofertă reală au fost eliminate, deci rămân 30.
+
+Ce conține:
+- etichetă „observată la [agenție]”, link către sursă și data observației;
+- preluăm doar faptele ofertei;
+- expirare la plecare și marcaj „de reverificat” după 7 zile;
+- pagini statice de ofertă `/pachete/[id]/`;
+- „Rezervă” deschide doar un ecran informativ, fără colectare de date.
+
+Reverificarea se face manual, la cerere, prin `scripts/demo/packages.ts` și `generate-catalog.ts`. Lista ofertelor: docs/MARKET_OFFERS.md.
+
+## 0.2.3 — Motor de căutare și filtre avansate
 Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
 
-## 0.2.3 — Pagini individuale de hotel și ofertă
-Pagini de hotel și de ofertă cu URL propriu, galerie autorizată, servicii incluse/excluse, condiții, data verificării și marcajul „date de test” unde este cazul. Fără rezervare sau plată.
+## 0.2.4 — Pagini individuale de hotel
+Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele asociate. Paginile de ofertă există din 0.2.2. Fără rezervare sau plată.
 
 ## 0.3.0 — Administrare și solicitări
 Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.

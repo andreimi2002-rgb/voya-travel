@@ -131,18 +131,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Ribeira_from_Cais_de_Gaia,_20250605_1628_9890.jpg",
     "verifiedAt": "2026-12-15"
   },
-  "dubrovnik": {
-    "destinationId": "dubrovnik",
-    "file": "File:Dubrovnik Old Town 1.jpg",
-    "url": "/media/demo/dubrovnik.jpg",
-    "width": 1200,
-    "height": 739,
-    "author": "kallerna",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubrovnik_Old_Town_1.jpg",
-    "verifiedAt": "2026-12-15"
-  },
   "kotor": {
     "destinationId": "kotor",
     "file": "File:Kotor and Boka kotorska - view from city wall.jpg",
@@ -153,18 +141,6 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotor_and_Boka_kotorska_-_view_from_city_wall.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "valea-loarei": {
-    "destinationId": "valea-loarei",
-    "file": "File:Chambord Castle Northwest facade.jpg",
-    "url": "/media/demo/valea-loarei.jpg",
-    "width": 1200,
-    "height": 481,
-    "author": "Benh LIEU SONG",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chambord_Castle_Northwest_facade.jpg",
     "verifiedAt": "2026-12-15"
   },
   "petra": {
@@ -203,18 +179,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palermo_Cathedral_BW_2025-04-29_11-14-42.jpg",
     "verifiedAt": "2026-12-15"
   },
-  "barcelona": {
-    "destinationId": "barcelona",
-    "file": "File:Evening light over Barcelona.jpg",
-    "url": "/media/demo/barcelona.jpg",
-    "width": 1200,
-    "height": 560,
-    "author": "M McBey",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evening_light_over_Barcelona.jpg",
-    "verifiedAt": "2026-12-15"
-  },
   "praga": {
     "destinationId": "praga",
     "file": "File:North view of Charles Bridge from Mánesův most, Prague 20160808 1.jpg",
@@ -239,18 +203,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:London,_Tower_Bridge_--_2016_--_4676.jpg",
     "verifiedAt": "2026-12-15"
   },
-  "amsterdam": {
-    "destinationId": "amsterdam",
-    "file": "File:Water reflection of canal houses at blue hour in Damrak Amsterdam the Netherlands.jpg",
-    "url": "/media/demo/amsterdam.jpg",
-    "width": 1200,
-    "height": 960,
-    "author": "Basile Morin",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_canal_houses_at_blue_hour_in_Damrak_Amsterdam_the_Netherlands.jpg",
-    "verifiedAt": "2026-12-15"
-  },
   "mamaia": {
     "destinationId": "mamaia",
     "file": "File:Beach in Mamaia (cropped).jpg",
@@ -263,42 +215,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_in_Mamaia_(cropped).jpg",
     "verifiedAt": "2026-12-15"
   },
-  "thassos": {
-    "destinationId": "thassos",
-    "file": "File:Golden Beach and Skala Potamia (Thassos) . Viewed from Mount Ipsarion (Thassos).jpg",
-    "url": "/media/demo/thassos.jpg",
-    "width": 1200,
-    "height": 552,
-    "author": "Sli23121953",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Beach_and_Skala_Potamia_(Thassos)_._Viewed_from_Mount_Ipsarion_(Thassos).jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "halkidiki": {
-    "destinationId": "halkidiki",
-    "file": "File:Karidi Beach - Vourvourou, Sithonia, Greece - panoramio.jpg",
-    "url": "/media/demo/halkidiki.jpg",
-    "width": 1200,
-    "height": 676,
-    "author": "Srđan Mijatov",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karidi_Beach_-_Vourvourou,_Sithonia,_Greece_-_panoramio.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "sevilla": {
-    "destinationId": "sevilla",
-    "file": "File:Plaza de España (Sevilla) - 01.jpg",
-    "url": "/media/demo/sevilla.jpg",
-    "width": 1200,
-    "height": 800,
-    "author": "Carlos Delgado",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_(Sevilla)_-_01.jpg",
-    "verifiedAt": "2026-12-15"
-  },
   "rodos": {
     "destinationId": "rodos",
     "file": "File:Pier at Lindos. Rhodes, Greece.jpg",
@@ -309,18 +225,6 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pier_at_Lindos._Rhodes,_Greece.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "zakynthos": {
-    "destinationId": "zakynthos",
-    "file": "File:Zakintos - panorama.jpg",
-    "url": "/media/demo/zakynthos.jpg",
-    "width": 1200,
-    "height": 900,
-    "author": "Mich973",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zakintos_-_panorama.jpg",
     "verifiedAt": "2026-12-15"
   },
   "antalya": {
@@ -455,30 +359,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
     "verifiedAt": "2026-12-15"
   },
-  "viena": {
-    "destinationId": "viena",
-    "file": "File:Palais Schwarzenberg Wien Sept 2020 1.jpg",
-    "url": "/media/demo/viena.jpg",
-    "width": 1200,
-    "height": 799,
-    "author": "Kasa Fue",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "budapesta": {
-    "destinationId": "budapesta",
-    "file": "File:View from Gellért Hill to the Danube, Hungary - Budapest (28493220635).jpg",
-    "url": "/media/demo/budapesta.jpg",
-    "width": 1200,
-    "height": 621,
-    "author": "Visions of Domino",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_(28493220635).jpg",
-    "verifiedAt": "2026-12-15"
-  },
   "poiana-brasov": {
     "destinationId": "poiana-brasov",
     "file": "File:Poiana Brasov.jpg",
@@ -525,42 +405,6 @@
     "license": "CC BY-SA 2.0 de",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goldstrand.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "albena": {
-    "destinationId": "albena",
-    "file": "File:Albena resort Boby Dimitrov.jpg",
-    "url": "/media/demo/albena.jpg",
-    "width": 1200,
-    "height": 800,
-    "author": "Boby Dimitrov from Sofia, Bulgaria",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albena_resort_Boby_Dimitrov.jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "bansko": {
-    "destinationId": "bansko",
-    "file": "File:Bansko ski resort (23917454674).jpg",
-    "url": "/media/demo/bansko.jpg",
-    "width": 1200,
-    "height": 798,
-    "author": "www.bdmundo.com",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bansko_ski_resort_(23917454674).jpg",
-    "verifiedAt": "2026-12-15"
-  },
-  "paralia-katerini": {
-    "destinationId": "paralia-katerini",
-    "file": "File:Paralia, Pieria E9.jpg",
-    "url": "/media/demo/paralia-katerini.jpg",
-    "width": 1200,
-    "height": 800,
-    "author": "Elena Chochkova",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paralia,_Pieria_E9.jpg",
     "verifiedAt": "2026-12-15"
   }
 }

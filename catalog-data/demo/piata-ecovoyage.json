@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "supplierId": "piata-ecovoyage",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Ecovoyage Tour (anunț pe Infoturism) pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-ecovoyage",
+      "name": "Ecovoyage Tour (anunț pe Infoturism)",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [],
+  "packages": [
+    {
+      "id": "demo-ci-andaluzia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-ecovoyage",
+        "externalId": "DEMO-CI-ANDALUZIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Spania: Andaluzia",
+      "destinationIds": [
+        "granada"
+      ],
+      "hotelIds": [],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hotel de 4★ pe Costa del Sol",
+      "inclusions": [
+        "Zbor direct București – Málaga, cu bagaje și taxe de aeroport",
+        "Transferuri aeroport – hotel",
+        "7 nopți cu mic dejun",
+        "Excursii incluse: Costa del Sol, Granada și Alhambra",
+        "Însoțitor de grup vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Pachet de excursii opționale — Ronda, Gibraltar, Córdoba, Sevilla (390 €)",
+        "Cine (pachet opțional, 99 €)",
+        "Asigurare de călătorie",
+        "Bacșișuri recomandate (25 €)"
+      ],
+      "conditions": "Ofertă observată la Ecovoyage Tour (anunț pe Infoturism) pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ci-andaluzia-20270325",
+      "origin": "demo",
+      "packageId": "demo-ci-andaluzia",
+      "source": {
+        "supplierId": "piata-ecovoyage",
+        "externalId": "DEMO-CI-ANDALUZIA-2027-03-25",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-04-01",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 994,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-24T23:59:59Z",
+      "observation": {
+        "seller": "Ecovoyage Tour (anunț pe Infoturism)",
+        "url": "https://www.infoturism.ro/circuite/spania/25-03-circuit-spania-andaluzia-avion-7-nopti_182865.html",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Sevilla face parte din pachetul opțional de excursii.",
+          "Grup minim 25 de persoane."
+        ]
+      }
+    }
+  ]
+}

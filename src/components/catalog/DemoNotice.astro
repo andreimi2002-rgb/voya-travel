@@ -1,9 +1,9 @@
 ---
-/** Avertisment vizibil pentru orice pagină care afișează date demonstrative. */
+/** Avertisment vizibil pentru paginile care afișează date demonstrative (oferte observate în piață). */
 type Props = { compact?: boolean };
 const { compact = false } = Astro.props;
 ---
-<aside class={`demo-notice${compact ? ' demo-notice--compact' : ''}`} role="note" aria-label="Date de test">
-  <span class="demo-badge">Date de test</span>
-  <p>Catalog demonstrativ pentru dezvoltare: destinațiile și hotelurile sunt reale, dar <strong>prețurile, plecările și disponibilitatea sunt inventate</strong> și nu sunt oferte ale hotelurilor sau ale tour-operatorilor. Nimic nu poate fi rezervat.</p>
+<aside class={`demo-notice${compact ? ' demo-notice--compact' : ''}`} role="note" aria-label="Despre aceste oferte">
+  <span class="demo-badge demo-badge--observed">Oferte observate</span>
+  <p>Prototip pentru dezvoltare: ofertele sunt <strong>reale, observate la agenții din România pe 15 decembrie 2026</strong>, ca reper de piață. VOYA nu le comercializează încă, prețurile se pot schimba, iar rezervările nu sunt active. Fiecare ofertă are link către sursă.</p>
 </aside>

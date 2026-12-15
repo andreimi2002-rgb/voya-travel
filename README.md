@@ -1,9 +1,9 @@
-# VOYA Travel — 0.2.1 (prototip privat)
+# VOYA Travel — 0.2.2 (prototip privat)
 
 > **Lumea te așteaptă.**
 
 Fundația digitală a VOYA Travel, viitoare agenție de turism revânzătoare pentru piața din România. Numele de brand este provizoriu.
-Catalogul de pe `/pachete/` conține **40 de pachete demonstrative**: destinații și hoteluri reale, dar prețuri și disponibilitate de test ([docs/CATALOG.md](docs/CATALOG.md)). Nu există încă oferte reale, rezervări, preluare de date personale sau plăți.
+Catalogul de pe `/pachete/` conține **30 de oferte reale observate în piață** pe 15.12.2026, la agenții din România. Fiecare ofertă are link către sursă ([docs/MARKET_OFFERS.md](docs/MARKET_OFFERS.md), [docs/CATALOG.md](docs/CATALOG.md)). Ofertele nu sunt comercializate de VOYA. Butonul „Rezervă” afișează doar un ecran informativ: nu există rezervări, preluare de date personale sau plăți.
 
 ## Politica de deployment — PREVIEW ONLY
 
@@ -25,6 +25,11 @@ npm.cmd run dev        # http://localhost:4321
 npm.cmd run build      # astro check + verificare catalog + build static în dist/
 npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 ```
+
+## Ce conține 0.2.2
+
+- 30 de oferte reale observate (9 charter, 10 circuite, 6 city break, 5 cazări), fiecare cu o singură plecare, agenția sursă și data observației.
+- Pagini de ofertă `/pachete/[id]/`, generate static, cu ecranul informativ „Rezervă”.
 
 ## Ce conține 0.2.0
 

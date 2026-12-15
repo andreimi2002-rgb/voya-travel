@@ -81,7 +81,8 @@ export type Hotel = {
   source?: SourceRef;
 };
 
-export type ProductMealPlan = Exclude<MealPlan, 'indiferent'>;
+/** 'conform-ofertei' — sursa nu precizează regimul de masă (de ex. listări de oferte fără detalii). */
+export type ProductMealPlan = Exclude<MealPlan, 'indiferent'> | 'conform-ofertei';
 export type ProductTransport = Exclude<Transport, 'indiferent'> | 'fara-transport';
 
 /** Produsul stabil: ce se vinde, independent de dată și preț. */
@@ -96,6 +97,8 @@ export type TravelPackage = {
   nights: number;
   transport: ProductTransport;
   mealPlan: ProductMealPlan;
+  /** Descrierea cazării când pachetul nu are un hotel unic (de ex. circuite: „Hoteluri de 3★ pe traseu”). */
+  accommodation?: string;
   inclusions: string[];
   exclusions: string[];
   conditions?: string;
@@ -119,6 +122,23 @@ export type Occupancy = { adults: number; childrenAges: number[] };
  */
 export type Availability = 'confirmed' | 'on-request' | 'unknown' | 'sold-out';
 
+/**
+ * Observație de piață: o ofertă publică văzută la o agenție sau platformă (research de piață, nu ofertă VOYA).
+ * Permisă numai pentru date 'demo' — nu ajunge niciodată în producție și nu implică un parteneriat.
+ */
+export type MarketObservation = {
+  /** Agenția sau platforma la care a fost văzută oferta. */
+  seller: string;
+  /** Pagina publică a ofertei. */
+  url: string;
+  /** Momentul observării (ISO 8601). */
+  observedAt: string;
+  /** Prețul era afișat ca „de la” (minim al perioadei / al tipului de cameră). */
+  fromPrice: boolean;
+  /** Precizări și neconcordanțe observate pe pagina sursei. */
+  notes: string[];
+};
+
 /** Oferta volatilă: o plecare concretă, cu preț și disponibilitate la un moment dat. */
 export type Offer = {
   id: string;
@@ -138,6 +158,8 @@ export type Offer = {
   expiresAt: string;
   /** Comision specific ofertei — intern; are prioritate față de cel implicit al furnizorului. */
   commission?: Commission;
+  /** Prezentă dacă oferta este o observație de piață (date demo). */
+  observation?: MarketObservation;
 };
 
 export type Catalog = {
@@ -156,4 +178,4 @@ export type CatalogEntity = (typeof catalogEntities)[number];
 export const availabilityValues: readonly Availability[] = ['confirmed', 'on-request', 'unknown', 'sold-out'];
 export const currencyValues: readonly Currency[] = ['RON', 'EUR'];
 export const transportValues: readonly ProductTransport[] = ['avion', 'autocar', 'autoturism', 'tren', 'fara-transport'];
-export const mealPlanValues: readonly ProductMealPlan[] = ['fara-masa', 'mic-dejun', 'demipensiune', 'pensiune-completa', 'all-inclusive', 'ultra-all-inclusive'];
+export const mealPlanValues: readonly ProductMealPlan[] = ['fara-masa', 'mic-dejun', 'demipensiune', 'pensiune-completa', 'all-inclusive', 'ultra-all-inclusive', 'conform-ofertei'];

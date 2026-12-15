@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "supplierId": "piata-travelminit",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Travelminit pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-travelminit",
+      "name": "Travelminit",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [
+    {
+      "id": "hotel-cz-mamaia",
+      "origin": "demo",
+      "name": "Hotel Splendid Conference & Spa (Adults Only 16+)",
+      "destinationId": "mamaia",
+      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://travelminit.ro/mamaia-673957",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cz-poiana",
+      "origin": "demo",
+      "name": "Teleferic Grand Hotel",
+      "destinationId": "poiana-brasov",
+      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://travelminit.ro/poiana-brasov",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cz-sinaia",
+      "origin": "demo",
+      "name": "Hotel Sinaia",
+      "destinationId": "sinaia",
+      "area": "centru",
+      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://travelminit.ro/hotel-sinaia-sinaia",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cz-felix",
+      "origin": "demo",
+      "name": "Hotel Poienița",
+      "destinationId": "baile-felix",
+      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://travelminit.ro/hotel-poienita-baile-felix",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-cz-mamaia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-MAMAIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Mamaia",
+      "destinationIds": [
+        "mamaia"
+      ],
+      "hotelIds": [
+        "hotel-cz-mamaia"
+      ],
+      "nights": 1,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 1 noapte pentru 2 oaspeți",
+        "Mic dejun"
+      ],
+      "exclusions": [
+        "Transport"
+      ],
+      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-poiana",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-POIANA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Poiana Brașov",
+      "destinationIds": [
+        "poiana-brasov"
+      ],
+      "hotelIds": [
+        "hotel-cz-poiana"
+      ],
+      "nights": 1,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 1 noapte pentru 2 oaspeți",
+        "Mic dejun"
+      ],
+      "exclusions": [
+        "Transport"
+      ],
+      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-sinaia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-SINAIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Sinaia",
+      "destinationIds": [
+        "sinaia"
+      ],
+      "hotelIds": [
+        "hotel-cz-sinaia"
+      ],
+      "nights": 1,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 1 noapte pentru 2 oaspeți",
+        "Mic dejun"
+      ],
+      "exclusions": [
+        "Transport"
+      ],
+      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-felix",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-FELIX",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Băile Felix",
+      "destinationIds": [
+        "baile-felix"
+      ],
+      "hotelIds": [
+        "hotel-cz-felix"
+      ],
+      "nights": 1,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 1 noapte pentru 2 oaspeți",
+        "Mic dejun"
+      ],
+      "exclusions": [
+        "Transport"
+      ],
+      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-cz-mamaia-20261216",
+      "origin": "demo",
+      "packageId": "demo-cz-mamaia",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-MAMAIA-2026-12-16",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2026-12-16",
+      "returnDate": "2026-12-17",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 375,
+        "currency": "RON",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2026-12-15T23:59:59Z",
+      "observation": {
+        "seller": "Travelminit",
+        "url": "https://travelminit.ro/mamaia-673957",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți."
+        ]
+      }
+    },
+    {
+      "id": "demo-cz-poiana-20270307",
+      "origin": "demo",
+      "packageId": "demo-cz-poiana",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-POIANA-2027-03-07",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-07",
+      "returnDate": "2027-03-08",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 930,
+        "currency": "RON",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-06T23:59:59Z",
+      "observation": {
+        "seller": "Travelminit",
+        "url": "https://travelminit.ro/poiana-brasov",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți."
+        ]
+      }
+    },
+    {
+      "id": "demo-cz-sinaia-20261220",
+      "origin": "demo",
+      "packageId": "demo-cz-sinaia",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-SINAIA-2026-12-20",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2026-12-20",
+      "returnDate": "2026-12-21",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 396,
+        "currency": "RON",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2026-12-19T23:59:59Z",
+      "observation": {
+        "seller": "Travelminit",
+        "url": "https://travelminit.ro/hotel-sinaia-sinaia",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.",
+          "Cameră dublă cu vedere spre munte; tarif redus de la 438 lei."
+        ]
+      }
+    },
+    {
+      "id": "demo-cz-felix-20270110",
+      "origin": "demo",
+      "packageId": "demo-cz-felix",
+      "source": {
+        "supplierId": "piata-travelminit",
+        "externalId": "DEMO-CZ-FELIX-2027-01-10",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-10",
+      "returnDate": "2027-01-11",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 326,
+        "currency": "RON",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-09T23:59:59Z",
+      "observation": {
+        "seller": "Travelminit",
+        "url": "https://travelminit.ro/hotel-poienita-baile-felix",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.",
+          "Tarif redus de la 651 lei (−50%)."
+        ]
+      }
+    }
+  ]
+}

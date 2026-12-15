@@ -1,5 +1,7 @@
 # Research de piață — prețuri de vacanțe în România (15.12.2026)
 
+> **0.2.2:** ofertele concrete observate pe 15.12.2026 (30, câte o plecare, cu link către sursă) sunt în [MARKET_OFFERS.md](MARKET_OFFERS.md). Observațiile despre surse sunt la final, în „Ce am învățat din colectarea ofertelor”.
+
 **Scop:**
 - prețurile catalogului demonstrativ (0.2.1) să fie realiste;
 - o imagine de ansamblu asupra pieței.
@@ -64,12 +66,12 @@
 | Thassos / Halkidiki | pachete de la ~200–320 €; reduceri early booking de până la 30–40% (DirectBooking) |
 | România 4★ (sărbători 2026) | Poiana Brașov ~2.000 lei/cameră; Sinaia ~1.800 lei; Băile Felix ~2.750 lei cu demipensiune (Biz Brașov) |
 
-## Cum am folosit reperele în catalogul demo
+## Cum am folosit reperele în catalogul demo (0.2.1, înlocuit în 0.2.2)
 
 - Hotelurile alese sunt reale și majoritatea sunt de 4–5★, deci prețurile de test sunt peste minimul pieței. De exemplu, Creta 5★ AI e la ~1.000 €, față de „de la” 320 € pentru hoteluri mai simple.
 - Circuitele, city break-urile și cazările sunt plasate în intervalele găsite pentru categoria respectivă.
 - Generatorul variază prețul cu ±10% pe plecare și îl crește ușor pentru plecările mai târzii.
-- Toate prețurile rămân **date de test** și sunt etichetate ca atare.
+- În 0.2.1, toate prețurile erau **date de test** și erau etichetate ca atare. Din 0.2.2 catalogul folosește oferte reale observate ([MARKET_OFFERS.md](MARKET_OFFERS.md)).
 
 ## Surse
 
@@ -98,3 +100,12 @@
 - Radar Firme, Dertour: https://radarfirme.ro/bucuresti/sectorul-2/dertour-romania-sa-39257566
 - Risco, Karpaten și Christian Tour: https://www.risco.ro/en/suport/comunicate-risco/karpaten-si-christian-tour-in-fruntea-agentiilor-de-turism-join-up-accelereaza-dar-ramane-pe-pierdere-6176
 - News18, top agenții 2026: https://www.news18.ro/travel/top-5-cele-mai-sigure-agentii-de-turism-din-romania-in-2026-au-cel-mai-mare-volum-de-vanzari-si-cifrele-financiare-in-crestere-51203.html
+
+## Ce am învățat din colectarea ofertelor (0.2.2)
+
+- **Site-uri care se pot citi ca pagini publice** (oferte cu dată, hotel și preț în HTML): Coral Travel, Eximtur, Europa Travel, Dolphin Travel, Montana Travel, Ocazii Turistice, Travelminit, Avraam Travel și anunțurile de pe Infoturism.
+- **Site-uri care afișează prețurile doar dinamic**, după o căutare în motorul de rezervare, sau care refuză accesul automat: Christian Tour, Karpaten, Paralela 45. Pentru acestea, observarea manuală sau, după contract, accesul prin API/XML este singura cale realistă.
+- **Prețurile sunt afișate pe baze diferite:** „de la … / persoană” (Coral, circuite) sau total pentru 2 adulți (Eximtur, Coral pe pagina hotelului). Pentru comparații corecte, modelul păstrează baza prețului pe fiecare ofertă.
+- **Neconcordanțe frecvente în sursă:** durata din titlu diferă de program, regimul de masă lipsește, termenele early booking au expirat, dar sunt încă afișate. Le-am notat pe fiecare ofertă și nu le-am corectat după presupuneri.
+- **City break-urile** sunt vândute mai ales ca pachete dinamice (zbor de linie + hotel), cu plecări și din Constanța. Cazările în România sunt dominate de platforme de rezervare (Travelminit), cu prețuri per noapte, total pentru cameră.
+- **Agenții de evitat ca sursă:** Veltravel este în insolvență (observat în research, nefolosit).

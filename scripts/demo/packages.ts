@@ -1,22 +1,40 @@
 /**
- * Definițiile celor 40 de pachete demonstrative (0.2.1):
- * 10 sejururi charter · 10 circuite · 10 city break-uri · 10 cazări individuale (RO, BG, GR).
+ * Catalogul demonstrativ 0.2.2 — oferte REALE observate pe 15.12.2026 la agenții și platforme din România
+ * (research de piață; decizia proprietarului din 15.12.2026). Câte o plecare pe pachet.
  *
- * Destinațiile și hotelurile sunt reale (informații publice: nume, localitate, categorie, facilități generale).
- * Prețurile, plecările și disponibilitatea sunt DATE DE TEST, nu oferte ale hotelurilor sau ale tour-operatorilor.
- * Prețurile de bază sunt calibrate pe ofertele publice ale agențiilor din România (docs/MARKET_RESEARCH.md, 15.12.2026).
- * Catalogul se șterge când intră pachetele reale de la furnizorii cu contract.
+ * - Nu sunt oferte VOYA: VOYA nu are încă contracte cu tour-operatorii. Interfața le prezintă ca „observate la …”,
+ *   cu link către sursă, iar „Rezervă” se oprește la un ecran informativ, fără date personale.
+ * - Preluăm numai faptele ofertei (hotel, dată, masă, preț, servicii incluse), fără texte sau fotografii ale agențiilor.
+ * - Datele sunt de tip 'demo': nu ajung niciodată în producție.
+ * - Unde pagina sursei nu precizează un detaliu (stele, regim de masă), câmpul rămâne gol / „conform ofertei”.
+ * - Pachetele pentru care nu am găsit o ofertă reală datată au fost scoase din catalog (decizia proprietarului).
  */
 import type { CategoryId } from '../../src/data/categories.ts';
 import type { Currency, ProductMealPlan, ProductTransport } from '../../src/catalog/model.ts';
 
-export type DemoGroup = 'charter' | 'circuit' | 'city-break' | 'cazare';
+export const OBSERVED_AT = '2026-12-15T12:00:00Z';
 
-export type DemoHotel = { name: string; stars: number; area?: string; facilities: string[] };
+/** Agențiile și platformele la care au fost observate ofertele. */
+export const sellers = {
+  'piata-coral-travel': 'Coral Travel',
+  'piata-eximtur': 'Eximtur',
+  'piata-montana-travel': 'Montana Travel',
+  'piata-ecovoyage': 'Ecovoyage Tour (anunț pe Infoturism)',
+  'piata-europa-travel': 'Europa Travel',
+  'piata-ocazii-turistice': 'Ocazii Turistice',
+  'piata-dolphin-travel': 'Dolphin Travel',
+  'piata-travelminit': 'Travelminit',
+  'piata-avraam-travel': 'Avraam Travel',
+} as const;
+export type SellerId = keyof typeof sellers;
+
+export type DemoGroup = 'charter' | 'circuit' | 'city-break' | 'cazare';
+export type DemoHotel = { name: string; stars?: number; area?: string };
 
 export type DemoPackage = {
   id: string;
-  supplier: 'demo-to-a' | 'demo-to-b';
+  seller: SellerId;
+  url: string;
   group: DemoGroup;
   productType: CategoryId;
   title: string;
@@ -25,97 +43,195 @@ export type DemoPackage = {
   transport: ProductTransport;
   mealPlan: ProductMealPlan;
   hotel?: DemoHotel;
-  departureCities: string[];
-  /** Preț de bază de test, per persoană în cameră dublă. */
-  basePrice: number;
+  /** Pentru circuite: categoria cazării pe traseu, așa cum o descrie sursa. */
+  accommodation?: string;
+  departureDate: string;
+  departureCity: string | null;
+  price: number;
   currency: Currency;
-  /** Prima plecare (AAAA-LL-ZZ) și intervalul dintre plecări, în zile. */
-  firstDeparture: string;
-  everyDays: number;
+  /** per-person = de persoană în cameră dublă; total = pentru 2 adulți (cameră / sejur). */
+  basis: 'per-person' | 'total';
+  fromPrice: boolean;
   inclusions: string[];
   exclusions: string[];
+  notes: string[];
 };
 
-const charterIn = (n: number) => ['Zbor charter dus-întors', 'Transfer aeroport – hotel – aeroport', `Cazare ${n} nopți`, 'Masă conform regimului', 'Taxe de aeroport'];
-const charterEx = ['Asigurare de călătorie', 'Taxa locală de stațiune (dacă se aplică)', 'Excursii opționale'];
-const circuitIn = (n: number) => ['Zbor dus-întors', `Cazare ${n} nopți în hoteluri de 3–4★`, 'Transport pe traseu', 'Ghid însoțitor vorbitor de limba română', 'Masă conform regimului'];
-const circuitEx = ['Intrări la obiectivele turistice', 'Asigurare de călătorie', 'Excursii opționale', 'Bacșișuri'];
-const cityIn = (n: number) => ['Zbor dus-întors', `Cazare ${n} nopți`, 'Masă conform regimului'];
-const cityEx = ['Transfer aeroport – hotel', 'Taxa de oraș, plătibilă la hotel', 'Asigurare de călătorie'];
-const stayIn = (n: number) => [`Cazare ${n} nopți`, 'Masă conform regimului'];
-const stayEx = ['Transport', 'Taxa de stațiune, plătibilă la recepție', 'Asigurare de călătorie'];
+// ── Servicii comune, așa cum le descriu sursele ─────────────────────────────
+const coralIn = ['Zbor charter dus-întors din București', 'Transfer aeroport – hotel – aeroport', 'Cazare 7 nopți', 'Masă conform regimului'];
+const eximturIn = ['Zbor charter dus-întors din București', 'Cazare 7 nopți'];
+const dolphinIn = ['Zbor dus-întors', 'Bagaj de mână (40×30×20 cm)', 'Cazare cu mic dejun', 'Asistență turistică înainte de plecare'];
+const dolphinEx = ['Bagaj de cală', 'Transferuri aeroport – hotel', 'Intrări la obiective și transport local', 'Taxa de oraș, plătibilă la hotel', 'Asigurare de călătorie'];
+const travelminitIn = ['Cazare 1 noapte pentru 2 oaspeți', 'Mic dejun'];
+const coachTourIn = (nights: number, hotels: string) => ['Transport cu autocarul din București', `${nights} nopți cu mic dejun (${hotels})`, 'Ghid însoțitor vorbitor de limba română'];
 
-const charter = (id: string, dest: string, title: string, hotel: DemoHotel, meal: ProductMealPlan, base: number, cities: string[], first: string): DemoPackage => ({
-  id, supplier: 'demo-to-a', group: 'charter', productType: 'sejur', title, destinationIds: [dest], nights: 7, transport: 'avion', mealPlan: meal,
-  hotel, departureCities: cities, basePrice: base, currency: 'EUR', firstDeparture: first, everyDays: 14, inclusions: charterIn(7), exclusions: charterEx,
+const charter = (id: string, seller: SellerId, url: string, dest: string, place: string, hotel: DemoHotel, departureDate: string,
+  mealPlan: ProductMealPlan, price: number, basis: DemoPackage['basis'], fromPrice: boolean, notes: string[]): DemoPackage => ({
+  id, seller, url, group: 'charter', productType: 'sejur', title: `Sejur charter în ${place}`, destinationIds: [dest], nights: 7,
+  transport: 'avion', mealPlan, hotel, departureDate, departureCity: 'București', price, currency: 'EUR', basis, fromPrice,
+  inclusions: seller === 'piata-eximtur' ? eximturIn : coralIn, exclusions: [], notes,
 });
 
-const circuit = (id: string, dests: string[], title: string, nights: number, transport: ProductTransport, meal: ProductMealPlan, base: number, first: string): DemoPackage => ({
-  id, supplier: 'demo-to-a', group: 'circuit', productType: 'circuit', title, destinationIds: dests, nights, transport, mealPlan: meal,
-  departureCities: ['București'], basePrice: base, currency: 'EUR', firstDeparture: first, everyDays: 28,
-  inclusions: transport === 'autocar' ? ['Transport cu autocarul din România', ...circuitIn(nights).slice(1)] : circuitIn(nights), exclusions: circuitEx,
+const city = (id: string, url: string, dest: string, name: string, hotel: DemoHotel, departureDate: string, nights: number, departureCity: string,
+  price: number, notes: string[], extraEx: string[] = []): DemoPackage => ({
+  id, seller: 'piata-dolphin-travel', url, group: 'city-break', productType: 'city-break', title: `City break la ${name}`, destinationIds: [dest], nights,
+  transport: 'avion', mealPlan: 'mic-dejun', hotel, departureDate, departureCity, price, currency: 'EUR', basis: 'per-person', fromPrice: false,
+  inclusions: dolphinIn, exclusions: [...dolphinEx, ...extraEx], notes: ['Pachet pe cont propriu, fără ghid însoțitor.', ...notes],
 });
 
-const city = (id: string, dest: string, title: string, hotel: DemoHotel, meal: ProductMealPlan, nights: number, base: number, cities: string[], first: string): DemoPackage => ({
-  id, supplier: 'demo-to-b', group: 'city-break', productType: 'city-break', title, destinationIds: [dest], nights, transport: 'avion', mealPlan: meal,
-  hotel, departureCities: cities, basePrice: base, currency: 'EUR', firstDeparture: first, everyDays: 21, inclusions: cityIn(nights), exclusions: cityEx,
+const roomNight = (id: string, url: string, dest: string, place: string, hotel: DemoHotel, departureDate: string, price: number, notes: string[]): DemoPackage => ({
+  id, seller: 'piata-travelminit', url, group: 'cazare', productType: 'romania', title: `Cazare la ${place}`, destinationIds: [dest], nights: 1,
+  transport: 'fara-transport', mealPlan: 'mic-dejun', hotel, departureDate, departureCity: null, price, currency: 'RON', basis: 'total', fromPrice: false,
+  inclusions: travelminitIn, exclusions: ['Transport'], notes: ['Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.', ...notes],
 });
-
-const stay = (id: string, dest: string, type: CategoryId, title: string, hotel: DemoHotel, meal: ProductMealPlan, nights: number, base: number, currency: Currency, first: string): DemoPackage => ({
-  id, supplier: 'demo-to-b', group: 'cazare', productType: type, title, destinationIds: [dest], nights, transport: 'fara-transport', mealPlan: meal,
-  hotel, departureCities: [], basePrice: base, currency, firstDeparture: first, everyDays: 7, inclusions: stayIn(nights), exclusions: stayEx,
-});
-
-const h = (name: string, stars: number, ...facilities: string[]): DemoHotel => ({ name, stars, facilities });
-/** Hotel cu zona / stațiunea precizată separat de facilități. */
-const ha = (name: string, stars: number, area: string, ...facilities: string[]): DemoHotel => ({ name, stars, area, facilities });
 
 export const demoPackages: DemoPackage[] = [
-  // ── 10 sejururi charter ───────────────────────────────────────────────
-  charter('demo-ch-creta', 'creta', 'Sejur charter în Creta', ha('Aldemar Knossos Royal', 5, 'Hersonissos', 'Pe plajă', 'Piscine', 'Spa', 'Club pentru copii'), 'all-inclusive', 999, ['București', 'Cluj-Napoca'], '2027-06-05'),
-  charter('demo-ch-rodos', 'rodos', 'Sejur charter în Rodos', ha('Rodos Palace', 5, 'Ixia', 'Piscine', 'Spa', 'Aproape de plajă'), 'all-inclusive', 899, ['București', 'Iași'], '2027-06-12'),
-  charter('demo-ch-corfu', 'corfu', 'Sejur charter în Corfu', ha('Ikos Dassia', 5, 'Dassia', 'Pe plajă', 'Piscine', 'Spa', 'Club pentru copii'), 'all-inclusive', 1890, ['București', 'Timișoara'], '2027-06-19'),
-  charter('demo-ch-zakynthos', 'zakynthos', 'Sejur charter în Zakynthos', ha('Zante Park Resort & Spa', 5, 'Laganas', 'Piscină exterioară', 'Spa', 'Centru de fitness'), 'demipensiune', 699, ['București'], '2027-06-26'),
-  charter('demo-ch-antalya', 'antalya', 'Sejur charter în Antalya', ha('Rixos Premium Belek', 5, 'Belek', 'Plajă privată', 'Aquapark', 'Spa și hammam', 'Miniclub'), 'ultra-all-inclusive', 1390, ['București', 'Cluj-Napoca', 'Iași'], '2027-05-29'),
-  charter('demo-ch-bodrum', 'bodrum', 'Sejur charter în Bodrum', ha('Rixos Premium Bodrum', 5, 'Torba', 'Plajă proprie', 'Piscine', 'Spa'), 'ultra-all-inclusive', 1290, ['București'], '2027-06-05'),
-  charter('demo-ch-hurghada', 'hurghada', 'Sejur charter în Hurghada', ha('Steigenberger Al Dau Beach Hotel', 5, 'Hurghada', 'Pe plajă', 'Piscine', 'Spa'), 'all-inclusive', 749, ['București', 'Cluj-Napoca'], '2027-03-20'),
-  charter('demo-ch-sharm', 'sharm-el-sheikh', 'Sejur charter în Sharm el-Sheikh', ha('Savoy Sharm El Sheikh', 5, 'Soho Square', 'Plajă cu ponton', 'Piscine', 'Spa'), 'all-inclusive', 849, ['București'], '2027-04-03'),
-  charter('demo-ch-mallorca', 'mallorca', 'Sejur charter în Mallorca', ha('Hipotels Mediterráneo', 4, 'Sa Coma', 'Doar adulți', 'Aproape de plajă', 'Piscină'), 'demipensiune', 879, ['București'], '2027-06-12'),
-  charter('demo-ch-tenerife', 'tenerife', 'Sejur charter în Tenerife', ha('Hard Rock Hotel Tenerife', 5, 'Costa Adeje', 'Piscine', 'Vedere spre ocean', 'Spa'), 'mic-dejun', 1190, ['București'], '2027-02-13'),
+  // ── Sejururi charter (9) ─────────────────────────────────────────────
+  charter('demo-ch-creta', 'piata-coral-travel', 'https://www.coraltravel.ro/grecia/creta/', 'creta', 'Creta', { name: 'Mare Garden' },
+    '2027-06-07', 'all-inclusive', 627.52, 'per-person', true,
+    ['Preț „de la” pentru 2 adulți în cameră dublă; prețul și disponibilitatea se confirmă la rezervare.']),
+  charter('demo-ch-rodos', 'piata-coral-travel', 'https://www.coraltravel.ro/hotels/greece/mitsis-rodos-maris-rhodes/', 'rodos', 'Rodos',
+    { name: 'Mitsis Rodos Maris', stars: 5, area: 'Kiotari' }, '2027-06-17', 'ultra-all-inclusive', 2293.75, 'total', false,
+    ['Preț total pentru 2 adulți, bungalow cu vedere la grădină.', 'Reducere Early Booking (de la 2.622,76 €), valabilă până la 31.12.2026.']),
+  charter('demo-ch-corfu', 'piata-eximtur', 'https://www.eximtur.ro/plane-charters/Corfu-397-7701', 'corfu', 'Corfu', { name: 'Ipsos Beach', area: 'Ipsos' },
+    '2027-06-15', 'conform-ofertei', 1056, 'total', false,
+    ['Preț pe cameră pentru 2 adulți, ofertă specială (−14%, de la 1.222 €).', 'Regimul de masă nu este precizat în listare.']),
+  charter('demo-ch-antalya', 'piata-coral-travel', 'https://www.coraltravel.ro/turcia/antalya/', 'antalya', 'Antalya', { name: 'Xanadu Resort', area: 'Belek' },
+    '2027-04-07', 'ultra-all-inclusive', 759.46, 'per-person', true,
+    ['Preț „de la”; categoria hotelului nu este afișată pe cardul ofertei.']),
+  charter('demo-ch-bodrum', 'piata-coral-travel', 'https://www.coraltravel.ro/turcia/bodrum/', 'bodrum', 'Bodrum', { name: 'Bodrum Holiday Resort & Spa', area: 'Icmeler' },
+    '2027-06-06', 'ultra-all-inclusive', 679.04, 'per-person', true,
+    ['Pagina descrie zborul charter TAROM direct București – Bodrum din vara 2027; orașul de plecare nu apare pe cardul ofertei.']),
+  charter('demo-ch-hurghada', 'piata-coral-travel', 'https://www.coraltravel.ro/oferte-hurghada-5-100-reducere-extra-coral-travel/', 'hurghada', 'Hurghada',
+    { name: 'Xanadu Makadi Bay', stars: 5, area: 'Makadi Bay' }, '2027-01-16', 'ultra-all-inclusive', 718.05, 'per-person', true,
+    ['Cardul afișează și „1.922,56 € / pachet”, valoare care nu se potrivește cu prețul de persoană.', 'Cod promoțional de −100 € pentru rezervări până la 31.12.2026.']),
+  charter('demo-ch-sharm', 'piata-coral-travel', 'https://www.coraltravel.ro/egipt/sharmelsheikh/', 'sharm-el-sheikh', 'Sharm el-Sheikh',
+    { name: 'Steigenberger Alcazar', stars: 5, area: 'Nabq Bay' }, '2027-04-10', 'all-inclusive', 1151.88, 'per-person', true,
+    ['Preț „de la”; prețul și disponibilitatea se confirmă la momentul rezervării.']),
+  charter('demo-ch-mallorca', 'piata-eximtur', 'https://www.eximtur.ro/plane-charters/Mallorca-424-7701', 'mallorca', 'Mallorca',
+    { name: 'Petit Garden Hotel by Flacalco', area: 'Cala Ratjada' }, '2027-06-13', 'conform-ofertei', 1154, 'total', false,
+    ['Preț pe cameră pentru 2 adulți, ofertă specială (−33%, de la 1.727 €).', 'Regimul de masă nu este precizat în listare.']),
+  charter('demo-ch-tenerife', 'piata-eximtur', 'https://www.eximtur.ro/plane-charters/Tenerife-399-7701', 'tenerife', 'Tenerife',
+    { name: 'Alexandre Gala', area: 'Playa de las Américas' }, '2027-06-16', 'conform-ofertei', 1971, 'total', false,
+    ['Preț pe cameră pentru 2 adulți, ofertă specială (−18%, de la 2.390 €).', 'Regimul de masă nu este precizat în listare.']),
 
-  // ── 10 circuite ──────────────────────────────────────────────────────
-  circuit('demo-ci-italia', ['roma', 'florenta', 'venetia'], 'Circuit Italia clasică: Roma, Florența, Veneția', 7, 'avion', 'mic-dejun', 849, '2027-04-10'),
-  circuit('demo-ci-andaluzia', ['sevilla', 'granada'], 'Circuit Andaluzia: Sevilla și Granada', 7, 'avion', 'mic-dejun', 949, '2027-04-17'),
-  circuit('demo-ci-grecia', ['atena', 'meteora'], 'Circuit Grecia antică: Atena și Meteora', 6, 'avion', 'demipensiune', 829, '2027-05-08'),
-  circuit('demo-ci-turcia', ['istanbul', 'capadocia'], 'Circuit Turcia: Istanbul și Capadocia', 7, 'avion', 'demipensiune', 879, '2027-04-24'),
-  circuit('demo-ci-portugalia', ['lisabona', 'porto'], 'Circuit Portugalia: Lisabona și Porto', 7, 'avion', 'mic-dejun', 989, '2027-05-15'),
-  circuit('demo-ci-maroc', ['marrakech', 'fes'], 'Circuit Maroc: orașele imperiale', 8, 'avion', 'demipensiune', 1049, '2027-03-27'),
-  circuit('demo-ci-balcani', ['dubrovnik', 'kotor'], 'Circuit Balcani: Dubrovnik și Golful Kotor', 8, 'autocar', 'demipensiune', 690, '2027-06-04'),
-  circuit('demo-ci-loara', ['paris', 'valea-loarei'], 'Circuit Franța: Paris și castelele de pe Valea Loarei', 6, 'avion', 'mic-dejun', 1190, '2027-05-22'),
-  circuit('demo-ci-iordania', ['petra', 'wadi-rum'], 'Circuit Iordania: Petra și deșertul Wadi Rum', 7, 'avion', 'demipensiune', 1190, '2027-03-13'),
-  circuit('demo-ci-sicilia', ['palermo', 'taormina'], 'Circuit Sicilia: Palermo și Taormina', 7, 'avion', 'demipensiune', 1090, '2027-09-18'),
+  // ── Circuite (10) ────────────────────────────────────────────────────
+  {
+    id: 'demo-ci-italia', seller: 'piata-montana-travel', url: 'https://montanatravel.ro/oferte/circuit-bellaitalia/', group: 'circuit', productType: 'circuit',
+    title: 'Circuit Bella Italia: de la Milano la Roma și Veneția', destinationIds: ['roma', 'florenta', 'venetia'], nights: 7, transport: 'avion', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3★ pe traseu', departureDate: '2027-04-23', departureCity: 'București', price: 849, currency: 'EUR', basis: 'per-person', fromPrice: true,
+    inclusions: ['Zbor București – Milano – București, taxe de aeroport', 'Bagaj de cală și bagaj de mână', '7 nopți cu mic dejun', 'Transport cu autocarul pe traseu', 'Asistență în limba română'],
+    exclusions: ['Intrări la obiective și ghizi locali', 'Taxe de oraș', 'Cine (demipensiune opțională: 159 €)', 'Supliment de cameră single', 'Excursii opționale'],
+    notes: ['Traseu: Milano, Pisa, Florența, Napoli/Pompei, Roma, Verona, Veneția.', 'Grup minim 40 de persoane; locurile se ocupă în ordinea plății avansului.'],
+  },
+  {
+    id: 'demo-ci-andaluzia', seller: 'piata-ecovoyage', url: 'https://www.infoturism.ro/circuite/spania/25-03-circuit-spania-andaluzia-avion-7-nopti_182865.html',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Spania: Andaluzia', destinationIds: ['granada'], nights: 7, transport: 'avion', mealPlan: 'mic-dejun',
+    accommodation: 'Hotel de 4★ pe Costa del Sol', departureDate: '2027-03-25', departureCity: 'București', price: 994, currency: 'EUR', basis: 'per-person', fromPrice: true,
+    inclusions: ['Zbor direct București – Málaga, cu bagaje și taxe de aeroport', 'Transferuri aeroport – hotel', '7 nopți cu mic dejun', 'Excursii incluse: Costa del Sol, Granada și Alhambra', 'Însoțitor de grup vorbitor de limba română'],
+    exclusions: ['Pachet de excursii opționale — Ronda, Gibraltar, Córdoba, Sevilla (390 €)', 'Cine (pachet opțional, 99 €)', 'Asigurare de călătorie', 'Bacșișuri recomandate (25 €)'],
+    notes: ['Sevilla face parte din pachetul opțional de excursii.', 'Grup minim 25 de persoane.'],
+  },
+  {
+    id: 'demo-ci-grecia', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/autocar/paste-la-atena-si-peloponez-cu-autocarul-6-zile-meteora-si-delphi',
+    group: 'circuit', productType: 'circuit', title: 'Paște la Atena și în Peloponez: Meteora și Delphi', destinationIds: ['atena', 'meteora'], nights: 5, transport: 'autocar', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3★ în Salonic și Atena', departureDate: '2027-04-28', departureCity: 'București', price: 519, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: coachTourIn(5, 'hoteluri de 3★'),
+    exclusions: ['Intrări la obiective (de ex. Acropole 30 €, Delphi 10 €)', 'Taxe de oraș', 'Asigurare de călătorie', 'Excursii opționale'],
+    notes: ['Plecare de Paște.', 'Grup minim 35 de persoane.'],
+  },
+  {
+    id: 'demo-ci-turcia', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/autocar/circuit-anatolia-si-cappadocia-cu-autocarul-8-zile-istanbul-si-cappadocia',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Anatolia și Cappadocia', destinationIds: ['istanbul', 'capadocia'], nights: 7, transport: 'autocar', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3–5★ pe traseu', departureDate: '2027-05-08', departureCity: 'București', price: 679, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: coachTourIn(7, 'hoteluri de 3–5★'),
+    exclusions: ['Intrări la obiective', 'Ghizi locali (10 €/zi)', 'Taxe de oraș', 'Asigurare de călătorie', 'Excursii opționale (zbor cu balonul ~280–330 €)'],
+    notes: ['Traseu: Edirne, Troia, Pergam, Efes, Pamukkale, Konya, Cappadocia, Ankara, Istanbul.', 'Grup minim 35 de persoane.'],
+  },
+  {
+    id: 'demo-ci-portugalia', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/avion/circuit-minunile-portugaliei-cu-avionul',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Minunile Portugaliei', destinationIds: ['lisabona', 'porto'], nights: 7, transport: 'avion', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3–4★ pe traseu', departureDate: '2027-10-08', departureCity: 'București', price: 1399, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: ['Zbor LOT din București, taxe de aeroport', 'Transferuri aeroport – hotel', '7 nopți cu mic dejun', 'Transport cu autocarul pe traseu', 'Degustare de vin de Porto', 'Ghid vorbitor de limba română'],
+    exclusions: ['Asigurare de călătorie', 'Intrări la obiective', 'Excursii opționale (Sintra 65 €, Braga 69 €)'],
+    notes: ['Pagina sursei afișează date diferite în antet și în tabelul de prețuri; 08.10.2027 apare în ambele.', 'Grup minim 35 de persoane.'],
+  },
+  {
+    id: 'demo-ci-maroc', seller: 'piata-ocazii-turistice', url: 'https://www.ocaziituristice.ro/circuite/maroc-2027-turul-oraselor-imperiale-si-desertul-sahara-plecare-din-bucuresti--292701.html',
+    group: 'circuit', productType: 'circuit', title: 'Maroc: orașele imperiale și deșertul Sahara', destinationIds: ['marrakech', 'fes'], nights: 9, transport: 'avion', mealPlan: 'demipensiune',
+    accommodation: 'Hoteluri de 4★', departureDate: '2027-02-15', departureCity: 'București', price: 1440, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: ['Zbor direct București – Marrakech, taxe de aeroport', 'Transferuri și transport cu autocarul', '9 nopți cu mic dejun și 8 cine', 'Vizite ghidate și intrări la obiectivele din program', 'Ghid local și însoțitor român'],
+    exclusions: ['Asigurare de călătorie', 'Bacșișuri (~50 €)', 'Băuturi', 'Excursii opționale'],
+    notes: ['Preț afișat redus de la 1.520 €.', 'O parte din detalii a fost citită incomplet de pe pagina sursei — de reconfirmat.'],
+  },
+  {
+    id: 'demo-ci-balcani', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/autocar/circuit-muntenegru-cu-autocarul-7-zile-budva-kotor-si-dubrovnik',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Muntenegru: Budva, Kotor și Dubrovnik', destinationIds: ['kotor'], nights: 6, transport: 'autocar', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3★ (Niș, Budva, Belgrad)', departureDate: '2027-05-30', departureCity: 'București', price: 539, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: coachTourIn(6, 'hoteluri de 3★'),
+    exclusions: ['Excursii opționale: Kotor – Perast (20 €) și Dubrovnik (40 €)', 'Intrări, taxe de oraș, ghizi locali', 'Asigurare de călătorie'],
+    notes: ['Kotor și Dubrovnik sunt excursii opționale.', 'Antetul paginii afișează 569 €, tabelul de prețuri 539 € pentru această dată.', 'Grup minim 35 de persoane.'],
+  },
+  {
+    id: 'demo-ci-franta', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/autocar/circuit-franta-cu-autocarul-9-zile-paris-reims-si-strasbourg',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Franța: Paris, Reims și Strasbourg', destinationIds: ['paris'], nights: 8, transport: 'autocar', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3–4★ pe traseu', departureDate: '2027-06-19', departureCity: 'București', price: 1009, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: coachTourIn(8, 'hoteluri de 3–4★'),
+    exclusions: ['Excursie opțională la castelele de pe Valea Loarei (59 €)', 'Intrări și transport local', 'Taxe de oraș', 'Asigurare de călătorie'],
+    notes: ['Traseu: Budapesta, Viena, Nürnberg, Heidelberg, Reims, Paris (Versailles), Strasbourg, München, Salzburg.', 'Grup minim 35 de persoane.'],
+  },
+  {
+    id: 'demo-ci-iordania', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/avion/circuit-iordania-comorile-din-desertul-arabiei-cu-avionul',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Iordania: Comorile din Deșertul Arabiei', destinationIds: ['petra', 'wadi-rum'], nights: 7, transport: 'avion', mealPlan: 'demipensiune',
+    accommodation: 'Hoteluri de 3–4★ și o noapte în tabăra din Wadi Rum', departureDate: '2027-03-23', departureCity: 'București', price: 1399, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: ['Zbor TAROM București – Amman, cu bagaje', 'Transferuri și transport pe traseu', '7 nopți cu mic dejun și cină', 'Intrare la Petra', 'Tur cu jeep-ul în Wadi Rum', 'Ghid vorbitor de limba română'],
+    exclusions: ['Bacșișuri (5 €/zi)', 'Excursii opționale', 'Asigurare de călătorie'],
+    notes: ['Același itinerar apare la o altă agenție (România Turistică) la 1.149 €.', 'Grup minim 25 de persoane.'],
+  },
+  {
+    id: 'demo-ci-sicilia', seller: 'piata-europa-travel', url: 'https://europatravel.ro/circuite/avion/circuit-sicilia-sardinia-corsica-cu-avionul',
+    group: 'circuit', productType: 'circuit', title: 'Circuit Sicilia, Sardinia și Corsica', destinationIds: ['taormina', 'palermo'], nights: 10, transport: 'avion', mealPlan: 'mic-dejun',
+    accommodation: 'Hoteluri de 3★ pe traseu', departureDate: '2027-05-21', departureCity: 'București', price: 1999, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: ['Zboruri Lufthansa dus-întors, cu bagaje și taxe de aeroport', '10 nopți cu mic dejun', 'Feriboturi Palermo – Cagliari, Santa Teresa – Bonifacio, Bonifacio – Genova', 'Transport cu autocarul și transferuri', 'Ghid vorbitor de limba română'],
+    exclusions: ['Taxe de oraș (~3 €/zi)', 'Excursii opționale (Etna 99 €, Siracusa și Noto 95 €)', 'Intrări la obiective', 'Bacșișuri'],
+    notes: ['Nu am găsit un circuit doar în Sicilia; acesta continuă în Sardinia și Corsica.'],
+  },
 
-  // ── 10 city break-uri ────────────────────────────────────────────────
-  city('demo-cb-paris', 'paris', 'City break la Paris', h('Novotel Paris Centre Tour Eiffel', 4, 'Lângă Sena', 'Aproape de metrou'), 'mic-dejun', 3, 619, ['București', 'Cluj-Napoca'], '2027-03-04'),
-  city('demo-cb-roma', 'roma', 'City break la Roma', ha('Hotel Artemide', 4, 'Via Nazionale', 'Terasă pe acoperiș', 'Spa'), 'mic-dejun', 3, 549, ['București', 'Iași'], '2027-03-11'),
-  city('demo-cb-barcelona', 'barcelona', 'City break la Barcelona', ha('Catalonia Plaça Catalunya', 4, 'Centru', 'Piscină exterioară', 'Grădină'), 'mic-dejun', 4, 589, ['București'], '2027-03-18'),
-  city('demo-cb-viena', 'viena', 'City break la Viena', h('Hotel Kaiserhof Wien', 4, 'Aproape de Karlsplatz', 'Bar'), 'mic-dejun', 3, 449, ['București', 'Cluj-Napoca', 'Timișoara'], '2027-03-25'),
-  city('demo-cb-praga', 'praga', 'City break la Praga', ha('Hotel Josef', 4, 'Orașul Vechi', 'Design'), 'mic-dejun', 3, 389, ['București'], '2027-04-01'),
-  city('demo-cb-budapesta', 'budapesta', 'City break la Budapesta', h('Danubius Hotel Helia', 4, 'Pe malul Dunării', 'Spa termal'), 'mic-dejun', 2, 279, ['București', 'Cluj-Napoca'], '2027-04-08'),
-  city('demo-cb-londra', 'londra', 'City break la Londra', h('Park Plaza Westminster Bridge London', 4, 'Lângă London Eye', 'Piscină interioară', 'Spa'), 'fara-masa', 3, 689, ['București', 'Iași'], '2027-04-15'),
-  city('demo-cb-amsterdam', 'amsterdam', 'City break la Amsterdam', h('NH Amsterdam Centre', 4, 'Aproape de Leidseplein', 'Restaurant'), 'mic-dejun', 3, 629, ['București'], '2027-04-22'),
-  city('demo-cb-lisabona', 'lisabona', 'City break la Lisabona', ha('Memmo Alfama', 4, 'Cartierul Alfama', 'Terasă cu vedere', 'Piscină'), 'mic-dejun', 4, 569, ['București'], '2027-04-29'),
-  city('demo-cb-istanbul', 'istanbul', 'City break la Istanbul', ha('Hilton Istanbul Bosphorus', 5, 'Harbiye', 'Vedere spre Bosfor', 'Piscină', 'Spa'), 'mic-dejun', 3, 529, ['București', 'Cluj-Napoca'], '2027-05-06'),
+  // ── City break (6) ───────────────────────────────────────────────────
+  city('demo-cb-paris', 'https://www.dolphin-travel.com/city-break-paris-avion-1/', 'paris', 'Paris',
+    { name: 'Tribe Paris La Défense Esplanade', stars: 4, area: 'La Défense' }, '2027-05-28', 3, 'București', 575,
+    ['Zbor TAROM.', 'Antetul paginii afișează alte date (2026) decât programul (28–31 mai 2027).']),
+  city('demo-cb-roma', 'https://www.dolphin-travel.com/citybreak-roma-avion-3/', 'roma', 'Roma',
+    { name: 'Abitart', stars: 4 }, '2027-11-03', 4, 'București', 340, ['Zbor Ryanair (Ciampino).']),
+  city('demo-cb-praga', 'https://www.dolphin-travel.com/city-break-praga-avion/', 'praga', 'Praga',
+    { name: 'Comfort Hotel Prague City East' }, '2027-07-14', 5, 'București', 450,
+    ['Zbor Wizz Air.', 'Listarea afișează 419 €, pagina ofertei 450 €; categoria hotelului apare diferit (3★/4★).']),
+  city('demo-cb-lisabona', 'https://www.dolphin-travel.com/city-break-lisabona-avion-1/', 'lisabona', 'Lisabona',
+    { name: 'A.S. Lisboa', stars: 3 }, '2027-04-26', 4, 'București', 490, ['Zbor Wizz Air.']),
+  city('demo-cb-istanbul', 'https://www.dolphin-travel.com/citybreak-istanbul-avion-1/', 'istanbul', 'Istanbul',
+    { name: 'Cihangir Hotel Bosphorus' }, '2027-03-10', 4, 'Constanța', 419,
+    ['Zbor Turkish Airlines din Constanța.', 'Categoria hotelului apare diferit pe pagină (3★/4★).']),
+  city('demo-cb-londra', 'https://www.dolphin-travel.com/city-break-londra-constanta/', 'londra', 'Londra',
+    { name: 'Hub by Premier Inn London Tower Bridge' }, '2027-09-17', 3, 'Constanța', 499,
+    ['Zbor Wizz Air din Constanța (Luton), întoarcere la București.', 'Ofertă de grup: minim 10 persoane înscrise.'],
+    ['Autorizația electronică de călătorie ETA UK (16 GBP)']),
 
-  // ── 10 cazări individuale (România, Bulgaria, Grecia) ─────────────────
-  stay('demo-cz-mamaia', 'mamaia', 'romania', 'Cazare la Mamaia', h('Hotel Iaki', 5, 'Pe plajă', 'Piscină', 'Spa'), 'mic-dejun', 5, 2490, 'RON', '2027-06-14'),
-  stay('demo-cz-poiana', 'poiana-brasov', 'romania', 'Cazare la Poiana Brașov', h('Alpin Resort Hotel', 4, 'Aproape de pârtii', 'Spa', 'Piscină interioară'), 'demipensiune', 3, 1590, 'RON', '2027-01-15'),
-  stay('demo-cz-sinaia', 'sinaia', 'romania', 'Cazare la Sinaia', h('Hotel International Sinaia', 4, 'Piscine interioare', 'Spa', 'Vedere spre munte'), 'mic-dejun', 3, 1090, 'RON', '2027-05-21'),
-  stay('demo-cz-felix', 'baile-felix', 'romania', 'Cazare la Băile Felix', h('Hotel President', 4, 'Piscină exterioară', 'Tratamente balneare', 'Parcare'), 'pensiune-completa', 6, 2390, 'RON', '2027-04-11'),
-  stay('demo-cz-nisipuri', 'nisipurile-de-aur', 'sejur', 'Cazare la Nisipurile de Aur', h('Admiral Hotel', 5, 'Pe plajă', 'Piscină', 'Spa'), 'all-inclusive', 5, 499, 'EUR', '2027-06-21'),
-  stay('demo-cz-albena', 'albena', 'sejur', 'Cazare la Albena', h('Flamingo Grand Hotel & Spa', 5, 'Aproape de plajă', 'Piscine', 'Spa'), 'all-inclusive', 5, 489, 'EUR', '2027-06-28'),
-  stay('demo-cz-bansko', 'bansko', 'sejur', 'Cazare la Bansko', h('Kempinski Hotel Grand Arena Bansko', 5, 'Lângă telegondolă', 'Spa', 'Piscină interioară'), 'demipensiune', 4, 649, 'EUR', '2027-01-22'),
-  stay('demo-cz-thassos', 'thassos', 'sejur', 'Cazare în Thassos', ha('Royal Paradise Beach Resort & Spa', 5, 'Potos', 'Plajă privată', 'Spa'), 'demipensiune', 7, 789, 'EUR', '2027-06-12'),
-  stay('demo-cz-halkidiki', 'halkidiki', 'sejur', 'Cazare în Halkidiki', ha('Porto Carras Meliton', 5, 'Neos Marmaras, Sithonia', 'Pe plajă', 'Piscină', 'Spa'), 'mic-dejun', 7, 869, 'EUR', '2027-06-19'),
-  stay('demo-cz-paralia', 'paralia-katerini', 'sejur', 'Cazare în Paralia Katerini', h('Cosmopolitan Hotel', 4, 'La 200 m de plajă', 'Piscină exterioară', 'Restaurant'), 'mic-dejun', 7, 399, 'EUR', '2027-06-26'),
+  // ── Cazări (5) ───────────────────────────────────────────────────────
+  roomNight('demo-cz-mamaia', 'https://travelminit.ro/mamaia-673957', 'mamaia', 'Mamaia',
+    { name: 'Hotel Splendid Conference & Spa (Adults Only 16+)' }, '2026-12-16', 375, []),
+  roomNight('demo-cz-poiana', 'https://travelminit.ro/poiana-brasov', 'poiana-brasov', 'Poiana Brașov',
+    { name: 'Teleferic Grand Hotel' }, '2027-03-07', 930, []),
+  roomNight('demo-cz-sinaia', 'https://travelminit.ro/hotel-sinaia-sinaia', 'sinaia', 'Sinaia',
+    { name: 'Hotel Sinaia', area: 'centru' }, '2026-12-20', 396, ['Cameră dublă cu vedere spre munte; tarif redus de la 438 lei.']),
+  roomNight('demo-cz-felix', 'https://travelminit.ro/hotel-poienita-baile-felix', 'baile-felix', 'Băile Felix',
+    { name: 'Hotel Poienița' }, '2027-01-10', 326, ['Tarif redus de la 651 lei (−50%).']),
+  {
+    id: 'demo-cz-nisipuri', seller: 'piata-avraam-travel', url: 'https://avraamtravel.ro/early-booking-5-zile-nisipurile-de-aur-2027-all-inclusive/',
+    group: 'cazare', productType: 'sejur', title: 'Sejur la Nisipurile de Aur cu autocarul', destinationIds: ['nisipurile-de-aur'], nights: 4, transport: 'autocar',
+    mealPlan: 'all-inclusive', hotel: { name: 'Hotel Shipka', stars: 4 }, departureDate: '2027-07-04', departureCity: 'București',
+    price: 295, currency: 'EUR', basis: 'per-person', fromPrice: false,
+    inclusions: ['Transport cu autocarul din București', '4 nopți cu all inclusive', 'Însoțitor de grup', 'Taxe de drum, pod și parcare'],
+    exclusions: ['Cheltuieli personale', 'Intrări la obiective'],
+    notes: ['Cameră dublă cu vedere la parc; supliment de cameră single 110 €.', 'Tariful early booking era anunțat ca valabil până la 30.11.2026 — de reconfirmat.'],
+  },
 ];

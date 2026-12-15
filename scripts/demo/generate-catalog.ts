@@ -1,38 +1,32 @@
 /**
- * Generează catalogul demonstrativ în formatul universal (catalog-data/demo/*.json).
- * Determinist: aceleași definiții produc aceleași oferte (în afară de momentul generării).
+ * Generează catalogul demonstrativ în formatul universal (catalog-data/demo/*.json) din ofertele de piață
+ * observate (scripts/demo/packages.ts): câte un fișier pe agenție/platformă, câte o ofertă pe pachet.
+ * Scrie și tabelul de research docs/MARKET_OFFERS.md.
  *
  *   node --experimental-strip-types scripts/demo/generate-catalog.ts
  *
- * Destinațiile și hotelurile sunt reale; prețurile, plecările și disponibilitatea sunt DATE DE TEST.
+ * Datele rămân de tip 'demo' (research de piață): nu ajung niciodată în producție.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Catalog, Destination, Hotel, Offer, Supplier, TravelPackage } from '../../src/catalog/model.ts';
-import { addDays } from '../../src/lib/dates.ts';
+import { addDays, formatDateRo } from '../../src/lib/dates.ts';
+import { mealPlanLabel } from '../../src/catalog/view.ts';
 import { demoDestinations } from './destinations.ts';
-import { demoPackages } from './packages.ts';
+import { OBSERVED_AT, demoPackages, sellers } from './packages.ts';
+import type { SellerId } from './packages.ts';
 import type { MediaManifestEntry } from './fetch-media.ts';
 
-const OUT = (name: string) => fileURLToPath(new URL(`../../catalog-data/demo/${name}`, import.meta.url));
+const DEMO_DIR = fileURLToPath(new URL('../../catalog-data/demo/', import.meta.url));
+const DOC = fileURLToPath(new URL('../../docs/MARKET_OFFERS.md', import.meta.url));
 const manifestPath = fileURLToPath(new URL('./media-manifest.json', import.meta.url));
 const manifest: Record<string, MediaManifestEntry> = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
-const generatedAt = process.env.DEMO_GENERATED_AT ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
-/** Hash determinist (FNV-1a) pentru variații de preț reproductibile. */
-function hash(s: string): number {
-  let h = 2166136261;
-  for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-const roundPrice = (n: number) => Math.max(9, Math.round(n / 10) * 10 - 1);
+const usedDestinationIds = new Set(demoPackages.flatMap(p => p.destinationIds));
+const unknownDest = [...usedDestinationIds].filter(id => !demoDestinations.some(d => d.id === id));
+if (unknownDest.length) throw new Error(`Destinații nedefinite: ${unknownDest.join(', ')}`);
 
-const suppliers: Supplier[] = [
-  { id: 'demo-to-a', name: 'Tour-operator demonstrativ A', origin: 'demo', active: true, defaultCommission: { type: 'percent', value: 8 } },
-  { id: 'demo-to-b', name: 'Tour-operator demonstrativ B', origin: 'demo', active: true, defaultCommission: { type: 'percent', value: 10 } },
-];
-
-const destinations: Destination[] = demoDestinations.map(d => {
+const destinations: Destination[] = demoDestinations.filter(d => usedDestinationIds.has(d.id)).map(d => {
   const m = manifest[d.id];
   return {
     id: d.id, origin: 'demo', name: d.name, country: d.country, region: d.region, description: d.description,
@@ -43,70 +37,91 @@ const destinations: Destination[] = demoDestinations.map(d => {
   };
 });
 
+/** Agențiile apar ca „furnizori” numai în datele demo de research; fără comision, fără contract. */
+const suppliers: Supplier[] = (Object.keys(sellers) as SellerId[]).map(id => ({ id, name: sellers[id], origin: 'demo', active: true }));
+
 const hotels: Hotel[] = [];
 const packages: TravelPackage[] = [];
 const offers: Offer[] = [];
 
 for (const p of demoPackages) {
+  const seller = sellers[p.seller];
   const hotelIds: string[] = [];
   if (p.hotel) {
     const id = `hotel-${p.id.replace(/^demo-/, '')}`;
     hotels.push({
       id, origin: 'demo', name: p.hotel.name, destinationId: p.destinationIds[0], stars: p.hotel.stars, area: p.hotel.area,
-      description: 'Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.',
-      facilities: p.hotel.facilities, media: [],
+      description: `Hotel din oferta observată la ${seller}. Informațiile sunt cele afișate de sursă.`,
+      facilities: [], media: [], info: { sourceUrl: p.url, verifiedAt: OBSERVED_AT },
     });
     hotelIds.push(id);
   }
-  const source = { supplierId: p.supplier, externalId: p.id.toUpperCase(), channel: 'json' as const, importedAt: generatedAt };
+  const externalId = p.id.toUpperCase();
+  const source = { supplierId: p.seller, externalId, channel: 'manual' as const, importedAt: OBSERVED_AT };
   packages.push({
     id: p.id, origin: 'demo', source, productType: p.productType, title: p.title, destinationIds: p.destinationIds, hotelIds,
-    nights: p.nights, transport: p.transport, mealPlan: p.mealPlan, inclusions: p.inclusions, exclusions: p.exclusions,
-    conditions: 'Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.', status: 'active',
+    nights: p.nights, transport: p.transport, mealPlan: p.mealPlan, accommodation: p.accommodation, inclusions: p.inclusions, exclusions: p.exclusions,
+    conditions: `Ofertă observată la ${seller} pe ${formatDateRo(OBSERVED_AT.slice(0, 10))}, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.`,
+    status: 'active',
   });
-
-  const cities = p.departureCities.length ? p.departureCities : [null];
-  for (let k = 0; k < 3; k++) {
-    const departureDate = addDays(p.firstDeparture, k * p.everyDays);
-    cities.forEach((city, ci) => {
-      const variation = 1 + ((hash(`${p.id}-${k}-${ci}`) % 21) - 10) / 100; // ±10%
-      const seasonal = 1 + k * 0.04;                                          // plecările ulterioare puțin mai scumpe
-      const code = `${p.id.toUpperCase()}-${departureDate.replaceAll('-', '')}${city ? `-${ci + 1}` : ''}`;
-      offers.push({
-        id: code.toLowerCase(), origin: 'demo', packageId: p.id,
-        source: { ...source, externalId: code },
-        departureDate, returnDate: addDays(departureDate, p.nights), departureCity: city,
-        occupancy: { adults: 2, childrenAges: [] },
-        price: { amount: roundPrice(p.basePrice * variation * seasonal), currency: p.currency, basis: 'per-person', taxesIncluded: true },
-        availability: 'on-request',
-        verifiedAt: generatedAt,
-        expiresAt: `${addDays(departureDate, -7)}T23:59:59Z`,
-      });
-    });
-  }
+  offers.push({
+    id: `${p.id}-${p.departureDate.replaceAll('-', '')}`, origin: 'demo', packageId: p.id, source: { ...source, externalId: `${externalId}-${p.departureDate}` },
+    departureDate: p.departureDate, returnDate: addDays(p.departureDate, p.nights), departureCity: p.departureCity,
+    occupancy: { adults: 2, childrenAges: [] },
+    price: { amount: p.price, currency: p.currency, basis: p.basis, taxesIncluded: true },
+    availability: 'on-request',
+    verifiedAt: OBSERVED_AT,
+    // Oferta dispare din listări în ziua plecării.
+    expiresAt: `${addDays(p.departureDate, -1)}T23:59:59Z`,
+    observation: { seller, url: p.url, observedAt: OBSERVED_AT, fromPrice: p.fromPrice, notes: p.notes },
+  });
 }
 
-/** Împarte catalogul pe furnizori; destinațiile (comune) stau în fișierul primului furnizor. */
-function fileFor(supplierId: 'demo-to-a' | 'demo-to-b'): Catalog & { meta: object } {
-  const pk = packages.filter(p => p.source.supplierId === supplierId);
+// Fișierele vechi (de ex. tour-operatorii demonstrativi din 0.2.1) se înlocuiesc complet.
+for (const f of readdirSync(DEMO_DIR)) if (f.endsWith('.json')) rmSync(`${DEMO_DIR}${f}`);
+
+const usedSellers = [...new Set(demoPackages.map(p => p.seller))];
+usedSellers.forEach((sellerId, i) => {
+  const pk = packages.filter(p => p.source.supplierId === sellerId);
   const ids = new Set(pk.map(p => p.id));
   const hotelIds = new Set(pk.flatMap(p => p.hotelIds));
-  return {
+  const file: Catalog & { meta: object } = {
     meta: {
-      supplierId,
-      note: 'DATE DE TEST — destinații și hoteluri reale, prețuri, plecări și disponibilitate inventate. Interzise în producție.',
-      generatedAt,
+      supplierId: sellerId,
+      note: `RESEARCH DE PIAȚĂ — oferte publice observate la ${sellers[sellerId]} pe ${OBSERVED_AT.slice(0, 10)}. Nu sunt oferte VOYA. Date demo, interzise în producție.`,
       generator: 'scripts/demo/generate-catalog.ts',
     },
-    suppliers: suppliers.filter(s => s.id === supplierId),
-    destinations: supplierId === 'demo-to-a' ? destinations : [],
+    suppliers: suppliers.filter(s => s.id === sellerId),
+    destinations: i === 0 ? destinations : [],
     hotels: hotels.filter(h => hotelIds.has(h.id)),
     packages: pk,
     offers: offers.filter(o => ids.has(o.packageId)),
   };
-}
+  writeFileSync(`${DEMO_DIR}${sellerId}.json`, JSON.stringify(file, null, 2) + '\n');
+});
 
-for (const id of ['demo-to-a', 'demo-to-b'] as const) writeFileSync(OUT(`${id}.json`), JSON.stringify(fileFor(id), null, 2) + '\n');
+// ── Tabelul de research ────────────────────────────────────────────────
+const money = (n: number, c: string) => `${n.toLocaleString('ro-RO', { maximumFractionDigits: 2 })} ${c === 'EUR' ? '€' : 'lei'}`;
+const groupNames = { charter: 'Sejururi charter', circuit: 'Circuite', 'city-break': 'City break', cazare: 'Cazări' } as const;
+const rows = (Object.keys(groupNames) as (keyof typeof groupNames)[]).map(g => {
+  const list = demoPackages.filter(p => p.group === g);
+  return [
+    `### ${groupNames[g]} (${list.length})`, '',
+    '| Pachet | Hotel / cazare | Plecare | Nopți | Masă | Preț | Sursa |', '|---|---|---|---|---|---|---|',
+    ...list.map(p => `| ${p.title} | ${p.hotel ? `${p.hotel.name}${p.hotel.stars ? ` ${p.hotel.stars}★` : ''}` : (p.accommodation ?? '—')} | ${formatDateRo(p.departureDate)}${p.departureCity ? `, ${p.departureCity}` : ''} | ${p.nights} | ${mealPlanLabel(p.mealPlan)} | ${p.fromPrice ? 'de la ' : ''}${money(p.price, p.currency)} ${p.basis === 'total' ? '(total, 2 adulți)' : '/ pers.'} | [${sellers[p.seller]}](${p.url}) |`),
+    '',
+  ].join('\n');
+});
+writeFileSync(DOC, `# Oferte reale observate în piață (${formatDateRo(OBSERVED_AT.slice(0, 10))})
+
+Generat de \`scripts/demo/generate-catalog.ts\` din \`scripts/demo/packages.ts\` — nu edita manual.
+
+Research de piață: ${demoPackages.length} oferte publice, câte o plecare, văzute la agenții și platforme din România.
+Nu sunt oferte VOYA și nu implică parteneriate. Prețurile se schimbă zilnic; reverificarea se face la cerere.
+Observații și neconcordanțe pentru fiecare ofertă: câmpul \`notes\` din \`scripts/demo/packages.ts\` (afișate și pe pagina ofertei).
+
+${rows.join('\n')}`);
+
 const missingMedia = destinations.filter(d => !d.media.length).map(d => d.id);
-console.log(`Catalog demo: ${packages.length} pachete, ${offers.length} oferte, ${hotels.length} hoteluri, ${destinations.length} destinații.`);
+console.log(`Catalog de piață: ${packages.length} pachete, ${offers.length} oferte, ${hotels.length} hoteluri, ${destinations.length} destinații, ${usedSellers.length} surse.`);
 if (missingMedia.length) console.warn(`Destinații fără fotografie: ${missingMedia.join(', ')}`);

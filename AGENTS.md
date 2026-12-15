@@ -28,15 +28,18 @@ până la aprobarea explicită a lansării comerciale de către proprietar.
 
 Cerințe pentru etapele următoare (detalii în [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)); nu se implementează înainte de versiunea respectivă.
 
-- În perioada de dezvoltare se folosește un catalog de 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia.
-- Se pot folosi hoteluri și destinații reale, cu informații documentate și fotografii autorizate, dar tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca date de test. Aceasta este singura excepție de la regula „nu inventa prețuri sau oferte” și se aplică numai datelor marcate ca test.
-- Catalogul demo (0.2.1) folosește destinații și hoteluri reale (decizia proprietarului). Despre hoteluri se folosesc numai informații publice: nume, zonă, categorie, facilități. Hotelurile nu au fotografii. Fotografiile destinațiilor sunt de pe Wikimedia Commons, numai cu licențe PD, CC0, CC BY sau CC BY-SA, cu autorul și licența afișate. Catalogul demo se șterge când intră pachetele reale de la furnizorii cu contract.
+- Din 0.2.2, catalogul de dezvoltare conține **oferte reale observate în piață** (decizia proprietarului din 15.12.2026; înlocuiește cele 40 de pachete de test). Sunt 30 de oferte publice, disponibile la agenții din România, cu câte o singură plecare. Pachetele fără o ofertă reală cu dată au fost eliminate.
+- Ofertele observate se afișează numai ca „observată la [agenție]”, cu link către sursă și data observației. Nu se prezintă niciodată ca oferte VOYA și nu sugerează parteneriate. „Rezervă” se oprește la un ecran informativ: nu colectează date și nu trimite nimic.
+- Din oferte se preiau numai faptele: hotel, dată, nopți, masă, preț, servicii. Nu se copiază texte sau fotografii ale agențiilor. Neconcordanțele din sursă se notează în `notes`. Nu se inventează prețuri, date sau reduceri.
+- Ofertele se reverifică manual, numai la cererea proprietarului; fără scraping automat. Ofertele expiră cu o zi înainte de plecare. După 7 zile, observația apare ca „de reverificat”.
+- `observation` este permis numai în date demo. Catalogul de piață rămâne date demo și nu ajunge niciodată în producție.
+- Hotelurile sunt cele din ofertele observate. Despre ele se folosesc numai informații publice: nume, zonă, categorie. Hotelurile nu au fotografii. Fotografiile destinațiilor sunt de pe Wikimedia Commons, numai cu licențe PD, CC0, CC BY sau CC BY-SA, cu autorul și licența afișate. Catalogul demo se șterge când intră pachetele reale de la furnizorii cu contract.
 - Se construiește un model universal de date pentru produsele turistice, independent de furnizor, care permite integrarea prin API, XML, JSON, CSV și introducere manuală din panoul de administrare.
 - Trecerea de la date demonstrative la pachete comerciale reale trebuie să fie posibilă fără reconstruirea interfeței sau a motorului de căutare.
 - Mediile Development, Deploy Preview și Production sunt strict separate. Datele demonstrative nu trebuie să ajungă niciodată în producție.
 - Arhitectura se pregătește pentru mai mulți tour-operatori, actualizarea tarifelor, verificarea disponibilității, expirarea ofertelor și gestionarea comisioanelor interne.
 - Se menține politica PREVIEW ONLY: fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
-- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog cu 40 de pachete demonstrative · 0.2.2 Motor de căutare și filtre avansate · 0.2.3 Pagini individuale de hotel și ofertă.
+- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog demonstrativ (40 de pachete) · 0.2.2 Oferte reale observate în piață și pagini de ofertă cu „Rezervă” informativ · 0.2.3 Motor de căutare și filtre avansate · 0.2.4 Pagini de hotel.
 
 ## 3. Politică permanentă de deployment — PREVIEW ONLY
 

@@ -1,4 +1,4 @@
-# Motorul universal de pachete turistice (0.2.0) și catalogul demonstrativ (0.2.1)
+# Motorul universal de pachete turistice (0.2.0) și catalogul de oferte observate (0.2.2)
 
 Codul este în `src/catalog/`. Este logică pură, fără interfață, testată în `tests/catalog.test.mjs`.
 
@@ -11,7 +11,7 @@ Un tour-operator schimbă des **prețul și disponibilitatea**, dar rareori **pr
 | Produs stabil | `Destination`, `Hotel`, `TravelPackage`, `Supplier` | rar (descrieri, servicii incluse, durată) |
 | Ofertă volatilă | `Offer` | des (dată de plecare, preț, disponibilitate, momentul verificării, expirare) |
 
-Interfața și căutarea (0.2.2) citesc numai acest model. Datele demonstrative și cele comerciale au aceeași formă, deci înlocuirea lor nu cere rescrierea interfeței sau a căutării.
+Interfața și căutarea (0.2.3) citesc numai acest model. Datele demonstrative și cele comerciale au aceeași formă, deci înlocuirea lor nu cere rescrierea interfeței sau a căutării.
 
 ## Câmpuri importante
 
@@ -52,30 +52,42 @@ Mediul se stabilește automat (`resolveEnvironment`):
 
 `scripts/verify-catalog.ts` rulează la fiecare `npm run build`. Validează catalogul și **oprește build-ul** dacă în producție există orice înregistrare demo. Testul automat confirmă comportamentul, inclusiv pe un hosting fără `CONTEXT`.
 
-## Catalogul demonstrativ (0.2.1)
+## Oferte reale observate în piață (0.2.2)
 
-| Grupă | Pachete | Transport | Destinații |
-|---|---|---|---|
-| Sejururi charter | 10 | avion charter | Creta, Rodos, Corfu, Zakynthos, Antalya, Bodrum, Hurghada, Sharm el-Sheikh, Mallorca, Tenerife |
-| Circuite | 10 | avion (Balcani: autocar) | Italia, Andaluzia, Grecia, Turcia, Portugalia, Maroc, Balcani, Franța, Iordania, Sicilia |
-| City break | 10 | avion | Paris, Roma, Barcelona, Viena, Praga, Budapesta, Londra, Amsterdam, Lisabona, Istanbul |
-| Cazări individuale | 10 | fără transport | România (Mamaia, Poiana Brașov, Sinaia, Băile Felix), Bulgaria (Nisipurile de Aur, Albena, Bansko), Grecia (Thassos, Halkidiki, Paralia Katerini) |
+Decizia proprietarului (15.12.2026): fiecare pachet demo este o ofertă reală, publică și disponibilă la data observației, la o agenție din România, cu o singură plecare. Ofertele servesc ca research de piață. **Nu sunt oferte VOYA.** Lista completă, cu linkuri, este în [MARKET_OFFERS.md](MARKET_OFFERS.md).
 
-- **Destinațiile și hotelurile sunt reale** (decizia proprietarului, 15.12.2026). Despre hoteluri folosim doar informații publice: nume, zonă, categorie, facilități generale. Acestea sunt orientative și se reconfirmă cu furnizorul. Circuitele nu nominalizează hoteluri.
-- **Prețurile, plecările și disponibilitatea sunt inventate.** Nu sunt oferte ale hotelurilor sau ale tour-operatorilor. Ofertele sunt „la cerere”, au eticheta „preț de test” și nu pot fi rezervate.
-- **Hotelurile nu au fotografii** (nu avem drepturi de utilizare). Cardurile folosesc fotografia destinației.
-- **Fotografiile destinațiilor** vin de pe Wikimedia Commons, numai cu licențe PD, CC0, CC BY sau CC BY-SA. Autorul, licența și sursa sunt citite din metadatele oficiale ale fișierului și apar pe card și pe pagina `/credite-foto/`. Imaginea se alege dintre cele folosite în articolul Wikipedia al destinației (câmpul `wiki`), dintr-un fișier fixat (`file`) sau, la nevoie, prin căutarea Commons. Toate au fost verificate vizual.
-- **Doi furnizori demonstrativi** (A și B, în fișiere separate) testează lucrul cu mai mulți tour-operatori.
-- Catalogul demo se șterge când intră pachetele reale de la furnizorii cu contract: se golește `catalog-data/demo/` (și `public/media/demo/`). Până atunci, build-ul de producție se oprește intenționat.
+| Grupă | Oferte | Surse |
+|---|---|---|
+| Sejururi charter (avion, 7 nopți) | 9 | Coral Travel, Eximtur |
+| Circuite | 10 | Europa Travel, Montana Travel, Ecovoyage Tour (Infoturism), Ocazii Turistice |
+| City break (zbor + hotel) | 6 | Dolphin Travel |
+| Cazări și sejururi scurte (RO, BG) | 5 | Travelminit, Avraam Travel |
+
+- **Eliminate complet** (nu am găsit o ofertă reală cu dată): Zakynthos, Barcelona, Viena, Budapesta, Amsterdam, Albena, Bansko, Thassos, Halkidiki și Paralia Katerini.
+- **Furnizorii** din `catalog-data/demo/piata-*.json` sunt agențiile observate, câte un fișier fiecare. Nu au comision și nu au contract.
+- **`Offer.observation`** reține agenția, URL-ul, data observației (`2026-12-15T12:00:00Z`), dacă prețul este „de la” și observațiile (`notes`), inclusiv neconcordanțele din sursă. Validarea respinge o observație în date comerciale.
+- **Preluăm numai faptele ofertei:** hotel, dată, nopți, masă, preț, bază de preț, servicii. Nu preluăm texte sau fotografii ale agențiilor. Când sursa nu precizează regimul de masă, folosim `conform-ofertei`. Circuitele fără hotel nominalizat folosesc `accommodation`.
+- **Starea ofertei:**
+  - ofertele sunt „la cerere”;
+  - expiră cu o zi înainte de plecare (`expiresAt` = ziua anterioară, 23:59:59Z);
+  - după 7 zile de la observare, cardul și pagina afișează „de reverificat”.
+  - Paginile sunt statice, deci starea se calculează la build. Un build nou o actualizează.
+- **Pagina ofertei** `/pachete/[id]/` are:
+  - sursa, plecarea și prețul;
+  - observații, servicii incluse și neincluse;
+  - butonul „Rezervă”, care deschide un dialog informativ. Dialogul nu trimite și nu salvează nimic.
+- **Hotelurile nu au fotografii.** Fotografiile destinațiilor vin de pe Wikimedia Commons, numai cu licențe PD, CC0, CC BY sau CC BY-SA. Autorul și licența sunt afișate pe card și pe pagina `/credite-foto/`.
+- **Reverificarea** se face manual, numai la cererea proprietarului; fără scraping automat. Se actualizează `scripts/demo/packages.ts` (inclusiv `OBSERVED_AT`) și se regenerează.
+- Catalogul se șterge când intră pachetele reale de la furnizorii cu contract: se golesc `catalog-data/demo/` și `public/media/demo/`. Până atunci, build-ul de producție se oprește intenționat.
 
 Regenerare:
 
 ```powershell
-node --experimental-strip-types scripts/demo/fetch-media.ts     # descarcă fotografiile lipsă + manifestul de licențe
-node --experimental-strip-types scripts/demo/generate-catalog.ts # scrie catalog-data/demo/demo-to-a.json și demo-to-b.json
+node --experimental-strip-types scripts/demo/fetch-media.ts       # descarcă fotografiile lipsă + manifestul de licențe
+node --experimental-strip-types scripts/demo/generate-catalog.ts  # scrie catalog-data/demo/piata-*.json și docs/MARKET_OFFERS.md
 ```
 
 ## Ce urmează
 
-- 0.2.2: căutare și filtre peste acest model, pornind de la criteriile configuratorului.
-- 0.2.3: pagini de hotel și ofertă generate static de Astro.
+- 0.2.3: căutare și filtre peste acest model, pornind de la criteriile configuratorului.
+- 0.2.4: pagini de hotel generate static de Astro.
