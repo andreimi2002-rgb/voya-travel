@@ -7,7 +7,7 @@ Netlify numai pentru Deploy Previews, zero production deploys, fără `netlify d
 Netlify Agent Runner, preview-uri private și neindexate, până la aprobarea explicită a lansării comerciale de către proprietar.
 Fiecare versiune: branch dedicat → localhost → commit → push → PR → Deploy Preview → aprobarea proprietarului. Fără merge automat.
 
-Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și Deploy Preview; 1–3 merge-uri în `main`, mai târziu, la decizia proprietarului (detalii în AGENTS.md). Commit-urile fără impact vizual folosesc `[skip netlify]`.
+Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și Deploy Preview; 1–3 merge-uri în `main`, mai târziu, la decizia proprietarului (detalii în AGENTS.md). Commit-urile fără impact vizual rămân locale și se urcă împreună cu următoarea etapă (fiecare push pe un PR deschis = un build de preview).
 
 ## 0.1.0 — Fundație și identitate vizuală (branch `feat/foundation-010`)
 - Identitate vizuală premium (paletă, tipografie locală, logo textual, ilustrații SVG originale), homepage complet în română, responsive.

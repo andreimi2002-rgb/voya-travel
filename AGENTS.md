@@ -75,7 +75,7 @@ Orice sesiune viitoare de dezvoltare trebuie să respecte aceste reguli.
 - Pe termen apropiat nu se face merge în `main` după fiecare versiune. Se lucrează numai cu Deploy Previews; vor fi 1–3 merge-uri, mai târziu, doar la decizia proprietarului.
 - Fiecare versiune nouă pornește din ramura versiunii anterioare (ex. `feat/catalog-engine-020` din `feat/foundation-010`) și are propriul PR către `main`, deci propriul Deploy Preview.
 - La merge se integrează ultima ramură, care le conține pe toate; PR-urile anterioare se închid ca înlocuite, fără merge.
-- Fiecare push declanșează un build de preview: se urcă numai etape gata de verificat. Commit-urile care nu trebuie văzute (documentație, configurări) folosesc `[skip netlify]` în mesaj.
+- Fiecare push pe o ramură cu PR deschis declanșează un build de preview: se urcă numai etape gata de verificat. Commit-urile doar de documentație sau configurare rămân locale și se urcă împreună cu următoarea etapă. `[skip netlify]` în mesajul commit-ului **nu** a oprit build-ul pentru un PR deschis (verificat la 15.12.2026), deci nu ne bazăm pe el.
 
 ### Cum este implementată protecția
 
