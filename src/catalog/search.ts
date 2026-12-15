@@ -330,7 +330,7 @@ export function queryFromTripRequest(r: TripRequest): SearchQuery {
   if (r.mealPlan !== 'indiferent') q.meal = r.mealPlan;
   const stars: Record<HotelCategory, SearchQuery['stars']> = { indiferent: undefined, '3': 3, '4': 4, '5': 5 };
   q.stars = stars[r.hotelCategory];
-  const tr: Record<Transport, SearchQuery['transport']> = { indiferent: undefined, avion: 'avion', autocar: 'autocar', autoturism: 'fara-transport', tren: undefined };
+  const tr: Record<Transport, SearchQuery['transport']> = { indiferent: undefined, avion: 'avion', autocar: 'autocar', autoturism: 'fara-transport' };
   q.transport = tr[r.transport];
   if (r.departureCity && r.departureCity !== 'Alt oraș') q.departureCity = r.departureCity;
   for (const k of Object.keys(q) as (keyof SearchQuery)[]) if (q[k] === undefined) delete q[k];

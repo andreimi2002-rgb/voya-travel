@@ -30,7 +30,7 @@ export function groupOf(p: TravelPackage): PackageGroup {
 }
 
 const transportLabels: Record<ProductTransport, string> = {
-  avion: 'Avion', autocar: 'Autocar', autoturism: 'Transport individual', tren: 'Tren', 'fara-transport': 'Fără transport',
+  avion: 'Avion', autocar: 'Autocar', autoturism: 'Transport individual', 'fara-transport': 'Fără transport',
 };
 export const transportLabel = (t: ProductTransport) => transportLabels[t];
 export const mealPlanLabel = (m: ProductMealPlan) => (m === 'conform-ofertei' ? 'Masă conform ofertei' : mealPlanOptions.find(o => o.value === m)?.label ?? m);

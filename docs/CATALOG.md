@@ -122,7 +122,7 @@ Codul este în `src/catalog/search.ts`, ca logică pură. La build, pagina `/pac
   - durata devine un interval de nopți;
   - bugetul total în lei, împărțit la călători, devine euro de persoană;
   - „Mașina proprie” devine „Transport propriu”;
-  - „Alt oraș” și „Tren” nu filtrează.
+  - „Alt oraș” nu filtrează.
 - Când nu există rezultate, `relaxations` propune filtrele de eliminat, cu numărul de oferte pentru fiecare.
 - Același motor va funcționa pe pachetele comerciale, fără modificări: citește numai modelul universal.
 

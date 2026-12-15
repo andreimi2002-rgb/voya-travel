@@ -22,6 +22,7 @@
   - bleumarin `#0f172a`, fundal alb-rece, secțiuni în nuanță de teal, accent portocaliu și text de accent teal;
   - punctul de revenire la culorile vechi este tag-ul `paleta-veche-0.2.2`;
   - schimbarea este un commit separat, ușor de anulat.
+- **Trenul a fost eliminat complet** (decizia proprietarului): din configurator, din modelul de date și din importuri. Nu există oferte cu tren.
 - Motor de căutare pur, testabil (`src/catalog/search.ts`), plus 12 teste noi (57 în total).
 
 ## 0.2.2 — Oferte reale observate în piață (15.12.2026, branch `feat/market-offers-022`, nepublicat)

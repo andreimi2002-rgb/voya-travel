@@ -24,7 +24,6 @@ const transportSynonyms: Record<string, ProductTransport> = {
   'avion': 'avion', 'zbor': 'avion', 'flight': 'avion', 'air': 'avion', 'plane': 'avion', 'charter': 'avion',
   'autocar': 'autocar', 'bus': 'autocar', 'coach': 'autocar', 'autocarul': 'autocar',
   'autoturism': 'autoturism', 'individual': 'autoturism', 'masina proprie': 'autoturism', 'own car': 'autoturism', 'car': 'autoturism',
-  'tren': 'tren', 'train': 'tren',
   'fara transport': 'fara-transport', 'fara': 'fara-transport', 'none': 'fara-transport', 'no transport': 'fara-transport',
 };
 

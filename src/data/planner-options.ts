@@ -25,7 +25,6 @@ export const transportOptions = [
   { value: 'avion', label: 'Avion' },
   { value: 'autocar', label: 'Autocar' },
   { value: 'autoturism', label: 'Mașina proprie' },
-  { value: 'tren', label: 'Tren' },
 ] as const satisfies readonly Option<string>[];
 
 export type Transport = (typeof transportOptions)[number]['value'];

@@ -177,5 +177,5 @@ export type CatalogEntity = (typeof catalogEntities)[number];
 
 export const availabilityValues: readonly Availability[] = ['confirmed', 'on-request', 'unknown', 'sold-out'];
 export const currencyValues: readonly Currency[] = ['RON', 'EUR'];
-export const transportValues: readonly ProductTransport[] = ['avion', 'autocar', 'autoturism', 'tren', 'fara-transport'];
+export const transportValues: readonly ProductTransport[] = ['avion', 'autocar', 'autoturism', 'fara-transport'];
 export const mealPlanValues: readonly ProductMealPlan[] = ['fara-masa', 'mic-dejun', 'demipensiune', 'pensiune-completa', 'all-inclusive', 'ultra-all-inclusive', 'conform-ofertei'];
