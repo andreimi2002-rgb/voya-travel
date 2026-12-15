@@ -1,0 +1,89 @@
+# Plan de dezvoltare VOYA Travel
+
+## Politică permanentă: PREVIEW ONLY
+
+Toate versiunile de mai jos se dezvoltă sub politica PREVIEW ONLY din [AGENTS.md](AGENTS.md#3-politică-permanentă-de-deployment--preview-only):
+Netlify numai pentru Deploy Previews, zero production deploys, fără `netlify deploy --prod`, build hooks de producție sau
+Netlify Agent Runner, preview-uri private și neindexate, până la aprobarea explicită a lansării comerciale de către proprietar.
+Fiecare versiune: branch dedicat → localhost → commit → push → PR → Deploy Preview → aprobarea proprietarului. Fără merge automat.
+
+Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și Deploy Preview; 1–3 merge-uri în `main`, mai târziu, la decizia proprietarului (detalii în AGENTS.md). Commit-urile fără impact vizual rămân locale și se urcă împreună cu următoarea etapă (fiecare push pe un PR deschis = un build de preview).
+
+## 0.1.0 — Fundație și identitate vizuală (branch `feat/foundation-010`)
+- Identitate vizuală premium (paletă, tipografie locală, logo textual, ilustrații SVG originale), homepage complet în română, responsive.
+- Configurator de vacanțe cu validare și rezumat local; fără pachete fictive sau simularea disponibilității.
+- Cod modular (config / data / domain / lib / components / styles), teste pentru domeniu și politica de deployment.
+- Criterii de acceptare: `npm.cmd install`, `npm.cmd test`, `npm.cmd run build` reușite; verificare desktop, tabletă, mobil, tastatură și consolă; niciun preț fals, date personale sau rezervări live.
+
+## Direcția tehnică pentru etapele următoare (decizie 15.12.2026)
+
+Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implementare în 0.1.0.
+
+- **Catalog de dezvoltare:** din 0.2.2 folosim oferte reale observate în piață, la agenții din România: 30 de oferte, câte o plecare fiecare (decizie 15.12.2026). Acestea înlocuiesc cele 40 de pachete de test din 0.2.1. Ofertele sunt afișate ca research de piață, cu sursa, și nu sunt comercializate de VOYA.
+- **Date reale vs. date de test:** putem folosi hoteluri și destinații reale, cu informații documentate (sursă, dată a verificării) și fotografii autorizate. Tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca **date de test**, atât în date, cât și vizibil în interfață. Din 0.2.2, ofertele reale observate se marchează „Ofertă observată”, cu agenția sursă și data observației.
+- **Model universal de produs turistic:** independent de furnizor, cu import prin API, XML, JSON, CSV și introducere manuală din panoul de administrare; fiecare sursă trece printr-un adaptor care normalizează datele în același model.
+- **Fără reconstruire la trecerea în comercial:** interfața și motorul de căutare consumă exclusiv modelul universal, deci înlocuirea datelor demonstrative cu pachete comerciale reale nu necesită rescrierea lor.
+- **Medii strict separate:** Development (localhost), Deploy Preview și Production au configurații și surse de date separate. Datele demonstrative nu trebuie să ajungă niciodată în producție (verificare automată la build: build-ul de producție eșuează dacă găsește înregistrări marcate ca test).
+- **Mai mulți tour-operatori:** arhitectura acceptă mai mulți furnizori simultan, actualizarea tarifelor, verificarea disponibilității înainte de confirmare, expirarea ofertelor și gestionarea comisioanelor interne (vizibile doar în administrare).
+- **PREVIEW ONLY rămâne în vigoare:** fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
+
+## 0.2.0 — Motor universal de pachete turistice
+**Framework (decizie 15.12.2026): Astro**, cu `@astrojs/react` pentru componentele interactive existente (configuratorul devine „island”). Output static (`dist/`), fără adaptor Netlify, pentru portabilitate; paginile de ofertă (0.2.2) și de hotel (0.2.4) se generează ca HTML la build. Migrarea păstrează `domain/`, `lib/`, `data/` și stilurile din 0.1.0.
+
+Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
+
+## 0.2.1 — Catalog cu 40 de pachete demonstrative (branch `feat/demo-catalog-021`)
+Realizat: hoteluri reale (informații publice, fără fotografii), fotografii de destinații de pe Wikimedia Commons cu licență liberă, pagini `/pachete/` și `/credite-foto/`. Detalii în docs/CATALOG.md.
+40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia. Cazările individuale folosesc transportul `fara-transport` din model. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
+
+## 0.2.2 — Oferte reale observate în piață (branch `feat/market-offers-022`)
+Decizie 15.12.2026. Fiecare pachet demo devine o ofertă reală disponibilă acum la o agenție din România, cu o singură plecare. Cele 10 pachete fără ofertă reală au fost eliminate, deci rămân 30.
+
+Ce conține:
+- etichetă „observată la [agenție]”, link către sursă și data observației;
+- preluăm doar faptele ofertei;
+- expirare la plecare și marcaj „de reverificat” după 7 zile;
+- pagini statice de ofertă `/pachete/[id]/`;
+- „Rezervă” deschide doar un ecran informativ, fără colectare de date.
+
+Reverificarea se face manual, la cerere, prin `scripts/demo/packages.ts` și `generate-catalog.ts`. Lista ofertelor: docs/MARKET_OFFERS.md.
+
+## 0.2.3 — Motor de căutare și filtre avansate (branch `feat/search-023`)
+Realizat. Include și paleta siglei pe tot site-ul (punct de revenire: tag-ul `paleta-veche-0.2.2`). Detalii în docs/CATALOG.md.
+Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
+
+## 0.2.4 — Pagini individuale de hotel
+Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele asociate. Paginile de ofertă există din 0.2.2. Fără rezervare sau plată.
+
+## 0.2.5 — Pagini de destinație și „Destinația zilei” (idei ale proprietarului, 15.12.2026; neîncepute)
+
+**Pagini de destinație.** Pentru început, câte o pagină pentru fiecare țară, de exemplu `/destinatii/grecia/`. Mai târziu se pot adăuga și regiuni sau orașe. Fiecare pagină are:
+- o scurtă descriere a destinației;
+- „Ce poți vedea”: principalele obiective și experiențe;
+- vremea pe luni: medii lunare de temperatură (minimă și maximă), precipitații și, unde există, temperatura apei;
+- secțiunea **„Când e cel mai bine să mergi”**: recomandarea pe sezoane, explicată pe baza vremii, a aglomerației și a tipului de vacanță (plajă, circuit, city break);
+- o hartă cu destinația și locurile principale;
+- ofertele disponibile pe acea destinație, cu link către lista filtrată (folosește căutarea din 0.2.3).
+
+**„Destinația zilei” pe homepage.** Înlocuiește ilustrația din hero („Orizont mediteranean”). În fiecare zi apar:
+- o fotografie reală dintr-o destinație;
+- numele destinației;
+- un link spre ofertele și spre pagina acelei destinații.
+
+**Reguli și decizii tehnice:**
+- **Fotografii** numai cu drepturi de utilizare documentate: Wikimedia Commons cu licență liberă, ca în 0.2.1, sau fotografii proprii sau licențiate. Autorul și licența sunt afișate.
+- **Schimbarea zilnică** se face în browser, dintr-o listă pregătită la build, după data zilei. Nu e nevoie de un build zilnic, care ar consuma credite Netlify.
+- Se rotesc numai destinațiile care au oferte active. Dacă nu există niciuna, rămâne o imagine de rezervă.
+- **Vremea:** mediile se calculează o singură dată, din surse cu licență compatibilă cu utilizarea comercială (de verificat, de exemplu normalele climatice publice WMO/NOAA), și se salvează în date. Fără API plătit și fără apeluri la fiecare vizită. Sursa și perioada de referință sunt afișate.
+- **Hărțile:** SVG static, generat din date cartografice publice (de exemplu Natural Earth, domeniu public). Fără servicii externe de hărți, chei API sau cookie-uri. Dacă se dorește o hartă interactivă, decizia se ia separat, după ce se verifică costurile și politica de utilizare a furnizorului.
+- **Textele** („Ce poți vedea”, „Când e cel mai bine să mergi”) sunt scrise de VOYA, nu copiate. Informațiile verificabile (sezoane, obiective) au surse notate în date.
+- **Modelul de date** se extinde: o entitate „țară” sau „regiune” deasupra destinațiilor din catalog, plus câmpuri pentru descriere, obiective, vreme lunară, cea mai bună perioadă, hartă și fotografii.
+
+## 0.3.0 — Administrare și solicitări
+Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.
+
+## 0.4.0 — Offer Studio
+Oferte personalizate din date autorizate, comparații, export și linkuri cu acces controlat. Verificare a prețului și disponibilității înainte de confirmare.
+
+## 0.5.0+ — CRM, import, furnizori și lansare
+Integrare CSV/XML/JSON/API/white-label numai după contract, acces și documentație. Normalizare, actualizare, deduplicare, expirare, testare sandbox. CRM și rezervări după definirea procesului operațional. Plăți și lansare numai după verificarea formalităților juridice, contractuale, securității și protecției datelor. Fără Agent Runner sau production deploy înainte de aprobare.

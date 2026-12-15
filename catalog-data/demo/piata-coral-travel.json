@@ -1,0 +1,1342 @@
+{
+  "meta": {
+    "supplierId": "piata-coral-travel",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Coral Travel pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-coral-travel",
+      "name": "Coral Travel",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [
+    {
+      "id": "creta",
+      "origin": "demo",
+      "name": "Creta",
+      "country": "Grecia",
+      "region": "Chania",
+      "description": "Cea mai mare insulă a Greciei, cu plaje lungi, sate tradiționale și portul venețian din Chania.",
+      "media": [
+        {
+          "id": "img-creta",
+          "url": "/media/demo/creta.jpg",
+          "alt": "Creta, Grecia",
+          "width": 1200,
+          "height": 808,
+          "credit": {
+            "author": "Ввласенко",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lighthouse_in_Chania._Crete,_Greece.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rodos",
+      "origin": "demo",
+      "name": "Rodos",
+      "country": "Grecia",
+      "region": "Dodecanez",
+      "description": "Insulă cu orașul medieval al cavalerilor și satul alb Lindos, deasupra mării.",
+      "media": [
+        {
+          "id": "img-rodos",
+          "url": "/media/demo/rodos.jpg",
+          "alt": "Rodos, Grecia",
+          "width": 1200,
+          "height": 796,
+          "credit": {
+            "author": "Ввласенко",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pier_at_Lindos._Rhodes,_Greece.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corfu",
+      "origin": "demo",
+      "name": "Corfu",
+      "country": "Grecia",
+      "region": "Insulele Ionice",
+      "description": "Insulă verde, cu golfuri adăpostite și un oraș vechi cu influențe venețiene.",
+      "media": [
+        {
+          "id": "img-corfu",
+          "url": "/media/demo/corfu.jpg",
+          "alt": "Corfu, Grecia",
+          "width": 1200,
+          "height": 787,
+          "credit": {
+            "author": "Marc Ryckaert (MJJR)",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corfu_Paleokastritsa_Beach_R01.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "antalya",
+      "origin": "demo",
+      "name": "Antalya",
+      "country": "Turcia",
+      "region": "Riviera Turcească",
+      "description": "Riviera turcească, cu centrul vechi Kaleiçi și plaje pe coasta Mediteranei.",
+      "media": [
+        {
+          "id": "img-antalya",
+          "url": "/media/demo/antalya.jpg",
+          "alt": "Antalya, Turcia",
+          "width": 1200,
+          "height": 675,
+          "credit": {
+            "author": "Esginmurat",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bodrum",
+      "origin": "demo",
+      "name": "Bodrum",
+      "country": "Turcia",
+      "region": "Marea Egee",
+      "description": "Stațiune pe coasta Egeei, cu castelul Sfântul Petru și golfuri liniștite.",
+      "media": [
+        {
+          "id": "img-bodrum",
+          "url": "/media/demo/bodrum.jpg",
+          "alt": "Bodrum, Turcia",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "The 3B's",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_over_Bodrum_I.jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hurghada",
+      "origin": "demo",
+      "name": "Hurghada",
+      "country": "Egipt",
+      "region": "Marea Roșie",
+      "description": "Stațiune la Marea Roșie, cunoscută pentru recifele de corali.",
+      "media": [
+        {
+          "id": "img-hurghada",
+          "url": "/media/demo/hurghada.jpg",
+          "alt": "Hurghada, Egipt",
+          "width": 1200,
+          "height": 534,
+          "credit": {
+            "author": "Ad Meskens",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hurghada_beach_01.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharm-el-sheikh",
+      "origin": "demo",
+      "name": "Sharm el-Sheikh",
+      "country": "Egipt",
+      "region": "Sinai",
+      "description": "Stațiune în sudul peninsulei Sinai, între deșert și recifele Mării Roșii.",
+      "media": [
+        {
+          "id": "img-sharm-el-sheikh",
+          "url": "/media/demo/sharm-el-sheikh.jpg",
+          "alt": "Sharm el-Sheikh, Egipt",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "author": "Tanya Dedyukhina",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sharm_El_Sheikh_-_panoramio_(15).jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mallorca",
+      "origin": "demo",
+      "name": "Mallorca",
+      "country": "Spania",
+      "region": "Insulele Baleare",
+      "description": "Cea mai mare insulă din Baleare, cu golfuri mici (cala) și orașul Palma.",
+      "media": [
+        {
+          "id": "img-mallorca",
+          "url": "/media/demo/mallorca.jpg",
+          "alt": "Mallorca, Spania",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "H. Zell",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rock_-_Cala_Barques.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tenerife",
+      "origin": "demo",
+      "name": "Tenerife",
+      "country": "Spania",
+      "region": "Insulele Canare",
+      "description": "Insulă vulcanică dominată de vulcanul Teide, cu climă blândă tot anul.",
+      "media": [
+        {
+          "id": "img-tenerife",
+          "url": "/media/demo/tenerife.jpg",
+          "alt": "Tenerife, Spania",
+          "width": 1200,
+          "height": 829,
+          "credit": {
+            "author": "Thomas Wolf, www.foto-tw.de",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auditorio_de_Tenerife_2015_(50MP).jpg",
+            "license": "CC BY-SA 3.0 de",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roma",
+      "origin": "demo",
+      "name": "Roma",
+      "country": "Italia",
+      "description": "Capitala Italiei, cu Colosseumul, Forumul Roman și Vaticanul.",
+      "media": [
+        {
+          "id": "img-roma",
+          "url": "/media/demo/roma.jpg",
+          "alt": "Roma, Italia",
+          "width": 1200,
+          "height": 704,
+          "credit": {
+            "author": "Diliff",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+            "license": "CC BY-SA 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "florenta",
+      "origin": "demo",
+      "name": "Florența",
+      "country": "Italia",
+      "region": "Toscana",
+      "description": "Orașul Renașterii, cu Domul Santa Maria del Fiore și Galeriile Uffizi.",
+      "media": [
+        {
+          "id": "img-florenta",
+          "url": "/media/demo/florenta.jpg",
+          "alt": "Florența, Italia",
+          "width": 1200,
+          "height": 701,
+          "credit": {
+            "author": "Rhododendrites",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florence_from_the_Duomo_terrace_(61408p).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venetia",
+      "origin": "demo",
+      "name": "Veneția",
+      "country": "Italia",
+      "description": "Oraș construit pe lagună, cu Canal Grande și Piața San Marco.",
+      "media": [
+        {
+          "id": "img-venetia",
+          "url": "/media/demo/venetia.jpg",
+          "alt": "Veneția, Italia",
+          "width": 1200,
+          "height": 533,
+          "credit": {
+            "author": "Martin Falbisoner",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto,_Venice_-_September_2017.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "granada",
+      "origin": "demo",
+      "name": "Granada",
+      "country": "Spania",
+      "region": "Andaluzia",
+      "description": "Oraș dominat de palatul Alhambra, la poalele Sierrei Nevada.",
+      "media": [
+        {
+          "id": "img-granada",
+          "url": "/media/demo/granada.jpg",
+          "alt": "Granada, Spania",
+          "width": 1200,
+          "height": 816,
+          "credit": {
+            "author": "Jebulon",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patio_de_los_Arrayanes_detail_Alhambra_Granada_Spain.jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "atena",
+      "origin": "demo",
+      "name": "Atena",
+      "country": "Grecia",
+      "description": "Capitala Greciei, cu Acropola și cartierul Plaka.",
+      "media": [
+        {
+          "id": "img-atena",
+          "url": "/media/demo/atena.jpg",
+          "alt": "Atena, Grecia",
+          "width": 1200,
+          "height": 675,
+          "credit": {
+            "author": "Andrew Parlette",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athens_Acropolis_at_Daybreak.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "meteora",
+      "origin": "demo",
+      "name": "Meteora",
+      "country": "Grecia",
+      "region": "Tesalia",
+      "description": "Mănăstiri construite pe stânci înalte, patrimoniu UNESCO.",
+      "media": [
+        {
+          "id": "img-meteora",
+          "url": "/media/demo/meteora.jpg",
+          "alt": "Meteora, Grecia",
+          "width": 1200,
+          "height": 868,
+          "credit": {
+            "author": "Argiriskaramouzas",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B5%CF%84%CE%B5%CF%89%CF%81%CE%B1_by_night.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanbul",
+      "origin": "demo",
+      "name": "Istanbul",
+      "country": "Turcia",
+      "description": "Oraș între Europa și Asia, cu Hagia Sofia, Moscheea Albastră și Bosforul.",
+      "media": [
+        {
+          "id": "img-istanbul",
+          "url": "/media/demo/istanbul.jpg",
+          "alt": "Istanbul, Turcia",
+          "width": 1200,
+          "height": 580,
+          "credit": {
+            "author": "Hunanuk",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capadocia",
+      "origin": "demo",
+      "name": "Capadocia",
+      "country": "Turcia",
+      "description": "Regiune cu formațiuni stâncoase, orașe subterane și zboruri cu balonul.",
+      "media": [
+        {
+          "id": "img-capadocia",
+          "url": "/media/demo/capadocia.jpg",
+          "alt": "Capadocia, Turcia",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "Arian Zwegers from Brussels, Belgium",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lisabona",
+      "origin": "demo",
+      "name": "Lisabona",
+      "country": "Portugalia",
+      "description": "Capitala Portugaliei, construită pe coline, cu cartierul Alfama și tramvaiele galbene.",
+      "media": [
+        {
+          "id": "img-lisabona",
+          "url": "/media/demo/lisabona.jpg",
+          "alt": "Lisabona, Portugalia",
+          "width": 1200,
+          "height": 803,
+          "credit": {
+            "author": "Matti Blume",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alfama,_Lisbon_(DSC03371).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "porto",
+      "origin": "demo",
+      "name": "Porto",
+      "country": "Portugalia",
+      "description": "Oraș pe malul râului Douro, cu cartierul Ribeira și cramele de vin Porto.",
+      "media": [
+        {
+          "id": "img-porto",
+          "url": "/media/demo/porto.jpg",
+          "alt": "Porto, Portugalia",
+          "width": 1200,
+          "height": 583,
+          "credit": {
+            "author": "Jakub Hałun",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Ribeira_from_Cais_de_Gaia,_20250605_1628_9890.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marrakech",
+      "origin": "demo",
+      "name": "Marrakech",
+      "country": "Maroc",
+      "description": "Oraș imperial, cu piața Jemaa el-Fna și moscheea Koutoubia.",
+      "media": [
+        {
+          "id": "img-marrakech",
+          "url": "/media/demo/marrakech.jpg",
+          "alt": "Marrakech, Maroc",
+          "width": 1200,
+          "height": 710,
+          "credit": {
+            "author": "Holger Uwe Schmitt",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Ein_lebendiger_Ort,_der_von_Touristen_und_Einheimischen_gleicherma%C3%9Fen_gesch%C3%A4tzt_wird%22._08.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fes",
+      "origin": "demo",
+      "name": "Fes",
+      "country": "Maroc",
+      "description": "Oraș imperial cu una dintre cele mai vechi medine din lume.",
+      "media": [
+        {
+          "id": "img-fes",
+          "url": "/media/demo/fes.jpg",
+          "alt": "Fes, Maroc",
+          "width": 1200,
+          "height": 737,
+          "credit": {
+            "author": "Timothy A. Gonsalves",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kotor",
+      "origin": "demo",
+      "name": "Kotor",
+      "country": "Muntenegru",
+      "description": "Oraș vechi la capătul unui golf adânc, înconjurat de munți.",
+      "media": [
+        {
+          "id": "img-kotor",
+          "url": "/media/demo/kotor.jpg",
+          "alt": "Kotor, Muntenegru",
+          "width": 1200,
+          "height": 434,
+          "credit": {
+            "author": "Pudelek (Marcin Szala)",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotor_and_Boka_kotorska_-_view_from_city_wall.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "petra",
+      "origin": "demo",
+      "name": "Petra",
+      "country": "Iordania",
+      "description": "Oraș nabateean sculptat în stâncă, patrimoniu UNESCO.",
+      "media": [
+        {
+          "id": "img-petra",
+          "url": "/media/demo/petra.jpg",
+          "alt": "Petra, Iordania",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "Vyacheslav Argenberg",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_2,_Petra,_Jordan.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wadi-rum",
+      "origin": "demo",
+      "name": "Wadi Rum",
+      "country": "Iordania",
+      "description": "Deșert cu nisip roșu și formațiuni stâncoase spectaculoase.",
+      "media": [
+        {
+          "id": "img-wadi-rum",
+          "url": "/media/demo/wadi-rum.jpg",
+          "alt": "Wadi Rum, Iordania",
+          "width": 1200,
+          "height": 798,
+          "credit": {
+            "author": "Daniel Case",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountain_in_Wadi_Rum,_Jordan.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "taormina",
+      "origin": "demo",
+      "name": "Taormina",
+      "country": "Italia",
+      "region": "Sicilia",
+      "description": "Oraș sicilian pe o terasă deasupra mării, cu un teatru antic și vedere spre Etna.",
+      "media": [
+        {
+          "id": "img-taormina",
+          "url": "/media/demo/taormina.jpg",
+          "alt": "Taormina, Italia",
+          "width": 1200,
+          "height": 675,
+          "credit": {
+            "author": "Berthold Werner",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taormina_BW_2025-04-27_09-32-42.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "palermo",
+      "origin": "demo",
+      "name": "Palermo",
+      "country": "Italia",
+      "region": "Sicilia",
+      "description": "Capitala Siciliei, cu arhitectură arabo-normandă și piețe animate.",
+      "media": [
+        {
+          "id": "img-palermo",
+          "url": "/media/demo/palermo.jpg",
+          "alt": "Palermo, Italia",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "Berthold Werner",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palermo_Cathedral_BW_2025-04-29_11-14-42.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "origin": "demo",
+      "name": "Paris",
+      "country": "Franța",
+      "description": "Capitala Franței, cu Turnul Eiffel, Luvrul și malurile Senei.",
+      "media": [
+        {
+          "id": "img-paris",
+          "url": "/media/demo/paris.jpg",
+          "alt": "Paris, Franța",
+          "width": 1200,
+          "height": 750,
+          "credit": {
+            "author": "Yann Caradec from Paris, France",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "praga",
+      "origin": "demo",
+      "name": "Praga",
+      "country": "Cehia",
+      "description": "Oraș cu centru istoric medieval, Podul Carol și Castelul Praga.",
+      "media": [
+        {
+          "id": "img-praga",
+          "url": "/media/demo/praga.jpg",
+          "alt": "Praga, Cehia",
+          "width": 1200,
+          "height": 675,
+          "credit": {
+            "author": "DXR",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_view_of_Charles_Bridge_from_M%C3%A1nes%C5%AFv_most,_Prague_20160808_1.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "londra",
+      "origin": "demo",
+      "name": "Londra",
+      "country": "Regatul Unit",
+      "description": "Capitala Regatului Unit, cu Tower Bridge, muzee și parcuri mari.",
+      "media": [
+        {
+          "id": "img-londra",
+          "url": "/media/demo/londra.jpg",
+          "alt": "Londra, Regatul Unit",
+          "width": 1200,
+          "height": 800,
+          "credit": {
+            "author": "Dietmar Rabich",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:London,_Tower_Bridge_--_2016_--_4676.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mamaia",
+      "origin": "demo",
+      "name": "Mamaia",
+      "country": "România",
+      "region": "Litoralul Mării Negre",
+      "description": "Stațiune pe o fâșie de nisip între Marea Neagră și lacul Siutghiol.",
+      "media": [
+        {
+          "id": "img-mamaia",
+          "url": "/media/demo/mamaia.jpg",
+          "alt": "Mamaia, România",
+          "width": 1200,
+          "height": 1000,
+          "credit": {
+            "author": "Alexandru Panoiu from Bucharest, Romania",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_in_Mamaia_(cropped).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poiana-brasov",
+      "origin": "demo",
+      "name": "Poiana Brașov",
+      "country": "România",
+      "region": "Brașov",
+      "description": "Stațiune montană lângă Brașov, pentru schi iarna și drumeții vara.",
+      "media": [
+        {
+          "id": "img-poiana-brasov",
+          "url": "/media/demo/poiana-brasov.jpg",
+          "alt": "Poiana Brașov, România",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "author": "Kdanv",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poiana_Brasov.jpg",
+            "license": "CC BY 3.0 ro",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/ro/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sinaia",
+      "origin": "demo",
+      "name": "Sinaia",
+      "country": "România",
+      "region": "Valea Prahovei",
+      "description": "Stațiune pe Valea Prahovei, cu Castelul Peleș și acces în Munții Bucegi.",
+      "media": [
+        {
+          "id": "img-sinaia",
+          "url": "/media/demo/sinaia.jpg",
+          "alt": "Sinaia, România",
+          "width": 1200,
+          "height": 865,
+          "credit": {
+            "author": "Camil72",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camil_Iamandescu-Castelul_Peles.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "baile-felix",
+      "origin": "demo",
+      "name": "Băile Felix",
+      "country": "România",
+      "region": "Bihor",
+      "description": "Stațiune balneară lângă Oradea, cu ape termale.",
+      "media": [
+        {
+          "id": "img-baile-felix",
+          "url": "/media/demo/baile-felix.jpg",
+          "alt": "Băile Felix, România",
+          "width": 1200,
+          "height": 735,
+          "credit": {
+            "author": "ArnoldPlaton",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_-_Baile_Felix_BH.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nisipurile-de-aur",
+      "origin": "demo",
+      "name": "Nisipurile de Aur",
+      "country": "Bulgaria",
+      "region": "Varna",
+      "description": "Stațiune pe litoralul bulgăresc, la nord de Varna, cu plajă lată de nisip.",
+      "media": [
+        {
+          "id": "img-nisipurile-de-aur",
+          "url": "/media/demo/nisipurile-de-aur.jpg",
+          "alt": "Nisipurile de Aur, Bulgaria",
+          "width": 1200,
+          "height": 795,
+          "credit": {
+            "author": "Chlempi (Wikipedia germană)",
+            "source": "Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goldstrand.jpg",
+            "license": "CC BY-SA 2.0 de",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+            "verifiedAt": "2026-12-15"
+          }
+        }
+      ]
+    }
+  ],
+  "hotels": [
+    {
+      "id": "hotel-ch-creta",
+      "origin": "demo",
+      "name": "Mare Garden",
+      "destinationId": "creta",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/grecia/creta/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-ch-rodos",
+      "origin": "demo",
+      "name": "Mitsis Rodos Maris",
+      "destinationId": "rodos",
+      "stars": 5,
+      "area": "Kiotari",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/hotels/greece/mitsis-rodos-maris-rhodes/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-ch-antalya",
+      "origin": "demo",
+      "name": "Xanadu Resort",
+      "destinationId": "antalya",
+      "area": "Belek",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/turcia/antalya/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-ch-bodrum",
+      "origin": "demo",
+      "name": "Bodrum Holiday Resort & Spa",
+      "destinationId": "bodrum",
+      "area": "Icmeler",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/turcia/bodrum/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-ch-hurghada",
+      "origin": "demo",
+      "name": "Xanadu Makadi Bay",
+      "destinationId": "hurghada",
+      "stars": 5,
+      "area": "Makadi Bay",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/oferte-hurghada-5-100-reducere-extra-coral-travel/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-ch-sharm",
+      "origin": "demo",
+      "name": "Steigenberger Alcazar",
+      "destinationId": "sharm-el-sheikh",
+      "stars": 5,
+      "area": "Nabq Bay",
+      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.coraltravel.ro/egipt/sharmelsheikh/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-ch-creta",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-CRETA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Creta",
+      "destinationIds": [
+        "creta"
+      ],
+      "hotelIds": [
+        "hotel-ch-creta"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-rodos",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-RODOS",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Rodos",
+      "destinationIds": [
+        "rodos"
+      ],
+      "hotelIds": [
+        "hotel-ch-rodos"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "ultra-all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-antalya",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-ANTALYA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Antalya",
+      "destinationIds": [
+        "antalya"
+      ],
+      "hotelIds": [
+        "hotel-ch-antalya"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "ultra-all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-bodrum",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-BODRUM",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Bodrum",
+      "destinationIds": [
+        "bodrum"
+      ],
+      "hotelIds": [
+        "hotel-ch-bodrum"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "ultra-all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-hurghada",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-HURGHADA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Hurghada",
+      "destinationIds": [
+        "hurghada"
+      ],
+      "hotelIds": [
+        "hotel-ch-hurghada"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "ultra-all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-sharm",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-SHARM",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Sharm el-Sheikh",
+      "destinationIds": [
+        "sharm-el-sheikh"
+      ],
+      "hotelIds": [
+        "hotel-ch-sharm"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "all-inclusive",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Transfer aeroport – hotel – aeroport",
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Coral Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ch-creta-20270607",
+      "origin": "demo",
+      "packageId": "demo-ch-creta",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-CRETA-2027-06-07",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-07",
+      "returnDate": "2027-06-14",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 627.52,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-06T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/grecia/creta/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Preț „de la” pentru 2 adulți în cameră dublă; prețul și disponibilitatea se confirmă la rezervare."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-rodos-20270617",
+      "origin": "demo",
+      "packageId": "demo-ch-rodos",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-RODOS-2027-06-17",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-17",
+      "returnDate": "2027-06-24",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2293.75,
+        "currency": "EUR",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-16T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/hotels/greece/mitsis-rodos-maris-rhodes/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Preț total pentru 2 adulți, bungalow cu vedere la grădină.",
+          "Reducere Early Booking (de la 2.622,76 €), valabilă până la 31.12.2026."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-antalya-20270407",
+      "origin": "demo",
+      "packageId": "demo-ch-antalya",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-ANTALYA-2027-04-07",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-07",
+      "returnDate": "2027-04-14",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 759.46,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-06T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/turcia/antalya/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Preț „de la”; categoria hotelului nu este afișată pe cardul ofertei."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-bodrum-20270606",
+      "origin": "demo",
+      "packageId": "demo-ch-bodrum",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-BODRUM-2027-06-06",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-06",
+      "returnDate": "2027-06-13",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 679.04,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-05T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/turcia/bodrum/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Pagina descrie zborul charter TAROM direct București – Bodrum din vara 2027; orașul de plecare nu apare pe cardul ofertei."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-hurghada-20270116",
+      "origin": "demo",
+      "packageId": "demo-ch-hurghada",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-HURGHADA-2027-01-16",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-16",
+      "returnDate": "2027-01-23",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 718.05,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-15T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/oferte-hurghada-5-100-reducere-extra-coral-travel/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Cardul afișează și „1.922,56 € / pachet”, valoare care nu se potrivește cu prețul de persoană.",
+          "Cod promoțional de −100 € pentru rezervări până la 31.12.2026."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-sharm-20270410",
+      "origin": "demo",
+      "packageId": "demo-ch-sharm",
+      "source": {
+        "supplierId": "piata-coral-travel",
+        "externalId": "DEMO-CH-SHARM-2027-04-10",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-10",
+      "returnDate": "2027-04-17",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1151.88,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-09T23:59:59Z",
+      "observation": {
+        "seller": "Coral Travel",
+        "url": "https://www.coraltravel.ro/egipt/sharmelsheikh/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Preț „de la”; prețul și disponibilitatea se confirmă la momentul rezervării."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "supplierId": "piata-montana-travel",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Montana Travel pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-montana-travel",
+      "name": "Montana Travel",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [],
+  "packages": [
+    {
+      "id": "demo-ci-italia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-montana-travel",
+        "externalId": "DEMO-CI-ITALIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Bella Italia: de la Milano la Roma și Veneția",
+      "destinationIds": [
+        "roma",
+        "florenta",
+        "venetia"
+      ],
+      "hotelIds": [],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3★ pe traseu",
+      "inclusions": [
+        "Zbor București – Milano – București, taxe de aeroport",
+        "Bagaj de cală și bagaj de mână",
+        "7 nopți cu mic dejun",
+        "Transport cu autocarul pe traseu",
+        "Asistență în limba română"
+      ],
+      "exclusions": [
+        "Intrări la obiective și ghizi locali",
+        "Taxe de oraș",
+        "Cine (demipensiune opțională: 159 €)",
+        "Supliment de cameră single",
+        "Excursii opționale"
+      ],
+      "conditions": "Ofertă observată la Montana Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ci-italia-20270423",
+      "origin": "demo",
+      "packageId": "demo-ci-italia",
+      "source": {
+        "supplierId": "piata-montana-travel",
+        "externalId": "DEMO-CI-ITALIA-2027-04-23",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-23",
+      "returnDate": "2027-04-30",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 849,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-22T23:59:59Z",
+      "observation": {
+        "seller": "Montana Travel",
+        "url": "https://montanatravel.ro/oferte/circuit-bellaitalia/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": true,
+        "notes": [
+          "Traseu: Milano, Pisa, Florența, Napoli/Pompei, Roma, Verona, Veneția.",
+          "Grup minim 40 de persoane; locurile se ocupă în ordinea plății avansului."
+        ]
+      }
+    }
+  ]
+}

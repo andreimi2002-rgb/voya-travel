@@ -1,0 +1,121 @@
+# Changelog
+
+## 0.2.3 — Căutare și filtre (15.12.2026, branch `feat/search-023`, nepublicat)
+
+- **Căutare pe `/pachete/`**, cu filtre după:
+  - destinație (țară, oraș, stațiune sau hotel; fără diacritice și fără majuscule);
+  - tipul vacanței (mai multe deodată);
+  - perioada plecării și durată;
+  - buget de persoană;
+  - regim de masă („cel puțin”);
+  - categoria hotelului;
+  - transport și oraș de plecare.
+- **Sortare** după preț, data plecării și durată. Se afișează 12 rezultate o dată, cu butonul „Arată mai multe”.
+- **Filtrele apar în adresa paginii**, de exemplu `/pachete/?q=grecia&tip=charter&buget=750`. Un link păstrează căutarea. Filtrele active apar ca etichete, fiecare cu buton de eliminare.
+- **Când nu există rezultate**, pagina propune filtrele de eliminat și arată câte oferte ar aduce fiecare.
+- **Configuratorul de pe homepage** este legat de catalog: butonul „Vezi ofertele potrivite” deschide catalogul cu criteriile aplicate.
+  - Bugetul total în lei devine prețul maxim de persoană, în euro, la cursul BNR din 15.12.2026 (1 € = 5,3452 lei, în `src/config/exchange.ts`).
+  - Categoriile fără filtru propriu (exotice, croaziere, early booking, last minute) afișează un mesaj explicativ.
+- **Ofertele expirate** sunt excluse automat, la momentul căutării, nu la build.
+- Pagina funcționează și fără JavaScript: formularul trimite filtrele în adresă, iar pagina arată toate ofertele.
+- **Paleta siglei pe tot site-ul:**
+  - bleumarin `#0f172a`, fundal alb-rece, secțiuni în nuanță de teal, accent portocaliu și text de accent teal;
+  - punctul de revenire la culorile vechi este tag-ul `paleta-veche-0.2.2`;
+  - schimbarea este un commit separat, ușor de anulat.
+- Motor de căutare pur, testabil (`src/catalog/search.ts`), plus 12 teste noi (57 în total).
+
+## 0.2.2 — Oferte reale observate în piață (15.12.2026, branch `feat/market-offers-022`, nepublicat)
+
+Decizia proprietarului: pachetele demonstrative devin oferte reale, disponibile acum la agenții din România, cu câte o singură plecare. Ele sunt afișate ca research de piață, nu ca oferte VOYA.
+
+- **30 de oferte observate pe 15.12.2026:** 9 sejururi charter, 10 circuite, 6 city break-uri și 5 cazări sau sejururi scurte. Surse: Coral Travel, Eximtur, Europa Travel, Montana Travel, Ecovoyage Tour (prin Infoturism), Ocazii Turistice, Dolphin Travel, Travelminit și Avraam Travel. Lista completă este în [docs/MARKET_OFFERS.md](docs/MARKET_OFFERS.md).
+- **Eliminate complet** cele 10 pachete fără o ofertă reală cu dată: Zakynthos, Barcelona, Viena, Budapesta, Amsterdam, Albena, Bansko, Thassos, Halkidiki și Paralia Katerini. Au fost eliminate și destinațiile și fotografiile lor.
+- **Datele preluate sunt doar faptele ofertei:** hotel, dată, nopți, masă, preț, servicii. Nu am copiat texte sau fotografii ale agențiilor. Fiecare ofertă are un link către sursă și data observației.
+- **Model:**
+  - `Offer.observation` (agenție, URL, data observației, preț „de la”, observații), acceptat numai în date demo;
+  - regimul de masă `conform-ofertei`;
+  - `TravelPackage.accommodation` pentru circuite fără hotel nominalizat.
+- **Expirare și vechime:** ofertele expiră cu o zi înainte de plecare. După 7 zile, observația apare ca „de reverificat”. Reverificarea se face manual, la cerere, fără scraping.
+- **Pagini noi `/pachete/[id]/`** pentru fiecare ofertă: fotografie, hotel, plecare și preț, observații, servicii incluse și neincluse, sursa.
+  - Butonul **„Rezervă”** deschide un ecran informativ: rezervările nu sunt active și nu se trimit și nu se salvează date.
+- **Cardurile** au eticheta „Ofertă observată”, numele agenției, data plecării, baza prețului (per persoană sau total) și linkul „Vezi oferta”.
+- Furnizorii demo sunt acum agențiile observate, fără comision și fără contract. Producția rămâne blocată pentru orice date demo.
+- Teste rescrise pentru catalogul de piață (45 în total).
+- **Sigla oficială** (planșa de brand primită de la proprietar):
+  - Sigla nouă (simbolul cu traseu, bifă și pin, plus „voya travel”) înlocuiește logo-ul textual în header și footer.
+  - Favicon nou, varianta simplificată; iconițe PNG noi (32 px și apple-touch); avatar pentru rețele sociale.
+  - Fișiere de brand în `public/brand/`, culorile siglei ca tokens `--brand-*`.
+  - Detalii: [docs/BRAND.md](docs/BRAND.md).
+- **Tipografie unificată cu sigla:**
+  - Tot site-ul folosește acum Montserrat, găzduit local (SIL OFL 1.1), în locul fonturilor Fraunces și Inter.
+  - Titlurile sunt ExtraBold/Bold, cu litere apropiate.
+  - Accentele din titluri sunt în teal, fără italic, ca „travel” din siglă.
+
+## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
+
+- 40 de pachete demonstrative în formatul universal, de la doi furnizori demonstrativi: 10 sejururi charter, 10 circuite, 10 city break-uri și 10 cazări individuale (România, Bulgaria, Grecia).
+- Destinații și hoteluri reale (informații publice, orientative). Prețurile, plecările și disponibilitatea sunt de test și sunt etichetate ca atare. Hotelurile nu au fotografii.
+- Fotografiile destinațiilor vin de pe Wikimedia Commons, cu licențe libere. Autorul și licența sunt citite din metadatele oficiale.
+- Pagini noi:
+  - `/pachete/`: catalog pe categorii; carduri cu preț „de la”, plecări și eticheta „date de test”.
+  - `/credite-foto/`.
+- Secțiune de catalog pe homepage și „Pachete” în navigare.
+- Prețurile de test sunt calibrate pe ofertele publice ale agențiilor din România: [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md).
+- Câmp nou `area` (zonă/stațiune) pentru hoteluri în modelul universal.
+- Producția nu încarcă catalogul demo, iar build-ul de producție se oprește dacă există date demo.
+- Scripturi noi:
+  - `scripts/demo/fetch-media.ts`: fotografii și licențe, cu limitare de ritm.
+  - `scripts/demo/generate-catalog.ts`: oferte deterministe.
+- Teste noi pentru catalogul demo: distribuție, țări, marcaje, licențe, carduri.
+
+## 0.2.0 — Motor universal de pachete turistice (15.12.2026, branch `feat/catalog-engine-020`, nepublicat)
+
+### Framework
+- Migrare de la Vite SPA la **Astro 7** (output static, fără adaptor Netlify) cu `@astrojs/react`. Doar configuratorul rămâne componentă React interactivă; restul paginii este HTML static.
+- Componente statice rescrise în `.astro` (header, footer, hero, categorii, destinații, concept, consultanță); meniul mobil și animațiile folosesc scripturi mici, fără React.
+- Pagină 404; eliminat redirect-ul global de tip SPA din `netlify.toml`; Node 24 pe Netlify.
+- `npm run build` = `astro check` + verificarea catalogului + `astro build`.
+
+### Motorul de pachete (`src/catalog/`)
+- Model universal: furnizor, destinație, hotel, pachet (stabil) și ofertă (volatilă: dată, preț, disponibilitate, verificare, expirare), cu marcaj `demo`/`commercial` și sursă (furnizor, cod extern, canal).
+- Adaptoare JSON (format universal), CSV (tarife, mapare de coloane, formate românești) și manual; contract comun pentru XML/API.
+- Validare de integritate, normalizare (masă, transport, monedă, numere, date), actualizarea tarifelor cu deduplicare, starea ofertelor (disponibilă / neverificată / la cerere / epuizată / expirată), comisioane interne excluse din datele publice.
+- Separarea mediilor Development / Deploy Preview / Production, cu detectare fail-safe; `scripts/verify-catalog.ts` oprește build-ul de producție dacă găsește date demo.
+- `catalog-data/demo` și `catalog-data/commercial` (goale; catalogul demo vine în 0.2.1).
+
+### Teste și documentație
+- 36 de teste (14 noi pentru catalog, inclusiv garda de producție rulată ca proces separat).
+- `docs/CATALOG.md` nou; actualizate `docs/ARCHITECTURE.md`, `README.md`, `AGENTS.md`, `DEVELOPMENT_PLAN.md` (Astro; catalog demo de 40 de pachete: 10 sejururi charter, 10 circuite, 10 city break-uri, 10 cazări individuale în RO/BG/GR).
+- `npm audit`: 4 vulnerabilități moderate în `css-what` (dependență de build a Astro, prin `svgo`); afectează doar procesarea SVG-urilor proprii la build. Singura remediere oferită este revenirea la Astro 5, deci nu s-a aplicat.
+
+## 0.1.0 — Fundație și identitate vizuală (15.12.2026, branch `feat/foundation-010`, nepublicat)
+
+### Identitate vizuală
+- Paletă: albastru marin, alb cald, crem, accente mediteraneene (teracotă, albastru egeean, ocru, oliv).
+- Tipografie Fraunces + Inter, găzduită local (`@fontsource-variable`, SIL OFL 1.1), cu diacritice românești.
+- Logo textual „VOYA · Travel”, favicon SVG, ilustrație SVG originală în hero (fără fotografii cu drepturi nedocumentate).
+- Animații discrete, dezactivate la `prefers-reduced-motion`.
+
+### Homepage
+- Header fix cu meniu mobil accesibil, hero cu sloganul „Lumea te așteaptă.”, configurator central.
+- 8 categorii: Sejururi, Circuite, City break, Destinații exotice, Croaziere, Vacanțe în România, Early Booking, Last Minute — preselectează tipul în configurator.
+- Destinații populare (inspirație, fără oferte) — preselectează țara în configurator.
+- Secțiuni „Conceptul VOYA” și „Consultanță personalizată” (în curând), footer profesional cu informații legale în pregătire.
+
+### Configurator
+- Câmpuri noi: țară, perioadă (plecare/întoarcere), flexibilitatea datelor, copii cu vârste, regim de masă, categoria hotelului, transport.
+- Validare pe câmp, sumar de erori cu linkuri, durata calculată automat pentru date exacte, rezumat local cu buget/persoană.
+- Nu generează pachete, nu simulează disponibilitatea, nu transmite și nu salvează date.
+
+### Tehnic
+- Cod reorganizat în `config/`, `data/`, `domain/`, `lib/`, `hooks/`, `components/`, `styles/`; adăugat `vite.config.ts` și `@vitejs/plugin-react`.
+- Teste noi (22): validare, rezumat, date, formatare lei, plural românesc, politica de deployment.
+- Starter-ul a fost integrat în repository-ul Git `voya-travel`.
+
+### Deployment (PREVIEW ONLY)
+- `netlify.toml`: păstrată bariera `ignore`; adăugată a doua barieră (build care eșuează în `production` și `branch-deploy`), antete `X-Robots-Tag: noindex` și antete de securitate.
+- `public/robots.txt` cu `Disallow: /`.
+- Politica integrală în `AGENTS.md`; repository-ul rămâne temporar public, prin decizia proprietarului; pași de conectare fără publicare inițială în `docs/NETLIFY_SETUP.md`.
+
+### Documentație de planificare
+- `DEVELOPMENT_PLAN.md` și `AGENTS.md`: direcția tehnică pentru 0.2.x (catalog demonstrativ de ~100 de pachete marcate ca date de test, model universal de produs turistic, medii separate, mai mulți tour-operatori, comisioane interne) și roadmap-ul 0.2.0–0.2.3. Neimplementate în 0.1.0.

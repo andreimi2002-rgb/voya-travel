@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "supplierId": "piata-dolphin-travel",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Dolphin Travel pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-dolphin-travel",
+      "name": "Dolphin Travel",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [
+    {
+      "id": "hotel-cb-paris",
+      "origin": "demo",
+      "name": "Tribe Paris La Défense Esplanade",
+      "destinationId": "paris",
+      "stars": 4,
+      "area": "La Défense",
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/city-break-paris-avion-1/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cb-roma",
+      "origin": "demo",
+      "name": "Abitart",
+      "destinationId": "roma",
+      "stars": 4,
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/citybreak-roma-avion-3/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cb-praga",
+      "origin": "demo",
+      "name": "Comfort Hotel Prague City East",
+      "destinationId": "praga",
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/city-break-praga-avion/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cb-lisabona",
+      "origin": "demo",
+      "name": "A.S. Lisboa",
+      "destinationId": "lisabona",
+      "stars": 3,
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/city-break-lisabona-avion-1/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cb-istanbul",
+      "origin": "demo",
+      "name": "Cihangir Hotel Bosphorus",
+      "destinationId": "istanbul",
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/citybreak-istanbul-avion-1/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    },
+    {
+      "id": "hotel-cb-londra",
+      "origin": "demo",
+      "name": "Hub by Premier Inn London Tower Bridge",
+      "destinationId": "londra",
+      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.dolphin-travel.com/city-break-londra-constanta/",
+        "verifiedAt": "2026-12-15T12:00:00Z"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-cb-paris",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-PARIS",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Paris",
+      "destinationIds": [
+        "paris"
+      ],
+      "hotelIds": [
+        "hotel-cb-paris"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-roma",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-ROMA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Roma",
+      "destinationIds": [
+        "roma"
+      ],
+      "hotelIds": [
+        "hotel-cb-roma"
+      ],
+      "nights": 4,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-praga",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-PRAGA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Praga",
+      "destinationIds": [
+        "praga"
+      ],
+      "hotelIds": [
+        "hotel-cb-praga"
+      ],
+      "nights": 5,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-lisabona",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-LISABONA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Lisabona",
+      "destinationIds": [
+        "lisabona"
+      ],
+      "hotelIds": [
+        "hotel-cb-lisabona"
+      ],
+      "nights": 4,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-istanbul",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-ISTANBUL",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Istanbul",
+      "destinationIds": [
+        "istanbul"
+      ],
+      "hotelIds": [
+        "hotel-cb-istanbul"
+      ],
+      "nights": 4,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-londra",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-LONDRA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Londra",
+      "destinationIds": [
+        "londra"
+      ],
+      "hotelIds": [
+        "hotel-cb-londra"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Bagaj de mână (40×30×20 cm)",
+        "Cazare cu mic dejun",
+        "Asistență turistică înainte de plecare"
+      ],
+      "exclusions": [
+        "Bagaj de cală",
+        "Transferuri aeroport – hotel",
+        "Intrări la obiective și transport local",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie",
+        "Autorizația electronică de călătorie ETA UK (16 GBP)"
+      ],
+      "conditions": "Ofertă observată la Dolphin Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-cb-paris-20270528",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-PARIS-2027-05-28",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-28",
+      "returnDate": "2027-05-31",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 575,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-27T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/city-break-paris-avion-1/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor TAROM.",
+          "Antetul paginii afișează alte date (2026) decât programul (28–31 mai 2027)."
+        ]
+      }
+    },
+    {
+      "id": "demo-cb-roma-20271103",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-ROMA-2027-11-03",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-11-03",
+      "returnDate": "2027-11-07",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 340,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-11-02T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/citybreak-roma-avion-3/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor Ryanair (Ciampino)."
+        ]
+      }
+    },
+    {
+      "id": "demo-cb-praga-20270714",
+      "origin": "demo",
+      "packageId": "demo-cb-praga",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-PRAGA-2027-07-14",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-14",
+      "returnDate": "2027-07-19",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 450,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-07-13T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/city-break-praga-avion/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor Wizz Air.",
+          "Listarea afișează 419 €, pagina ofertei 450 €; categoria hotelului apare diferit (3★/4★)."
+        ]
+      }
+    },
+    {
+      "id": "demo-cb-lisabona-20270426",
+      "origin": "demo",
+      "packageId": "demo-cb-lisabona",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-LISABONA-2027-04-26",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-26",
+      "returnDate": "2027-04-30",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 490,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-25T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/city-break-lisabona-avion-1/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor Wizz Air."
+        ]
+      }
+    },
+    {
+      "id": "demo-cb-istanbul-20270310",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-ISTANBUL-2027-03-10",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-10",
+      "returnDate": "2027-03-14",
+      "departureCity": "Constanța",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 419,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-09T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/citybreak-istanbul-avion-1/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor Turkish Airlines din Constanța.",
+          "Categoria hotelului apare diferit pe pagină (3★/4★)."
+        ]
+      }
+    },
+    {
+      "id": "demo-cb-londra-20270917",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "piata-dolphin-travel",
+        "externalId": "DEMO-CB-LONDRA-2027-09-17",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-09-17",
+      "returnDate": "2027-09-20",
+      "departureCity": "Constanța",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 499,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-09-16T23:59:59Z",
+      "observation": {
+        "seller": "Dolphin Travel",
+        "url": "https://www.dolphin-travel.com/city-break-londra-constanta/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pachet pe cont propriu, fără ghid însoțitor.",
+          "Zbor Wizz Air din Constanța (Luton), întoarcere la București.",
+          "Ofertă de grup: minim 10 persoane înscrise."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "supplierId": "piata-ocazii-turistice",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Ocazii Turistice pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-ocazii-turistice",
+      "name": "Ocazii Turistice",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [],
+  "packages": [
+    {
+      "id": "demo-ci-maroc",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-ocazii-turistice",
+        "externalId": "DEMO-CI-MAROC",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Maroc: orașele imperiale și deșertul Sahara",
+      "destinationIds": [
+        "marrakech",
+        "fes"
+      ],
+      "hotelIds": [],
+      "nights": 9,
+      "transport": "avion",
+      "mealPlan": "demipensiune",
+      "accommodation": "Hoteluri de 4★",
+      "inclusions": [
+        "Zbor direct București – Marrakech, taxe de aeroport",
+        "Transferuri și transport cu autocarul",
+        "9 nopți cu mic dejun și 8 cine",
+        "Vizite ghidate și intrări la obiectivele din program",
+        "Ghid local și însoțitor român"
+      ],
+      "exclusions": [
+        "Asigurare de călătorie",
+        "Bacșișuri (~50 €)",
+        "Băuturi",
+        "Excursii opționale"
+      ],
+      "conditions": "Ofertă observată la Ocazii Turistice pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ci-maroc-20270215",
+      "origin": "demo",
+      "packageId": "demo-ci-maroc",
+      "source": {
+        "supplierId": "piata-ocazii-turistice",
+        "externalId": "DEMO-CI-MAROC-2027-02-15",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-02-15",
+      "returnDate": "2027-02-24",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1440,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-02-14T23:59:59Z",
+      "observation": {
+        "seller": "Ocazii Turistice",
+        "url": "https://www.ocaziituristice.ro/circuite/maroc-2027-turul-oraselor-imperiale-si-desertul-sahara-plecare-din-bucuresti--292701.html",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Preț afișat redus de la 1.520 €.",
+          "O parte din detalii a fost citită incomplet de pe pagina sursei — de reconfirmat."
+        ]
+      }
+    }
+  ]
+}
