@@ -256,10 +256,10 @@ export function TripPlanner() {
                   {hotelCategoryOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               </Field>
-              <Field field="budget" label="Bugetul total (lei)" errors={errors}
+              <Field field="budget" label="Bugetul total (lei, opțional)" errors={errors}
                 hint={request.budget && travelers > 0 && Number.isFinite(request.budget)
                   ? `Aprox. ${formatLei(request.budget / travelers)} / persoană`
-                  : 'Pentru toți călătorii, incluzând transportul.'}>
+                  : 'Opțional. Pentru toți călătorii, incluzând transportul; necompletat = fără limită.'}>
                 <div className="input-affix">
                   <input {...aria('budget', 'trip-budget-hint')} inputMode="numeric" autoComplete="off" placeholder="ex. 8.000"
                     value={request.budget === null ? '' : groupFormatter.format(request.budget)}

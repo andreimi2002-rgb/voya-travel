@@ -10,7 +10,7 @@ const valid = { ...initialTripRequest, budget: 8000 };
 const check = overrides => validateTripRequest({ ...valid, ...overrides }, TODAY);
 
 test('cererea implicită cu buget este validă', () => assert.deepEqual(check({}), {}));
-test('bugetul necompletat este semnalat', () => assert.ok(validateTripRequest(initialTripRequest, TODAY).budget));
+test('bugetul este opțional', () => assert.equal(validateTripRequest(initialTripRequest, TODAY).budget, undefined));
 test('destinația și perioada pot rămâne flexibile', () => assert.deepEqual(check({ country: '', destination: '', startDate: '', flexibility: 'flexibil' }), {}));
 
 test('conține toate cele 8 categorii cerute', () => {

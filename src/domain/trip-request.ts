@@ -137,9 +137,8 @@ export function validateTripRequest(r: TripRequest, today: string): TripErrors {
     e.children = `Configuratorul acceptă cel mult ${limits.travelers.max} călători. Pentru grupuri mai mari, consultanța personalizată va fi disponibilă în curând.`;
   }
 
-  // Buget
-  if (r.budget === null) e.budget = 'Introdu bugetul total, în lei.';
-  else if (!Number.isFinite(r.budget) || r.budget < limits.budget.min || r.budget > limits.budget.max) {
+  // Buget (opțional: necompletat = fără limită)
+  if (r.budget !== null && (!Number.isFinite(r.budget) || r.budget < limits.budget.min || r.budget > limits.budget.max)) {
     e.budget = `Bugetul trebuie să fie între ${formatLei(limits.budget.min)} și ${formatLei(limits.budget.max)}.`;
   }
 
@@ -177,7 +176,6 @@ export function summarizeTripRequest(input: TripRequest): SummaryItem[] {
   const r = normalizeTripRequest(input);
   const travelers = r.adults + r.childrenAges.length;
   const place = [r.destination, r.country].filter(Boolean).join(', ') || 'Destinație flexibilă';
-  const budget = r.budget ?? 0;
   return [
     { label: 'Tipul vacanței', value: vacationTypeLabel(r.vacationType) },
     { label: 'Destinația', value: place },
@@ -185,7 +183,7 @@ export function summarizeTripRequest(input: TripRequest): SummaryItem[] {
     { label: 'Perioada', value: describePeriod(r) },
     { label: 'Durata', value: plural(r.nights, 'noapte', 'nopți') },
     { label: 'Călători', value: describeTravelers(r) },
-    { label: 'Buget total', value: `${formatLei(budget)} (aprox. ${formatLei(budget / travelers)} / persoană)` },
+    { label: 'Buget total', value: r.budget === null ? 'Fără limită' : `${formatLei(r.budget)} (aprox. ${formatLei(r.budget / travelers)} / persoană)` },
     { label: 'Transport', value: labelOf(transportOptions, r.transport) },
     { label: 'Regim de masă', value: labelOf(mealPlanOptions, r.mealPlan) },
     { label: 'Categoria hotelului', value: labelOf(hotelCategoryOptions, r.hotelCategory) },

@@ -25,7 +25,7 @@ export function TripSummary({ items, href, onEdit, ref }: Props) {
       </dl>
       <div className="trip-summary__foot">
         <p>
-          Criteriile rămân doar în browserul tău: nu au fost transmise și nu există o rezervare. Bugetul este o limită
+          Criteriile rămân doar în browserul tău: nu au fost transmise și nu există o rezervare. Bugetul, dacă l-ai completat, este o limită
           orientativă, împărțită la numărul de călători; prețurile copiilor nu sunt încă incluse.
         </p>
         <div className="trip-summary__actions">
