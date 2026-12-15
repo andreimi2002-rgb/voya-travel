@@ -72,6 +72,8 @@ export type Hotel = {
   name: string;
   destinationId: string;
   stars?: number;
+  /** Stațiunea, cartierul sau zona în care se află hotelul. */
+  area?: string;
   description?: string;
   facilities: string[];
   media: MediaAsset[];

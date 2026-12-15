@@ -17,7 +17,7 @@ import { Icon } from '../brand/Icon.tsx';
     </button>
     <nav id="navigare-principala" class="site-nav" aria-label="Navigare principală">
       <ul>
-        {primaryNav.map(item => <li><a href={`/${item.href}`}>{item.label}</a></li>)}
+        {primaryNav.map(item => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
       <a class="button button--small" href="/#configurator">Configurează vacanța</a>
     </nav>

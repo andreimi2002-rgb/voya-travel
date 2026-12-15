@@ -20,7 +20,9 @@ const year = new Date().getFullYear();
         <h2>VOYA</h2>
         <ul>
           <li><a href="/#configurator">Configurator de vacanțe</a></li>
-          {primaryNav.slice(1).map(i => <li><a href={`/${i.href}`}>{i.label}</a></li>)}
+          <li><a href="/pachete/">Pachete (catalog demonstrativ)</a></li>
+          {primaryNav.slice(2).map(i => <li><a href={i.href}>{i.label}</a></li>)}
+          <li><a href="/credite-foto/">Credite foto</a></li>
         </ul>
       </div>
       <div class="site-footer__col">

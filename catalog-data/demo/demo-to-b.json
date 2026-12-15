@@ -1,0 +1,3141 @@
+{
+  "meta": {
+    "supplierId": "demo-to-b",
+    "note": "DATE DE TEST — destinații și hoteluri reale, prețuri, plecări și disponibilitate inventate. Interzise în producție.",
+    "generatedAt": "2026-12-15T12:00:00Z",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "demo-to-b",
+      "name": "Tour-operator demonstrativ B",
+      "origin": "demo",
+      "active": true,
+      "defaultCommission": {
+        "type": "percent",
+        "value": 10
+      }
+    }
+  ],
+  "destinations": [],
+  "hotels": [
+    {
+      "id": "hotel-cb-paris",
+      "origin": "demo",
+      "name": "Novotel Paris Centre Tour Eiffel",
+      "destinationId": "paris",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Lângă Sena",
+        "Aproape de metrou"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-roma",
+      "origin": "demo",
+      "name": "Hotel Artemide",
+      "destinationId": "roma",
+      "stars": 4,
+      "area": "Via Nazionale",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Terasă pe acoperiș",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-barcelona",
+      "origin": "demo",
+      "name": "Catalonia Plaça Catalunya",
+      "destinationId": "barcelona",
+      "stars": 4,
+      "area": "Centru",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Piscină exterioară",
+        "Grădină"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-viena",
+      "origin": "demo",
+      "name": "Hotel Kaiserhof Wien",
+      "destinationId": "viena",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Aproape de Karlsplatz",
+        "Bar"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-praga",
+      "origin": "demo",
+      "name": "Hotel Josef",
+      "destinationId": "praga",
+      "stars": 4,
+      "area": "Orașul Vechi",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Design"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-budapesta",
+      "origin": "demo",
+      "name": "Danubius Hotel Helia",
+      "destinationId": "budapesta",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Pe malul Dunării",
+        "Spa termal"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-londra",
+      "origin": "demo",
+      "name": "Park Plaza Westminster Bridge London",
+      "destinationId": "londra",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Lângă London Eye",
+        "Piscină interioară",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-amsterdam",
+      "origin": "demo",
+      "name": "NH Amsterdam Centre",
+      "destinationId": "amsterdam",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Aproape de Leidseplein",
+        "Restaurant"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-lisabona",
+      "origin": "demo",
+      "name": "Memmo Alfama",
+      "destinationId": "lisabona",
+      "stars": 4,
+      "area": "Cartierul Alfama",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Terasă cu vedere",
+        "Piscină"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cb-istanbul",
+      "origin": "demo",
+      "name": "Hilton Istanbul Bosphorus",
+      "destinationId": "istanbul",
+      "stars": 5,
+      "area": "Harbiye",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Vedere spre Bosfor",
+        "Piscină",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-mamaia",
+      "origin": "demo",
+      "name": "Hotel Iaki",
+      "destinationId": "mamaia",
+      "stars": 5,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Pe plajă",
+        "Piscină",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-poiana",
+      "origin": "demo",
+      "name": "Alpin Resort Hotel",
+      "destinationId": "poiana-brasov",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Aproape de pârtii",
+        "Spa",
+        "Piscină interioară"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-sinaia",
+      "origin": "demo",
+      "name": "Hotel International Sinaia",
+      "destinationId": "sinaia",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Piscine interioare",
+        "Spa",
+        "Vedere spre munte"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-felix",
+      "origin": "demo",
+      "name": "Hotel President",
+      "destinationId": "baile-felix",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Piscină exterioară",
+        "Tratamente balneare",
+        "Parcare"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-nisipuri",
+      "origin": "demo",
+      "name": "Admiral Hotel",
+      "destinationId": "nisipurile-de-aur",
+      "stars": 5,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Pe plajă",
+        "Piscină",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-albena",
+      "origin": "demo",
+      "name": "Flamingo Grand Hotel & Spa",
+      "destinationId": "albena",
+      "stars": 5,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Aproape de plajă",
+        "Piscine",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-bansko",
+      "origin": "demo",
+      "name": "Kempinski Hotel Grand Arena Bansko",
+      "destinationId": "bansko",
+      "stars": 5,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Lângă telegondolă",
+        "Spa",
+        "Piscină interioară"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-thassos",
+      "origin": "demo",
+      "name": "Royal Paradise Beach Resort & Spa",
+      "destinationId": "thassos",
+      "stars": 5,
+      "area": "Potos",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Plajă privată",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-halkidiki",
+      "origin": "demo",
+      "name": "Porto Carras Meliton",
+      "destinationId": "halkidiki",
+      "stars": 5,
+      "area": "Neos Marmaras, Sithonia",
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "Pe plajă",
+        "Piscină",
+        "Spa"
+      ],
+      "media": []
+    },
+    {
+      "id": "hotel-cz-paralia",
+      "origin": "demo",
+      "name": "Cosmopolitan Hotel",
+      "destinationId": "paralia-katerini",
+      "stars": 4,
+      "description": "Hotel real. Categoria și facilitățile sunt informații publice orientative, de reconfirmat cu furnizorul. Prețurile și disponibilitatea din acest catalog sunt date de test, nu oferte ale hotelului.",
+      "facilities": [
+        "La 200 m de plajă",
+        "Piscină exterioară",
+        "Restaurant"
+      ],
+      "media": []
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-cb-paris",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Paris",
+      "destinationIds": [
+        "paris"
+      ],
+      "hotelIds": [
+        "hotel-cb-paris"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-roma",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Roma",
+      "destinationIds": [
+        "roma"
+      ],
+      "hotelIds": [
+        "hotel-cb-roma"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-barcelona",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BARCELONA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Barcelona",
+      "destinationIds": [
+        "barcelona"
+      ],
+      "hotelIds": [
+        "hotel-cb-barcelona"
+      ],
+      "nights": 4,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 4 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-viena",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Viena",
+      "destinationIds": [
+        "viena"
+      ],
+      "hotelIds": [
+        "hotel-cb-viena"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-praga",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PRAGA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Praga",
+      "destinationIds": [
+        "praga"
+      ],
+      "hotelIds": [
+        "hotel-cb-praga"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-budapesta",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Budapesta",
+      "destinationIds": [
+        "budapesta"
+      ],
+      "hotelIds": [
+        "hotel-cb-budapesta"
+      ],
+      "nights": 2,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 2 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-londra",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Londra",
+      "destinationIds": [
+        "londra"
+      ],
+      "hotelIds": [
+        "hotel-cb-londra"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "fara-masa",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-amsterdam",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-AMSTERDAM",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Amsterdam",
+      "destinationIds": [
+        "amsterdam"
+      ],
+      "hotelIds": [
+        "hotel-cb-amsterdam"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-lisabona",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LISABONA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Lisabona",
+      "destinationIds": [
+        "lisabona"
+      ],
+      "hotelIds": [
+        "hotel-cb-lisabona"
+      ],
+      "nights": 4,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 4 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cb-istanbul",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "city-break",
+      "title": "City break la Istanbul",
+      "destinationIds": [
+        "istanbul"
+      ],
+      "hotelIds": [
+        "hotel-cb-istanbul"
+      ],
+      "nights": 3,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Zbor dus-întors",
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transfer aeroport – hotel",
+        "Taxa de oraș, plătibilă la hotel",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-mamaia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-MAMAIA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Mamaia",
+      "destinationIds": [
+        "mamaia"
+      ],
+      "hotelIds": [
+        "hotel-cz-mamaia"
+      ],
+      "nights": 5,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 5 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-poiana",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-POIANA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Poiana Brașov",
+      "destinationIds": [
+        "poiana-brasov"
+      ],
+      "hotelIds": [
+        "hotel-cz-poiana"
+      ],
+      "nights": 3,
+      "transport": "fara-transport",
+      "mealPlan": "demipensiune",
+      "inclusions": [
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-sinaia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-SINAIA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Sinaia",
+      "destinationIds": [
+        "sinaia"
+      ],
+      "hotelIds": [
+        "hotel-cz-sinaia"
+      ],
+      "nights": 3,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 3 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-felix",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-FELIX",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "romania",
+      "title": "Cazare la Băile Felix",
+      "destinationIds": [
+        "baile-felix"
+      ],
+      "hotelIds": [
+        "hotel-cz-felix"
+      ],
+      "nights": 6,
+      "transport": "fara-transport",
+      "mealPlan": "pensiune-completa",
+      "inclusions": [
+        "Cazare 6 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-nisipuri",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-NISIPURI",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare la Nisipurile de Aur",
+      "destinationIds": [
+        "nisipurile-de-aur"
+      ],
+      "hotelIds": [
+        "hotel-cz-nisipuri"
+      ],
+      "nights": 5,
+      "transport": "fara-transport",
+      "mealPlan": "all-inclusive",
+      "inclusions": [
+        "Cazare 5 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-albena",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-ALBENA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare la Albena",
+      "destinationIds": [
+        "albena"
+      ],
+      "hotelIds": [
+        "hotel-cz-albena"
+      ],
+      "nights": 5,
+      "transport": "fara-transport",
+      "mealPlan": "all-inclusive",
+      "inclusions": [
+        "Cazare 5 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-bansko",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-BANSKO",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare la Bansko",
+      "destinationIds": [
+        "bansko"
+      ],
+      "hotelIds": [
+        "hotel-cz-bansko"
+      ],
+      "nights": 4,
+      "transport": "fara-transport",
+      "mealPlan": "demipensiune",
+      "inclusions": [
+        "Cazare 4 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-thassos",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-THASSOS",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare în Thassos",
+      "destinationIds": [
+        "thassos"
+      ],
+      "hotelIds": [
+        "hotel-cz-thassos"
+      ],
+      "nights": 7,
+      "transport": "fara-transport",
+      "mealPlan": "demipensiune",
+      "inclusions": [
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-halkidiki",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-HALKIDIKI",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare în Halkidiki",
+      "destinationIds": [
+        "halkidiki"
+      ],
+      "hotelIds": [
+        "hotel-cz-halkidiki"
+      ],
+      "nights": 7,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    },
+    {
+      "id": "demo-cz-paralia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-PARALIA",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Cazare în Paralia Katerini",
+      "destinationIds": [
+        "paralia-katerini"
+      ],
+      "hotelIds": [
+        "hotel-cz-paralia"
+      ],
+      "nights": 7,
+      "transport": "fara-transport",
+      "mealPlan": "mic-dejun",
+      "inclusions": [
+        "Cazare 7 nopți",
+        "Masă conform regimului"
+      ],
+      "exclusions": [
+        "Transport",
+        "Taxa de stațiune, plătibilă la recepție",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Date de test: prețul, disponibilitatea și condițiile nu sunt reale și nu pot fi rezervate.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-cb-paris-20270304-1",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270304-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-07",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 679,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-02-25T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-paris-20270304-2",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270304-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-07",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 579,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-02-25T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-paris-20270325-1",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270325-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 609,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-paris-20270325-2",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270325-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 579,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-paris-20270415-1",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270415-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 629,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-paris-20270415-2",
+      "origin": "demo",
+      "packageId": "demo-cb-paris",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PARIS-20270415-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 659,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270311-1",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270311-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-11",
+      "returnDate": "2027-03-14",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 539,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-04T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270311-2",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270311-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-11",
+      "returnDate": "2027-03-14",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 569,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-04T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270401-1",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270401-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-04",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 509,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-25T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270401-2",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270401-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-04",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 609,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-25T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270422-1",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270422-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-22",
+      "returnDate": "2027-04-25",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 599,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-roma-20270422-2",
+      "origin": "demo",
+      "packageId": "demo-cb-roma",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ROMA-20270422-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-22",
+      "returnDate": "2027-04-25",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 629,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-barcelona-20270318-1",
+      "origin": "demo",
+      "packageId": "demo-cb-barcelona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BARCELONA-20270318-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-18",
+      "returnDate": "2027-03-22",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 539,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-11T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-barcelona-20270408-1",
+      "origin": "demo",
+      "packageId": "demo-cb-barcelona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BARCELONA-20270408-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-08",
+      "returnDate": "2027-04-12",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 619,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-01T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-barcelona-20270429-1",
+      "origin": "demo",
+      "packageId": "demo-cb-barcelona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BARCELONA-20270429-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-29",
+      "returnDate": "2027-05-03",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 599,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270325-1",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270325-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 469,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270325-2",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270325-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 489,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270325-3",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270325-3",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-25",
+      "returnDate": "2027-03-28",
+      "departureCity": "Timișoara",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 419,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270415-1",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270415-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 489,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270415-2",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270415-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 469,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270415-3",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270415-3",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "Timișoara",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 439,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270506-1",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270506-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 449,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270506-2",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270506-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 469,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-viena-20270506-3",
+      "origin": "demo",
+      "packageId": "demo-cb-viena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-VIENA-20270506-3",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "Timișoara",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 499,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-praga-20270401-1",
+      "origin": "demo",
+      "packageId": "demo-cb-praga",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PRAGA-20270401-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-01",
+      "returnDate": "2027-04-04",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 389,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-25T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-praga-20270422-1",
+      "origin": "demo",
+      "packageId": "demo-cb-praga",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PRAGA-20270422-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-22",
+      "returnDate": "2027-04-25",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 399,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-praga-20270513-1",
+      "origin": "demo",
+      "packageId": "demo-cb-praga",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-PRAGA-20270513-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-13",
+      "returnDate": "2027-05-16",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 449,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-06T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270408-1",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270408-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-08",
+      "returnDate": "2027-04-10",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 299,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-01T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270408-2",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270408-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-08",
+      "returnDate": "2027-04-10",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 249,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-01T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270429-1",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270429-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-29",
+      "returnDate": "2027-05-01",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 299,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270429-2",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270429-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-29",
+      "returnDate": "2027-05-01",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 279,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270520-1",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270520-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-20",
+      "returnDate": "2027-05-22",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 299,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-13T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-budapesta-20270520-2",
+      "origin": "demo",
+      "packageId": "demo-cb-budapesta",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-BUDAPESTA-20270520-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-20",
+      "returnDate": "2027-05-22",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 319,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-13T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270415-1",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270415-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 629,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270415-2",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270415-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-15",
+      "returnDate": "2027-04-18",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 739,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270506-1",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270506-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 749,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270506-2",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270506-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 779,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270527-1",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270527-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-27",
+      "returnDate": "2027-05-30",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 679,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-20T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-londra-20270527-2",
+      "origin": "demo",
+      "packageId": "demo-cb-londra",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LONDRA-20270527-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-27",
+      "returnDate": "2027-05-30",
+      "departureCity": "Iași",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 799,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-20T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-amsterdam-20270422-1",
+      "origin": "demo",
+      "packageId": "demo-cb-amsterdam",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-AMSTERDAM-20270422-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-22",
+      "returnDate": "2027-04-25",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 639,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-amsterdam-20270513-1",
+      "origin": "demo",
+      "packageId": "demo-cb-amsterdam",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-AMSTERDAM-20270513-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-13",
+      "returnDate": "2027-05-16",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 659,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-06T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-amsterdam-20270603-1",
+      "origin": "demo",
+      "packageId": "demo-cb-amsterdam",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-AMSTERDAM-20270603-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-03",
+      "returnDate": "2027-06-06",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 689,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-27T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-lisabona-20270429-1",
+      "origin": "demo",
+      "packageId": "demo-cb-lisabona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LISABONA-20270429-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-29",
+      "returnDate": "2027-05-03",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 569,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-lisabona-20270520-1",
+      "origin": "demo",
+      "packageId": "demo-cb-lisabona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LISABONA-20270520-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-20",
+      "returnDate": "2027-05-24",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 649,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-13T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-lisabona-20270610-1",
+      "origin": "demo",
+      "packageId": "demo-cb-lisabona",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-LISABONA-20270610-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-10",
+      "returnDate": "2027-06-14",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 659,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-03T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270506-1",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270506-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 539,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270506-2",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270506-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-06",
+      "returnDate": "2027-05-09",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 519,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270527-1",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270527-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-27",
+      "returnDate": "2027-05-30",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 529,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-20T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270527-2",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270527-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-27",
+      "returnDate": "2027-05-30",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 559,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-20T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270617-1",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270617-1",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-17",
+      "returnDate": "2027-06-20",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 589,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-10T23:59:59Z"
+    },
+    {
+      "id": "demo-cb-istanbul-20270617-2",
+      "origin": "demo",
+      "packageId": "demo-cb-istanbul",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CB-ISTANBUL-20270617-2",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-17",
+      "returnDate": "2027-06-20",
+      "departureCity": "Cluj-Napoca",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 559,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-10T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-mamaia-20270614",
+      "origin": "demo",
+      "packageId": "demo-cz-mamaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-MAMAIA-20270614",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-14",
+      "returnDate": "2027-06-19",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2659,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-07T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-mamaia-20270621",
+      "origin": "demo",
+      "packageId": "demo-cz-mamaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-MAMAIA-20270621",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-21",
+      "returnDate": "2027-06-26",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2619,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-14T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-mamaia-20270628",
+      "origin": "demo",
+      "packageId": "demo-cz-mamaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-MAMAIA-20270628",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-28",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2689,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-21T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-poiana-20270115",
+      "origin": "demo",
+      "packageId": "demo-cz-poiana",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-POIANA-20270115",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-18",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1619,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-08T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-poiana-20270122",
+      "origin": "demo",
+      "packageId": "demo-cz-poiana",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-POIANA-20270122",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-25",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1589,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-poiana-20270129",
+      "origin": "demo",
+      "packageId": "demo-cz-poiana",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-POIANA-20270129",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-01",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1559,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-sinaia-20270521",
+      "origin": "demo",
+      "packageId": "demo-cz-sinaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-SINAIA-20270521",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-21",
+      "returnDate": "2027-05-24",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1009,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-14T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-sinaia-20270528",
+      "origin": "demo",
+      "packageId": "demo-cz-sinaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-SINAIA-20270528",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-28",
+      "returnDate": "2027-05-31",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1069,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-21T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-sinaia-20270604",
+      "origin": "demo",
+      "packageId": "demo-cz-sinaia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-SINAIA-20270604",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-04",
+      "returnDate": "2027-06-07",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1189,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-28T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-felix-20270411",
+      "origin": "demo",
+      "packageId": "demo-cz-felix",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-FELIX-20270411",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-11",
+      "returnDate": "2027-04-17",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2319,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-04T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-felix-20270418",
+      "origin": "demo",
+      "packageId": "demo-cz-felix",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-FELIX-20270418",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-18",
+      "returnDate": "2027-04-24",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2459,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-11T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-felix-20270425",
+      "origin": "demo",
+      "packageId": "demo-cz-felix",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-FELIX-20270425",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-25",
+      "returnDate": "2027-05-01",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 2499,
+        "currency": "RON",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-18T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-nisipuri-20270621",
+      "origin": "demo",
+      "packageId": "demo-cz-nisipuri",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-NISIPURI-20270621",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-21",
+      "returnDate": "2027-06-26",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 479,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-14T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-nisipuri-20270628",
+      "origin": "demo",
+      "packageId": "demo-cz-nisipuri",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-NISIPURI-20270628",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-28",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 509,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-21T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-nisipuri-20270705",
+      "origin": "demo",
+      "packageId": "demo-cz-nisipuri",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-NISIPURI-20270705",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-05",
+      "returnDate": "2027-07-10",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 489,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-28T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-albena-20270628",
+      "origin": "demo",
+      "packageId": "demo-cz-albena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-ALBENA-20270628",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-28",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 509,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-21T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-albena-20270705",
+      "origin": "demo",
+      "packageId": "demo-cz-albena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-ALBENA-20270705",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-05",
+      "returnDate": "2027-07-10",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 459,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-28T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-albena-20270712",
+      "origin": "demo",
+      "packageId": "demo-cz-albena",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-ALBENA-20270712",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-12",
+      "returnDate": "2027-07-17",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 499,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-07-05T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-bansko-20270122",
+      "origin": "demo",
+      "packageId": "demo-cz-bansko",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-BANSKO-20270122",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-26",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 659,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-15T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-bansko-20270129",
+      "origin": "demo",
+      "packageId": "demo-cz-bansko",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-BANSKO-20270129",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-02",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 619,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-22T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-bansko-20270205",
+      "origin": "demo",
+      "packageId": "demo-cz-bansko",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-BANSKO-20270205",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-02-05",
+      "returnDate": "2027-02-09",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 709,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-01-29T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-thassos-20270612",
+      "origin": "demo",
+      "packageId": "demo-cz-thassos",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-THASSOS-20270612",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-12",
+      "returnDate": "2027-06-19",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 809,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-05T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-thassos-20270619",
+      "origin": "demo",
+      "packageId": "demo-cz-thassos",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-THASSOS-20270619",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-19",
+      "returnDate": "2027-06-26",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 779,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-12T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-thassos-20270626",
+      "origin": "demo",
+      "packageId": "demo-cz-thassos",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-THASSOS-20270626",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-26",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 829,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-19T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-halkidiki-20270619",
+      "origin": "demo",
+      "packageId": "demo-cz-halkidiki",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-HALKIDIKI-20270619",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-19",
+      "returnDate": "2027-06-26",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 889,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-12T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-halkidiki-20270626",
+      "origin": "demo",
+      "packageId": "demo-cz-halkidiki",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-HALKIDIKI-20270626",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-26",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 909,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-19T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-halkidiki-20270703",
+      "origin": "demo",
+      "packageId": "demo-cz-halkidiki",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-HALKIDIKI-20270703",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-03",
+      "returnDate": "2027-07-10",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 859,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-26T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-paralia-20270626",
+      "origin": "demo",
+      "packageId": "demo-cz-paralia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-PARALIA-20270626",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-26",
+      "returnDate": "2027-07-03",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 399,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-19T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-paralia-20270703",
+      "origin": "demo",
+      "packageId": "demo-cz-paralia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-PARALIA-20270703",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-03",
+      "returnDate": "2027-07-10",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 409,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-26T23:59:59Z"
+    },
+    {
+      "id": "demo-cz-paralia-20270710",
+      "origin": "demo",
+      "packageId": "demo-cz-paralia",
+      "source": {
+        "supplierId": "demo-to-b",
+        "externalId": "DEMO-CZ-PARALIA-20270710",
+        "channel": "json",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-10",
+      "returnDate": "2027-07-17",
+      "departureCity": null,
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 429,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-07-03T23:59:59Z"
+    }
+  ]
+}

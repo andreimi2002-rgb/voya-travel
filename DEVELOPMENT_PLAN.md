@@ -32,7 +32,8 @@ Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implem
 
 Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
 
-## 0.2.1 — Catalog cu 40 de pachete demonstrative
+## 0.2.1 — Catalog cu 40 de pachete demonstrative (branch `feat/demo-catalog-021`)
+Realizat: hoteluri reale (informații publice, fără fotografii), fotografii de destinații de pe Wikimedia Commons cu licență liberă, pagini `/pachete/` și `/credite-foto/`. Detalii în docs/CATALOG.md.
 40 de pachete demonstrative (decizie 15.12.2026, înlocuiește varianta cu ~100): 10 sejururi charter (avion), 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport inclus) în România, Bulgaria și Grecia. Cazările individuale folosesc transportul `fara-transport` din model. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
 
 ## 0.2.2 — Motor de căutare și filtre avansate

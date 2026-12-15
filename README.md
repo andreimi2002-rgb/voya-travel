@@ -1,9 +1,9 @@
-# VOYA Travel — 0.2.0 (prototip privat)
+# VOYA Travel — 0.2.1 (prototip privat)
 
 > **Lumea te așteaptă.**
 
 Fundația digitală a VOYA Travel, viitoare agenție de turism revânzătoare pentru piața din România. Numele de brand este provizoriu.
-Nu există încă oferte reale, rezervări, preluare de date personale sau plăți.
+Catalogul de pe `/pachete/` conține **40 de pachete demonstrative**: destinații și hoteluri reale, dar prețuri și disponibilitate de test ([docs/CATALOG.md](docs/CATALOG.md)). Nu există încă oferte reale, rezervări, preluare de date personale sau plăți.
 
 ## Politica de deployment — PREVIEW ONLY
 

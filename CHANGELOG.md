@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.1 — Catalog cu 40 de pachete demonstrative (15.12.2026, branch `feat/demo-catalog-021`, nepublicat)
+
+- 40 de pachete demonstrative în formatul universal, de la doi furnizori demonstrativi: 10 sejururi charter, 10 circuite, 10 city break-uri și 10 cazări individuale (România, Bulgaria, Grecia).
+- Destinații și hoteluri reale (informații publice, orientative). Prețurile, plecările și disponibilitatea sunt de test și sunt etichetate ca atare. Hotelurile nu au fotografii.
+- Fotografiile destinațiilor vin de pe Wikimedia Commons, cu licențe libere. Autorul și licența sunt citite din metadatele oficiale.
+- Pagini noi:
+  - `/pachete/`: catalog pe categorii; carduri cu preț „de la”, plecări și eticheta „date de test”.
+  - `/credite-foto/`.
+- Secțiune de catalog pe homepage și „Pachete” în navigare.
+- Prețurile de test sunt calibrate pe ofertele publice ale agențiilor din România: [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md).
+- Câmp nou `area` (zonă/stațiune) pentru hoteluri în modelul universal.
+- Producția nu încarcă catalogul demo, iar build-ul de producție se oprește dacă există date demo.
+- Scripturi noi:
+  - `scripts/demo/fetch-media.ts`: fotografii și licențe, cu limitare de ritm.
+  - `scripts/demo/generate-catalog.ts`: oferte deterministe.
+- Teste noi pentru catalogul demo: distribuție, țări, marcaje, licențe, carduri.
+
 ## 0.2.0 — Motor universal de pachete turistice (15.12.2026, branch `feat/catalog-engine-020`, nepublicat)
 
 ### Framework

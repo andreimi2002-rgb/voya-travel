@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import Categories from '../components/home/Categories.astro';
+import CatalogTeaser from '../components/home/CatalogTeaser.astro';
 import Destinations from '../components/home/Destinations.astro';
 import Concept from '../components/home/Concept.astro';
 import Consultancy from '../components/home/Consultancy.astro';
@@ -12,6 +13,7 @@ import { TripPlanner } from '../components/planner/TripPlanner.tsx';
   <!-- Singura componentă interactivă React („island”), încărcată imediat pentru ca preselecțiile să funcționeze. -->
   <TripPlanner client:load />
   <Categories />
+  <CatalogTeaser />
   <Destinations />
   <Concept />
   <Consultancy />

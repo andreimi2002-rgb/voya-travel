@@ -1,4 +1,4 @@
-# Motorul universal de pachete turistice (0.2.0)
+# Motorul universal de pachete turistice (0.2.0) și catalogul demonstrativ (0.2.1)
 
 Codul este în `src/catalog/`. Este logică pură, fără interfață, testată în `tests/catalog.test.mjs`.
 
@@ -52,8 +52,30 @@ Mediul se stabilește automat (`resolveEnvironment`):
 
 `scripts/verify-catalog.ts` rulează la fiecare `npm run build`. Validează catalogul și **oprește build-ul** dacă în producție există orice înregistrare demo. Testul automat confirmă comportamentul, inclusiv pe un hosting fără `CONTEXT`.
 
+## Catalogul demonstrativ (0.2.1)
+
+| Grupă | Pachete | Transport | Destinații |
+|---|---|---|---|
+| Sejururi charter | 10 | avion charter | Creta, Rodos, Corfu, Zakynthos, Antalya, Bodrum, Hurghada, Sharm el-Sheikh, Mallorca, Tenerife |
+| Circuite | 10 | avion (Balcani: autocar) | Italia, Andaluzia, Grecia, Turcia, Portugalia, Maroc, Balcani, Franța, Iordania, Sicilia |
+| City break | 10 | avion | Paris, Roma, Barcelona, Viena, Praga, Budapesta, Londra, Amsterdam, Lisabona, Istanbul |
+| Cazări individuale | 10 | fără transport | România (Mamaia, Poiana Brașov, Sinaia, Băile Felix), Bulgaria (Nisipurile de Aur, Albena, Bansko), Grecia (Thassos, Halkidiki, Paralia Katerini) |
+
+- **Destinațiile și hotelurile sunt reale** (decizia proprietarului, 15.12.2026). Despre hoteluri folosim doar informații publice: nume, zonă, categorie, facilități generale. Acestea sunt orientative și se reconfirmă cu furnizorul. Circuitele nu nominalizează hoteluri.
+- **Prețurile, plecările și disponibilitatea sunt inventate.** Nu sunt oferte ale hotelurilor sau ale tour-operatorilor. Ofertele sunt „la cerere”, au eticheta „preț de test” și nu pot fi rezervate.
+- **Hotelurile nu au fotografii** (nu avem drepturi de utilizare). Cardurile folosesc fotografia destinației.
+- **Fotografiile destinațiilor** vin de pe Wikimedia Commons, numai cu licențe PD, CC0, CC BY sau CC BY-SA. Autorul, licența și sursa sunt citite din metadatele oficiale ale fișierului și apar pe card și pe pagina `/credite-foto/`. Imaginea se alege dintre cele folosite în articolul Wikipedia al destinației (câmpul `wiki`), dintr-un fișier fixat (`file`) sau, la nevoie, prin căutarea Commons. Toate au fost verificate vizual.
+- **Doi furnizori demonstrativi** (A și B, în fișiere separate) testează lucrul cu mai mulți tour-operatori.
+- Catalogul demo se șterge când intră pachetele reale de la furnizorii cu contract: se golește `catalog-data/demo/` (și `public/media/demo/`). Până atunci, build-ul de producție se oprește intenționat.
+
+Regenerare:
+
+```powershell
+node --experimental-strip-types scripts/demo/fetch-media.ts     # descarcă fotografiile lipsă + manifestul de licențe
+node --experimental-strip-types scripts/demo/generate-catalog.ts # scrie catalog-data/demo/demo-to-a.json și demo-to-b.json
+```
+
 ## Ce urmează
 
-- 0.2.1: catalogul de 40 de pachete demo în `catalog-data/demo/`: 10 sejururi charter, 10 circuite, 10 city break-uri și 10 cazări individuale (fără transport) în România, Bulgaria și Grecia. Plus etichete vizibile „date de test” în interfață.
 - 0.2.2: căutare și filtre peste acest model, pornind de la criteriile configuratorului.
 - 0.2.3: pagini de hotel și ofertă generate static de Astro.

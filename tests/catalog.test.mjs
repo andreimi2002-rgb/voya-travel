@@ -169,9 +169,13 @@ test('scriptul de verificare oprește build-ul de producție dacă există date 
   const run = env => spawnSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'scripts/verify-catalog.ts'], {
     cwd: new URL('..', import.meta.url), env: { ...process.env, CI: '', CONTEXT: '', ...env }, encoding: 'utf8',
   });
-  // Catalogul din repository nu conține încă date demo → trece în toate mediile.
-  assert.equal(run({ VOYA_ENV: 'production' }).status, 0);
+  // Catalogul din repository conține date demo (0.2.1) → preview trece, producția este oprită.
   assert.equal(run({ VOYA_ENV: 'preview' }).status, 0);
+  assert.equal(run({ VOYA_ENV: 'production' }).status, 1);
+  // Un folder fără date demo trece și în producție.
+  const clean = mkdtempSync(join(tmpdir(), 'voya-clean-'));
+  try { assert.equal(run({ VOYA_CATALOG_DIR: clean, VOYA_ENV: 'production' }).status, 0); }
+  finally { rmSync(clean, { recursive: true, force: true }); }
   // Cu date demo: preview trece, producția (inclusiv alt hosting cu CI=true) este oprită.
   const root = mkdtempSync(join(tmpdir(), 'voya-guard-'));
   try {

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageCard from '../../components/catalog/PackageCard.astro';
+import DemoNotice from '../../components/catalog/DemoNotice.astro';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildPackageCards, packageGroups } from '../../catalog/view.ts';
+import { countDemo } from '../../catalog/environment.ts';
+
+const { catalog } = getCatalog();
+const cards = buildPackageCards(catalog, new Date());
+const hasDemo = countDemo(catalog) > 0;
+const groups = packageGroups.map(g => ({ ...g, cards: cards.filter(c => c.group === g.id) })).filter(g => g.cards.length);
+---
+<BaseLayout title="Pachete turistice" description="Catalogul de pachete VOYA Travel — în dezvoltare.">
+  <section class="catalog-hero">
+    <div class="shell">
+      <p class="eyebrow">Pachete turistice</p>
+      <h1>Catalogul <em>VOYA</em></h1>
+      <p class="catalog-hero__lead">
+        Sejururi charter, circuite, city break-uri și cazări individuale. Căutarea și filtrele vin în versiunea următoare;
+        acum poți răsfoi pachetele pe categorii.
+      </p>
+      {hasDemo && <DemoNotice />}
+      {groups.length > 0 && (
+        <nav class="catalog-tabs" aria-label="Categorii de pachete">
+          {groups.map(g => <a href={`#${g.id}`}>{g.label} <span>{g.cards.length}</span></a>)}
+        </nav>
+      )}
+    </div>
+  </section>
+
+  {groups.length === 0 ? (
+    <section class="section">
+      <div class="shell catalog-empty">
+        <h2>Catalogul va fi disponibil în curând.</h2>
+        <p>Pachetele vor fi publicate după încheierea contractelor cu tour-operatorii parteneri.</p>
+        <a class="button" href="/#configurator">Configurează vacanța</a>
+      </div>
+    </section>
+  ) : groups.map((g, gi) => (
+    <section class="section catalog-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="shell">
+        <div class="catalog-group__head">
+          <h2 id={`${g.id}-title`}>{g.label}</h2>
+          <p>{g.description}</p>
+        </div>
+        <div class="package-grid">
+          {g.cards.map((card, i) => <PackageCard card={card} eager={gi === 0 && i < 3} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>
