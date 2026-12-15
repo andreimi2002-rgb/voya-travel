@@ -6,8 +6,10 @@ Pașii de mai jos se execută **manual, de proprietar**, numai după aprobare. N
 
 ## Înainte de conectare
 
-1. **Fă repository-ul GitHub privat.** La 15.12.2026, `andreimi2002-rgb/voya-travel` este **public**.
-   GitHub → Settings → General → Danger Zone → Change repository visibility → Private.
+1. **Vizibilitatea repository-ului.** Decizia proprietarului (15.12.2026): `andreimi2002-rgb/voya-travel` rămâne **public** temporar,
+   deoarece nu conține date sensibile. Consecințe: codul este vizibil oricui; nu se adaugă niciodată secrete, chei API, date personale,
+   contracte sau tarife confidențiale ale furnizorilor. Înainte de 0.2.x (date de furnizori) sau de lansare, repository-ul devine privat
+   (GitHub → Settings → General → Danger Zone → Change repository visibility → Private).
 2. Opțional, recomandat: GitHub → Settings → Branches → regulă pentru `main`: „Require a pull request before merging”.
 3. Verifică local protecția: `npm.cmd test` (testul `deploy-policy` rulează comanda `ignore` pentru fiecare context, fără să contacteze Netlify).
 
@@ -32,7 +34,8 @@ Fără măsurile de mai jos, Netlify ar publica în producție conținutul lui `
 5. Deploys → **Stop auto publishing** (dacă opțiunea este disponibilă) — a treia barieră împotriva publicării în producție.
 6. Protecția accesului: Project configuration → Access & security → Visitor access / Password protection pentru Deploy Previews.
    *Poate necesita un plan plătit — nu activa fără aprobare.* Dacă nu este disponibilă, URL-urile preview sunt greu de ghicit, dar nu private: nu publica date sensibile.
-7. Nu crea build hooks, nu activa Forms, Functions, Identity, Analytics sau alte servicii.
+7. Repository public: dacă există opțiunea pentru Pull Request-uri din fork-uri, nu permite build-uri automate pentru ele (pot consuma credite).
+8. Nu crea build hooks, nu activa Forms, Functions, Identity, Analytics sau alte servicii.
 
 După acestea, fiecare Pull Request primește un Deploy Preview construit cu `netlify.toml` din branch-ul PR-ului (bariera `ignore` permite numai `deploy-preview`).
 

@@ -24,6 +24,19 @@ până la aprobarea explicită a lansării comerciale de către proprietar.
 - Pe Windows folosește `npm.cmd install`, `npm.cmd test`, `npm.cmd run build` (evită problemele de execution policy din PowerShell).
 - Rulează testele și build-ul înainte de fiecare commit; raportează erorile și verificările care nu au putut fi executate. Actualizează documentația și `CHANGELOG.md` la fiecare etapă.
 
+## 2a. Date demonstrative și direcția tehnică (0.2.x)
+
+Cerințe pentru etapele următoare (detalii în [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)); nu se implementează înainte de versiunea respectivă.
+
+- În perioada de dezvoltare se folosește un catalog de aproximativ 100 de pachete turistice demonstrative, distribuite între destinații și categorii diverse.
+- Se pot folosi hoteluri și destinații reale, cu informații documentate și fotografii autorizate, dar tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca date de test. Aceasta este singura excepție de la regula „nu inventa prețuri sau oferte” și se aplică numai datelor marcate ca test.
+- Se construiește un model universal de date pentru produsele turistice, independent de furnizor, care permite integrarea prin API, XML, JSON, CSV și introducere manuală din panoul de administrare.
+- Trecerea de la date demonstrative la pachete comerciale reale trebuie să fie posibilă fără reconstruirea interfeței sau a motorului de căutare.
+- Mediile Development, Deploy Preview și Production sunt strict separate. Datele demonstrative nu trebuie să ajungă niciodată în producție.
+- Arhitectura se pregătește pentru mai mulți tour-operatori, actualizarea tarifelor, verificarea disponibilității, expirarea ofertelor și gestionarea comisioanelor interne.
+- Se menține politica PREVIEW ONLY: fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
+- Roadmap: 0.2.0 Motor universal de pachete turistice · 0.2.1 Catalog cu 100 de pachete demonstrative · 0.2.2 Motor de căutare și filtre avansate · 0.2.3 Pagini individuale de hotel și ofertă.
+
 ## 3. Politică permanentă de deployment — PREVIEW ONLY
 
 Aceasta este o regulă permanentă a proiectului, valabilă pentru toate versiunile de dezvoltare până la aprobarea explicită a lansării comerciale.

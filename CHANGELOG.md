@@ -27,4 +27,7 @@
 ### Deployment (PREVIEW ONLY)
 - `netlify.toml`: păstrată bariera `ignore`; adăugată a doua barieră (build care eșuează în `production` și `branch-deploy`), antete `X-Robots-Tag: noindex` și antete de securitate.
 - `public/robots.txt` cu `Disallow: /`.
-- Politica integrală în `AGENTS.md`; pași de conectare fără publicare inițială în `docs/NETLIFY_SETUP.md`.
+- Politica integrală în `AGENTS.md`; repository-ul rămâne temporar public, prin decizia proprietarului; pași de conectare fără publicare inițială în `docs/NETLIFY_SETUP.md`.
+
+### Documentație de planificare
+- `DEVELOPMENT_PLAN.md` și `AGENTS.md`: direcția tehnică pentru 0.2.x (catalog demonstrativ de ~100 de pachete marcate ca date de test, model universal de produs turistic, medii separate, mai mulți tour-operatori, comisioane interne) și roadmap-ul 0.2.0–0.2.3. Neimplementate în 0.1.0.
