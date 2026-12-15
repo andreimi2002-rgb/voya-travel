@@ -54,6 +54,30 @@ Căutare peste modelul universal, pornind de la criteriile configuratorului din 
 ## 0.2.4 — Pagini individuale de hotel
 Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele asociate. Paginile de ofertă există din 0.2.2. Fără rezervare sau plată.
 
+## 0.2.5 — Pagini de destinație și „Destinația zilei” (idei ale proprietarului, 15.12.2026; neîncepute)
+
+**Pagini de destinație.** Pentru început, câte o pagină pentru fiecare țară, de exemplu `/destinatii/grecia/`. Mai târziu se pot adăuga și regiuni sau orașe. Fiecare pagină are:
+- o scurtă descriere a destinației;
+- „Ce poți vedea”: principalele obiective și experiențe;
+- vremea pe luni: medii lunare de temperatură (minimă și maximă), precipitații și, unde există, temperatura apei;
+- secțiunea **„Când e cel mai bine să mergi”**: recomandarea pe sezoane, explicată pe baza vremii, a aglomerației și a tipului de vacanță (plajă, circuit, city break);
+- o hartă cu destinația și locurile principale;
+- ofertele disponibile pe acea destinație, cu link către lista filtrată (folosește căutarea din 0.2.3).
+
+**„Destinația zilei” pe homepage.** Înlocuiește ilustrația din hero („Orizont mediteranean”). În fiecare zi apar:
+- o fotografie reală dintr-o destinație;
+- numele destinației;
+- un link spre ofertele și spre pagina acelei destinații.
+
+**Reguli și decizii tehnice:**
+- **Fotografii** numai cu drepturi de utilizare documentate: Wikimedia Commons cu licență liberă, ca în 0.2.1, sau fotografii proprii sau licențiate. Autorul și licența sunt afișate.
+- **Schimbarea zilnică** se face în browser, dintr-o listă pregătită la build, după data zilei. Nu e nevoie de un build zilnic, care ar consuma credite Netlify.
+- Se rotesc numai destinațiile care au oferte active. Dacă nu există niciuna, rămâne o imagine de rezervă.
+- **Vremea:** mediile se calculează o singură dată, din surse cu licență compatibilă cu utilizarea comercială (de verificat, de exemplu normalele climatice publice WMO/NOAA), și se salvează în date. Fără API plătit și fără apeluri la fiecare vizită. Sursa și perioada de referință sunt afișate.
+- **Hărțile:** SVG static, generat din date cartografice publice (de exemplu Natural Earth, domeniu public). Fără servicii externe de hărți, chei API sau cookie-uri. Dacă se dorește o hartă interactivă, decizia se ia separat, după ce se verifică costurile și politica de utilizare a furnizorului.
+- **Textele** („Ce poți vedea”, „Când e cel mai bine să mergi”) sunt scrise de VOYA, nu copiate. Informațiile verificabile (sezoane, obiective) au surse notate în date.
+- **Modelul de date** se extinde: o entitate „țară” sau „regiune” deasupra destinațiilor din catalog, plus câmpuri pentru descriere, obiective, vreme lunară, cea mai bună perioadă, hartă și fotografii.
+
 ## 0.3.0 — Administrare și solicitări
 Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.
 
