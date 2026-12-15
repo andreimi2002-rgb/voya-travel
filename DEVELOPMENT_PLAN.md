@@ -1,0 +1,51 @@
+# Plan de dezvoltare VOYA Travel
+
+## Politică permanentă: PREVIEW ONLY
+
+Toate versiunile de mai jos se dezvoltă sub politica PREVIEW ONLY din [AGENTS.md](AGENTS.md#3-politică-permanentă-de-deployment--preview-only):
+Netlify numai pentru Deploy Previews, zero production deploys, fără `netlify deploy --prod`, build hooks de producție sau
+Netlify Agent Runner, preview-uri private și neindexate, până la aprobarea explicită a lansării comerciale de către proprietar.
+Fiecare versiune: branch dedicat → localhost → commit → push → PR → Deploy Preview → aprobarea proprietarului. Fără merge automat.
+
+Merge-uri rare: versiunile se dezvoltă pe ramuri în lanț, fiecare cu PR și Deploy Preview; 1–3 merge-uri în `main`, mai târziu, la decizia proprietarului (detalii în AGENTS.md). Commit-urile fără impact vizual folosesc `[skip netlify]`.
+
+## 0.1.0 — Fundație și identitate vizuală (branch `feat/foundation-010`)
+- Identitate vizuală premium (paletă, tipografie locală, logo textual, ilustrații SVG originale), homepage complet în română, responsive.
+- Configurator de vacanțe cu validare și rezumat local; fără pachete fictive sau simularea disponibilității.
+- Cod modular (config / data / domain / lib / components / styles), teste pentru domeniu și politica de deployment.
+- Criterii de acceptare: `npm.cmd install`, `npm.cmd test`, `npm.cmd run build` reușite; verificare desktop, tabletă, mobil, tastatură și consolă; niciun preț fals, date personale sau rezervări live.
+
+## Direcția tehnică pentru etapele următoare (decizie 15.12.2026)
+
+Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implementare în 0.1.0.
+
+- **Catalog demonstrativ:** în perioada de dezvoltare folosim un catalog de aproximativ 100 de pachete turistice demonstrative, distribuite între destinații și categorii diverse.
+- **Date reale vs. date de test:** putem folosi hoteluri și destinații reale, cu informații documentate (sursă, dată a verificării) și fotografii autorizate. Tarifele, disponibilitatea și pachetele demonstrative se marchează explicit ca **date de test**, atât în date, cât și vizibil în interfață.
+- **Model universal de produs turistic:** independent de furnizor, cu import prin API, XML, JSON, CSV și introducere manuală din panoul de administrare; fiecare sursă trece printr-un adaptor care normalizează datele în același model.
+- **Fără reconstruire la trecerea în comercial:** interfața și motorul de căutare consumă exclusiv modelul universal, deci înlocuirea datelor demonstrative cu pachete comerciale reale nu necesită rescrierea lor.
+- **Medii strict separate:** Development (localhost), Deploy Preview și Production au configurații și surse de date separate. Datele demonstrative nu trebuie să ajungă niciodată în producție (verificare automată la build: build-ul de producție eșuează dacă găsește înregistrări marcate ca test).
+- **Mai mulți tour-operatori:** arhitectura acceptă mai mulți furnizori simultan, actualizarea tarifelor, verificarea disponibilității înainte de confirmare, expirarea ofertelor și gestionarea comisioanelor interne (vizibile doar în administrare).
+- **PREVIEW ONLY rămâne în vigoare:** fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
+
+## 0.2.0 — Motor universal de pachete turistice
+**Framework (decizie 15.12.2026): Astro**, cu `@astrojs/react` pentru componentele interactive existente (configuratorul devine „island”). Output static (`dist/`), fără adaptor Netlify, pentru portabilitate; paginile de hotel/ofertă (0.2.3) se generează ca HTML la build. Migrarea păstrează `domain/`, `lib/`, `data/` și stilurile din 0.1.0.
+
+Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
+
+## 0.2.1 — Catalog cu 100 de pachete demonstrative
+Aproximativ 100 de pachete distribuite pe cele 8 categorii și pe destinații diverse. Hoteluri și destinații reale numai cu informații documentate și fotografii autorizate (registru de drepturi media). Tarife, disponibilitate și pachete marcate explicit ca date de test, în date și în interfață.
+
+## 0.2.2 — Motor de căutare și filtre avansate
+Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
+
+## 0.2.3 — Pagini individuale de hotel și ofertă
+Pagini de hotel și de ofertă cu URL propriu, galerie autorizată, servicii incluse/excluse, condiții, data verificării și marcajul „date de test” unde este cazul. Fără rezervare sau plată.
+
+## 0.3.0 — Administrare și solicitări
+Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.
+
+## 0.4.0 — Offer Studio
+Oferte personalizate din date autorizate, comparații, export și linkuri cu acces controlat. Verificare a prețului și disponibilității înainte de confirmare.
+
+## 0.5.0+ — CRM, import, furnizori și lansare
+Integrare CSV/XML/JSON/API/white-label numai după contract, acces și documentație. Normalizare, actualizare, deduplicare, expirare, testare sandbox. CRM și rezervări după definirea procesului operațional. Plăți și lansare numai după verificarea formalităților juridice, contractuale, securității și protecției datelor. Fără Agent Runner sau production deploy înainte de aprobare.
