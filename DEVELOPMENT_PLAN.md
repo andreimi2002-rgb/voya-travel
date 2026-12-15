@@ -79,6 +79,14 @@ Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele a
 - **Textele** („Ce poți vedea”, „Când e cel mai bine să mergi”) sunt scrise de VOYA, nu copiate. Informațiile verificabile (sezoane, obiective) au surse notate în date.
 - **Modelul de date** se extinde: o entitate „țară” sau „regiune” deasupra destinațiilor din catalog, plus câmpuri pentru descriere, obiective, vreme lunară, cea mai bună perioadă, hartă și fotografii.
 
+## Idei parcate: căutare asistată și asistent AI (decizie 15.12.2026: nu acum, „vom face curând”)
+Trei variante, de reluat la cererea proprietarului:
+1. **Căutare „inteligentă” fără AI.** Text liber în română (de exemplu „Grecia în august, all inclusive, sub 600 €, 2 adulți și un copil”) transformat local în filtrele din 0.2.3. Gratuită, fără cheie API sau server, compatibilă cu site-ul static. Efort mic.
+2. **Căutare asistată de AI.** Un model Claude (Haiku 5.5, aproximativ 0,0002 $ pe căutare) transformă textul doar în filtre; rezultatele vin numai din catalog. Necesită un endpoint care ascunde cheia, limită de cereri, plafon lunar de cheltuieli și notă GDPR. Efort mediu; recomandat după 0.3.0.
+3. **Asistent de tip chat** peste catalog, cu reguli stricte (răspunde doar din ofertele noastre, nu promite prețuri sau disponibilitate), teste și moderare. Efort mare; recomandat numai cu oferte comerciale reale.
+
+Variantele 2 și 3 cer aprobarea explicită a proprietarului pentru serviciul plătit și cheia API, care nu intră în repository. Varianta 1 rămâne rezervă pentru 2.
+
 ## 0.3.0 — Administrare și solicitări
 Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.
 
