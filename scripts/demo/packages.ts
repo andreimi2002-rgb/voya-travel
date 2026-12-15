@@ -13,6 +13,8 @@ import type { CategoryId } from '../../src/data/categories.ts';
 import type { Currency, ProductMealPlan, ProductTransport } from '../../src/catalog/model.ts';
 
 export const OBSERVED_AT = '2026-12-15T12:00:00Z';
+/** Ofertele înlocuite pentru că expiraseră (cerința proprietarului din 16.12.2026). */
+export const OBSERVED_AT_RENEWAL = '2026-12-16T12:00:00Z';
 
 /** Agențiile și platformele la care au fost observate ofertele. */
 export const sellers = {
@@ -55,6 +57,8 @@ export type DemoPackage = {
   inclusions: string[];
   exclusions: string[];
   notes: string[];
+  /** Data observației, dacă diferă de OBSERVED_AT (oferte înlocuite ulterior). */
+  observedAt?: string;
 };
 
 // ── Servicii comune, așa cum le descriu sursele ─────────────────────────────
@@ -79,10 +83,12 @@ const city = (id: string, url: string, dest: string, name: string, hotel: DemoHo
   inclusions: dolphinIn, exclusions: [...dolphinEx, ...extraEx], notes: ['Pachet pe cont propriu, fără ghid însoțitor.', ...notes],
 });
 
-const roomNight = (id: string, url: string, dest: string, place: string, hotel: DemoHotel, departureDate: string, price: number, notes: string[]): DemoPackage => ({
+const roomNight = (id: string, url: string, dest: string, place: string, hotel: DemoHotel, departureDate: string, price: number, notes: string[],
+  extra: Partial<DemoPackage> = {}): DemoPackage => ({
   id, seller: 'piata-travelminit', url, group: 'cazare', productType: 'romania', title: `Cazare la ${place}`, destinationIds: [dest], nights: 1,
   transport: 'fara-transport', mealPlan: 'mic-dejun', hotel, departureDate, departureCity: null, price, currency: 'RON', basis: 'total', fromPrice: false,
   inclusions: travelminitIn, exclusions: ['Transport'], notes: ['Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.', ...notes],
+  ...extra,
 });
 
 export const demoPackages: DemoPackage[] = [
@@ -217,12 +223,18 @@ export const demoPackages: DemoPackage[] = [
     ['Autorizația electronică de călătorie ETA UK (16 GBP)']),
 
   // ── Cazări (5) ───────────────────────────────────────────────────────
-  roomNight('demo-cz-mamaia', 'https://travelminit.ro/mamaia-673957', 'mamaia', 'Mamaia',
-    { name: 'Hotel Splendid Conference & Spa (Adults Only 16+)' }, '2026-12-16', 375, []),
+  // Reînnoită pe 16.12.2026: oferta inițială (Hotel Splendid, 16.12.2026) a expirat.
+  roomNight('demo-cz-mamaia', 'https://travelminit.ro/mamaia', 'mamaia', 'Mamaia',
+    { name: 'Hotel Sulina Internațional Mamaia', stars: 4 }, '2027-01-02', 374, ['Cameră dublă standard cu balcon.'], { observedAt: OBSERVED_AT_RENEWAL }),
   roomNight('demo-cz-poiana', 'https://travelminit.ro/poiana-brasov', 'poiana-brasov', 'Poiana Brașov',
     { name: 'Teleferic Grand Hotel' }, '2027-03-07', 930, []),
-  roomNight('demo-cz-sinaia', 'https://travelminit.ro/hotel-sinaia-sinaia', 'sinaia', 'Sinaia',
-    { name: 'Hotel Sinaia', area: 'centru' }, '2026-12-20', 396, ['Cameră dublă cu vedere spre munte; tarif redus de la 438 lei.']),
+  // Reînnoită pe 16.12.2026: oferta inițială (Hotel Sinaia, 20.12.2026) expira în câteva zile.
+  roomNight('demo-cz-sinaia', 'https://travelminit.ro/sinaia', 'sinaia', 'Sinaia',
+    { name: 'Pensiunea Argesu Sinaia' }, '2027-03-01', 786, [], {
+      nights: 2, mealPlan: 'fara-masa', observedAt: OBSERVED_AT_RENEWAL,
+      inclusions: ['Cazare 2 nopți pentru 2 oaspeți'],
+      notes: ['Tarif afișat pe platforma de rezervări pentru 2 nopți, 2 oaspeți, fără masă.', 'Cameră dublă standard la etaj.'],
+    }),
   roomNight('demo-cz-felix', 'https://travelminit.ro/hotel-poienita-baile-felix', 'baile-felix', 'Băile Felix',
     { name: 'Hotel Poienița' }, '2027-01-10', 326, ['Tarif redus de la 651 lei (−50%).']),
   {

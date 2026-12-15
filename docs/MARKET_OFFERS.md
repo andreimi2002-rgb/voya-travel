@@ -1,4 +1,4 @@
-# Oferte reale observate în piață (15 decembrie 2026)
+# Oferte reale observate în piață (15 decembrie 2026, actualizat 16 decembrie 2026)
 
 Generat de `scripts/demo/generate-catalog.ts` din `scripts/demo/packages.ts` — nu edita manual.
 
@@ -50,8 +50,8 @@ Observații și neconcordanțe pentru fiecare ofertă: câmpul `notes` din `scri
 
 | Pachet | Hotel / cazare | Plecare | Nopți | Masă | Preț | Sursa |
 |---|---|---|---|---|---|---|
-| Cazare la Mamaia | Hotel Splendid Conference & Spa (Adults Only 16+) | 16 decembrie 2026 | 1 | Mic dejun | 375 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/mamaia-673957) |
+| Cazare la Mamaia | Hotel Sulina Internațional Mamaia 4★ | 2 ianuarie 2027 | 1 | Mic dejun | 374 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/mamaia) |
 | Cazare la Poiana Brașov | Teleferic Grand Hotel | 7 martie 2027 | 1 | Mic dejun | 930 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/poiana-brasov) |
-| Cazare la Sinaia | Hotel Sinaia | 20 decembrie 2026 | 1 | Mic dejun | 396 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/hotel-sinaia-sinaia) |
+| Cazare la Sinaia | Pensiunea Argesu Sinaia | 1 martie 2027 | 2 | Fără masă | 786 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/sinaia) |
 | Cazare la Băile Felix | Hotel Poienița | 10 ianuarie 2027 | 1 | Mic dejun | 326 lei (total, 2 adulți) | [Travelminit](https://travelminit.ro/hotel-poienita-baile-felix) |
 | Sejur la Nisipurile de Aur cu autocarul | Hotel Shipka 4★ | 4 iulie 2027, București | 4 | All inclusive | 295 € / pers. | [Avraam Travel](https://avraamtravel.ro/early-booking-5-zile-nisipurile-de-aur-2027-all-inclusive/) |

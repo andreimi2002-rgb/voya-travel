@@ -23,6 +23,8 @@ export type DemoHotelRecord = {
   facilities: string[];
   aliases?: string[];
   sourceUrl: string;
+  /** Data verificării, dacă diferă de HOTELS_VERIFIED_AT. */
+  verifiedAt?: string;
 };
 
 export const demoHotelRegistry: DemoHotelRecord[] = [
@@ -141,11 +143,12 @@ export const demoHotelRegistry: DemoHotelRecord[] = [
   },
   // ── Cazări în România și Bulgaria ──
   {
-    id: 'hotel-splendid-mamaia', name: 'Splendid Conference & Spa Hotel – Adults Only', destinationId: 'mamaia', area: 'Mamaia Nord',
-    aliases: ['Hotel Splendid Conference & Spa (Adults Only 16+)'],
-    description: 'Hotel numai pentru adulți (peste 16 ani), în nordul stațiunii Mamaia, pe malul lacului Siutghiol, la aproximativ 200 m de plaja Mării Negre.',
-    facilities: ['adulti-exclusiv', 'piscina-interioara', 'spa', 'sauna', 'restaurant', 'parcare'],
-    sourceUrl: 'https://www.hotels.com/ho267413',
+    // Înlocuiește Splendid (oferta din 16.12.2026 a expirat); observată pe 16.12.2026.
+    id: 'hotel-sulina-international', name: 'Hotel Sulina Internațional', destinationId: 'mamaia', stars: 4,
+    aliases: ['Hotel Sulina International', 'Hotel Sulina Internațional Mamaia'],
+    description: 'Hotel de 4 stele în stațiunea Mamaia, aproape de parcul acvatic Aqua Magic. Listările publice dau distanțe diferite până la plajă, așa că nu o precizăm până la confirmare.',
+    facilities: [],
+    sourceUrl: 'https://www.kayak.com/Mamaia-Hotels-Hotel-Sulina-International.2309812.ksp', verifiedAt: '2026-12-16',
   },
   {
     id: 'hotel-teleferic-grand', name: 'Teleferic Grand Hotel', destinationId: 'poiana-brasov', stars: 4, area: 'Poiana Brașov',
@@ -155,11 +158,13 @@ export const demoHotelRegistry: DemoHotelRecord[] = [
     sourceUrl: 'https://www.booking.com/hotel/ro/teleferic-grand.html',
   },
   {
-    id: 'hotel-sinaia', name: 'Hotel Sinaia', destinationId: 'sinaia', area: 'centru',
-    address: 'Bulevardul Carol I, Sinaia',
-    description: 'Hotel pe bulevardul Carol I, în centrul stațiunii, la câteva minute de mers pe jos de parcul Dimitrie Ghica și de Cazinoul Sinaia.',
-    facilities: ['piscina-interioara', 'spa', 'sauna', 'fitness', 'restaurant'],
-    sourceUrl: 'https://www.expedia.com/es/Sinaia-Hoteles-Hotel-Sinaia.h15475320.Informacion-Hotel',
+    // Înlocuiește Hotel Sinaia (oferta din 20.12.2026 expira); observată pe 16.12.2026.
+    id: 'pensiunea-argesu', name: 'Pensiunea Argeșu', destinationId: 'sinaia',
+    aliases: ['Pensiunea Argesu Sinaia'],
+    address: 'Calea Prahovei 17-19, Sinaia',
+    description: 'Pensiune pe Calea Prahovei, în Sinaia, pe Valea Prahovei. Listările publice dau categorii diferite, așa că nu afișăm o clasificare până la confirmare.',
+    facilities: [],
+    sourceUrl: 'https://www.kayak.com/Sinaia-Hotels-Pensiunea-Argesu.519168.ksp', verifiedAt: '2026-12-16',
   },
   {
     id: 'hotel-poienita', name: 'Hotel Poienița', destinationId: 'baile-felix', address: 'Calea Beiușului 26, Băile Felix',

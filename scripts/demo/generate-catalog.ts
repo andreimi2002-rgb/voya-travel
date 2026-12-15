@@ -56,11 +56,12 @@ for (const p of demoPackages) {
     hotelIds.push(id);
   }
   const externalId = p.id.toUpperCase();
-  const source = { supplierId: p.seller, externalId, channel: 'manual' as const, importedAt: OBSERVED_AT };
+  const observedAt = p.observedAt ?? OBSERVED_AT;
+  const source = { supplierId: p.seller, externalId, channel: 'manual' as const, importedAt: observedAt };
   packages.push({
     id: p.id, origin: 'demo', source, productType: p.productType, title: p.title, destinationIds: p.destinationIds, hotelIds,
     nights: p.nights, transport: p.transport, mealPlan: p.mealPlan, accommodation: p.accommodation, inclusions: p.inclusions, exclusions: p.exclusions,
-    conditions: `Ofertă observată la ${seller} pe ${formatDateRo(OBSERVED_AT.slice(0, 10))}, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.`,
+    conditions: `Ofertă observată la ${seller} pe ${formatDateRo(observedAt.slice(0, 10))}, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.`,
     status: 'active',
   });
   offers.push({
@@ -69,10 +70,10 @@ for (const p of demoPackages) {
     occupancy: { adults: 2, childrenAges: [] },
     price: { amount: p.price, currency: p.currency, basis: p.basis, taxesIncluded: true },
     availability: 'on-request',
-    verifiedAt: OBSERVED_AT,
+    verifiedAt: observedAt,
     // Oferta dispare din listări în ziua plecării.
     expiresAt: `${addDays(p.departureDate, -1)}T23:59:59Z`,
-    observation: { seller, url: p.url, observedAt: OBSERVED_AT, fromPrice: p.fromPrice, notes: p.notes },
+    observation: { seller, url: p.url, observedAt, fromPrice: p.fromPrice, notes: p.notes },
   });
 }
 
@@ -87,7 +88,7 @@ usedSellers.forEach((sellerId, i) => {
   const file: Catalog & { meta: object } = {
     meta: {
       supplierId: sellerId,
-      note: `RESEARCH DE PIAȚĂ — oferte publice observate la ${sellers[sellerId]} pe ${OBSERVED_AT.slice(0, 10)}. Nu sunt oferte VOYA. Date demo, interzise în producție.`,
+      note: `RESEARCH DE PIAȚĂ — oferte publice observate la ${sellers[sellerId]} pe ${[...new Set(pk.map(p => p.source.importedAt.slice(0, 10)))].sort().join(', ')}. Nu sunt oferte VOYA. Date demo, interzise în producție.`,
       generator: 'scripts/demo/generate-catalog.ts',
     },
     suppliers: suppliers.filter(s => s.id === sellerId),
@@ -102,7 +103,7 @@ usedSellers.forEach((sellerId, i) => {
 // ── Registrul de hoteluri VOYA (0.2.4) ───────────────────────────────
 const registry: Hotel[] = demoHotelRegistry.map(h => ({
   id: h.id, origin: 'demo', name: h.name, destinationId: h.destinationId, stars: h.stars, area: h.area, address: h.address, website: h.website,
-  description: h.description, facilities: h.facilities, media: [], aliases: h.aliases, info: { sourceUrl: h.sourceUrl, verifiedAt: HOTELS_VERIFIED_AT },
+  description: h.description, facilities: h.facilities, media: [], aliases: h.aliases, info: { sourceUrl: h.sourceUrl, verifiedAt: h.verifiedAt ?? HOTELS_VERIFIED_AT },
 }));
 const registryKeys = new Set(registry.flatMap(h => [h.name, ...(h.aliases ?? [])].map(n => hotelMatchKey(n, h.destinationId))));
 const unmatched = hotels.filter(h => !registryKeys.has(hotelMatchKey(h.name, h.destinationId))).map(h => h.name);
@@ -117,6 +118,7 @@ writeFileSync(`${DEMO_DIR}voya-hoteluri.json`, JSON.stringify({
 }, null, 2) + '\n');
 
 // ── Tabelul de research ────────────────────────────────────────────────
+const latestObservation = demoPackages.map(p => p.observedAt ?? OBSERVED_AT).sort().at(-1)!;
 const money = (n: number, c: string) => `${n.toLocaleString('ro-RO', { maximumFractionDigits: 2 })} ${c === 'EUR' ? '€' : 'lei'}`;
 const groupNames = { charter: 'Sejururi charter', circuit: 'Circuite', 'city-break': 'City break', cazare: 'Cazări' } as const;
 const rows = (Object.keys(groupNames) as (keyof typeof groupNames)[]).map(g => {
@@ -128,7 +130,7 @@ const rows = (Object.keys(groupNames) as (keyof typeof groupNames)[]).map(g => {
     '',
   ].join('\n');
 });
-writeFileSync(DOC, `# Oferte reale observate în piață (${formatDateRo(OBSERVED_AT.slice(0, 10))})
+writeFileSync(DOC, `# Oferte reale observate în piață (${formatDateRo(OBSERVED_AT.slice(0, 10))}, actualizat ${formatDateRo(latestObservation.slice(0, 10))})
 
 Generat de \`scripts/demo/generate-catalog.ts\` din \`scripts/demo/packages.ts\` — nu edita manual.
 

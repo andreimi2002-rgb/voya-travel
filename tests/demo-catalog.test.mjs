@@ -38,7 +38,8 @@ test('fiecare pachet are exact o ofertă observată, cu sursă verificabilă, ș
     assert.ok(observation, `${p.id} fără observație`);
     assert.ok(observation.seller.trim(), p.id);
     assert.match(observation.url, /^https:\/\//, p.id);
-    assert.equal(observation.observedAt, '2026-12-15T12:00:00Z');
+    // 15.12.2026: research inițial; 16.12.2026: ofertele înlocuite pentru că expiraseră.
+    assert.ok(['2026-12-15T12:00:00Z', '2026-12-16T12:00:00Z'].includes(observation.observedAt), p.id);
     assert.match(p.conditions, /VOYA nu o comercializează/);
   }
   assert.equal(countDemo(catalog), catalog.suppliers.length + catalog.destinations.length + catalog.hotels.length + catalog.packages.length + catalog.offers.length);
@@ -90,14 +91,15 @@ test('cardurile afișează prețul, sursa și nicio informație internă', () =>
 });
 
 test('ofertele expiră în ziua plecării, iar observațiile vechi devin „de reverificat”', () => {
-  const later = buildPackageCards(catalog, new Date('2026-12-17T08:00:00Z'));
+  assert.ok(buildPackageCards(catalog, new Date('2026-12-17T08:00:00Z')).every(c => !c.expired && !c.observation.stale));
+  // Mamaia: plecare pe 02.01.2027, deci oferta expiră după 01.01.2027.
+  const later = buildPackageCards(catalog, new Date('2027-01-02T08:00:00Z'));
   const mamaia = later.find(c => c.id === 'demo-cz-mamaia');
   assert.equal(mamaia.expired, true);
   assert.equal(mamaia.fromPrice, undefined);
   assert.equal(mamaia.availability, 'Ofertă expirată');
   assert.equal(later.find(c => c.id === 'demo-ch-creta').expired, false);
-  assert.ok(later.every(c => !c.observation.stale));
-  assert.ok(buildPackageCards(catalog, new Date('2026-12-23T12:00:00Z')).every(c => c.expired || c.observation.stale));
+  assert.ok(buildPackageCards(catalog, new Date('2026-12-24T12:00:00Z')).every(c => c.expired || c.observation.stale));
 });
 
 test('pagina ofertei are servicii, observații și o singură plecare rezervabilă', () => {
@@ -106,6 +108,6 @@ test('pagina ofertei are servicii, observații și o singură plecare rezervabil
   assert.equal(d.offers.length, 1);
   assert.equal(d.offers[0].bookable, true);
   assert.ok(d.offers[0].notes.some(n => /opționale/.test(n)));
-  assert.equal(buildPackageDetail(catalog, 'demo-cz-mamaia', new Date('2026-12-17T08:00:00Z')).offers[0].bookable, false);
+  assert.equal(buildPackageDetail(catalog, 'demo-cz-mamaia', new Date('2027-01-02T08:00:00Z')).offers[0].bookable, false);
   assert.equal(buildPackageDetail(catalog, 'inexistent', OBSERVED), undefined);
 });

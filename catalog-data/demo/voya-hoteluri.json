@@ -319,27 +319,21 @@
       }
     },
     {
-      "id": "hotel-splendid-mamaia",
+      "id": "hotel-sulina-international",
       "origin": "demo",
-      "name": "Splendid Conference & Spa Hotel – Adults Only",
+      "name": "Hotel Sulina Internațional",
       "destinationId": "mamaia",
-      "area": "Mamaia Nord",
-      "description": "Hotel numai pentru adulți (peste 16 ani), în nordul stațiunii Mamaia, pe malul lacului Siutghiol, la aproximativ 200 m de plaja Mării Negre.",
-      "facilities": [
-        "adulti-exclusiv",
-        "piscina-interioara",
-        "spa",
-        "sauna",
-        "restaurant",
-        "parcare"
-      ],
+      "stars": 4,
+      "description": "Hotel de 4 stele în stațiunea Mamaia, aproape de parcul acvatic Aqua Magic. Listările publice dau distanțe diferite până la plajă, așa că nu o precizăm până la confirmare.",
+      "facilities": [],
       "media": [],
       "aliases": [
-        "Hotel Splendid Conference & Spa (Adults Only 16+)"
+        "Hotel Sulina International",
+        "Hotel Sulina Internațional Mamaia"
       ],
       "info": {
-        "sourceUrl": "https://www.hotels.com/ho267413",
-        "verifiedAt": "2026-12-15"
+        "sourceUrl": "https://www.kayak.com/Mamaia-Hotels-Hotel-Sulina-International.2309812.ksp",
+        "verifiedAt": "2026-12-16"
       }
     },
     {
@@ -364,24 +358,20 @@
       }
     },
     {
-      "id": "hotel-sinaia",
+      "id": "pensiunea-argesu",
       "origin": "demo",
-      "name": "Hotel Sinaia",
+      "name": "Pensiunea Argeșu",
       "destinationId": "sinaia",
-      "area": "centru",
-      "address": "Bulevardul Carol I, Sinaia",
-      "description": "Hotel pe bulevardul Carol I, în centrul stațiunii, la câteva minute de mers pe jos de parcul Dimitrie Ghica și de Cazinoul Sinaia.",
-      "facilities": [
-        "piscina-interioara",
-        "spa",
-        "sauna",
-        "fitness",
-        "restaurant"
-      ],
+      "address": "Calea Prahovei 17-19, Sinaia",
+      "description": "Pensiune pe Calea Prahovei, în Sinaia, pe Valea Prahovei. Listările publice dau categorii diferite, așa că nu afișăm o clasificare până la confirmare.",
+      "facilities": [],
       "media": [],
+      "aliases": [
+        "Pensiunea Argesu Sinaia"
+      ],
       "info": {
-        "sourceUrl": "https://www.expedia.com/es/Sinaia-Hoteles-Hotel-Sinaia.h15475320.Informacion-Hotel",
-        "verifiedAt": "2026-12-15"
+        "sourceUrl": "https://www.kayak.com/Sinaia-Hotels-Pensiunea-Argesu.519168.ksp",
+        "verifiedAt": "2026-12-16"
       }
     },
     {

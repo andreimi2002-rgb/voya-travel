@@ -1,7 +1,7 @@
 {
   "meta": {
     "supplierId": "piata-travelminit",
-    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Travelminit pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Travelminit pe 2026-12-15, 2026-12-16. Nu sunt oferte VOYA. Date demo, interzise în producție.",
     "generator": "scripts/demo/generate-catalog.ts"
   },
   "suppliers": [
@@ -17,8 +17,9 @@
     {
       "id": "h-cz-mamaia",
       "origin": "demo",
-      "name": "Hotel Splendid Conference & Spa (Adults Only 16+)",
+      "name": "Hotel Sulina Internațional Mamaia",
       "destinationId": "mamaia",
+      "stars": 4,
       "facilities": [],
       "media": []
     },
@@ -33,9 +34,8 @@
     {
       "id": "h-cz-sinaia",
       "origin": "demo",
-      "name": "Hotel Sinaia",
+      "name": "Pensiunea Argesu Sinaia",
       "destinationId": "sinaia",
-      "area": "centru",
       "facilities": [],
       "media": []
     },
@@ -56,7 +56,7 @@
         "supplierId": "piata-travelminit",
         "externalId": "DEMO-CZ-MAMAIA",
         "channel": "manual",
-        "importedAt": "2026-12-15T12:00:00Z"
+        "importedAt": "2026-12-16T12:00:00Z"
       },
       "productType": "romania",
       "title": "Cazare la Mamaia",
@@ -76,7 +76,7 @@
       "exclusions": [
         "Transport"
       ],
-      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "conditions": "Ofertă observată la Travelminit pe 16 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
       "status": "active"
     },
     {
@@ -116,7 +116,7 @@
         "supplierId": "piata-travelminit",
         "externalId": "DEMO-CZ-SINAIA",
         "channel": "manual",
-        "importedAt": "2026-12-15T12:00:00Z"
+        "importedAt": "2026-12-16T12:00:00Z"
       },
       "productType": "romania",
       "title": "Cazare la Sinaia",
@@ -126,17 +126,16 @@
       "hotelIds": [
         "h-cz-sinaia"
       ],
-      "nights": 1,
+      "nights": 2,
       "transport": "fara-transport",
-      "mealPlan": "mic-dejun",
+      "mealPlan": "fara-masa",
       "inclusions": [
-        "Cazare 1 noapte pentru 2 oaspeți",
-        "Mic dejun"
+        "Cazare 2 nopți pentru 2 oaspeți"
       ],
       "exclusions": [
         "Transport"
       ],
-      "conditions": "Ofertă observată la Travelminit pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "conditions": "Ofertă observată la Travelminit pe 16 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
       "status": "active"
     },
     {
@@ -172,38 +171,39 @@
   ],
   "offers": [
     {
-      "id": "demo-cz-mamaia-20261216",
+      "id": "demo-cz-mamaia-20270102",
       "origin": "demo",
       "packageId": "demo-cz-mamaia",
       "source": {
         "supplierId": "piata-travelminit",
-        "externalId": "DEMO-CZ-MAMAIA-2026-12-16",
+        "externalId": "DEMO-CZ-MAMAIA-2027-01-02",
         "channel": "manual",
-        "importedAt": "2026-12-15T12:00:00Z"
+        "importedAt": "2026-12-16T12:00:00Z"
       },
-      "departureDate": "2026-12-16",
-      "returnDate": "2026-12-17",
+      "departureDate": "2027-01-02",
+      "returnDate": "2027-01-03",
       "departureCity": null,
       "occupancy": {
         "adults": 2,
         "childrenAges": []
       },
       "price": {
-        "amount": 375,
+        "amount": 374,
         "currency": "RON",
         "basis": "total",
         "taxesIncluded": true
       },
       "availability": "on-request",
-      "verifiedAt": "2026-12-15T12:00:00Z",
-      "expiresAt": "2026-12-15T23:59:59Z",
+      "verifiedAt": "2026-12-16T12:00:00Z",
+      "expiresAt": "2027-01-01T23:59:59Z",
       "observation": {
         "seller": "Travelminit",
-        "url": "https://travelminit.ro/mamaia-673957",
-        "observedAt": "2026-12-15T12:00:00Z",
+        "url": "https://travelminit.ro/mamaia",
+        "observedAt": "2026-12-16T12:00:00Z",
         "fromPrice": false,
         "notes": [
-          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți."
+          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.",
+          "Cameră dublă standard cu balcon."
         ]
       }
     },
@@ -244,39 +244,39 @@
       }
     },
     {
-      "id": "demo-cz-sinaia-20261220",
+      "id": "demo-cz-sinaia-20270301",
       "origin": "demo",
       "packageId": "demo-cz-sinaia",
       "source": {
         "supplierId": "piata-travelminit",
-        "externalId": "DEMO-CZ-SINAIA-2026-12-20",
+        "externalId": "DEMO-CZ-SINAIA-2027-03-01",
         "channel": "manual",
-        "importedAt": "2026-12-15T12:00:00Z"
+        "importedAt": "2026-12-16T12:00:00Z"
       },
-      "departureDate": "2026-12-20",
-      "returnDate": "2026-12-21",
+      "departureDate": "2027-03-01",
+      "returnDate": "2027-03-03",
       "departureCity": null,
       "occupancy": {
         "adults": 2,
         "childrenAges": []
       },
       "price": {
-        "amount": 396,
+        "amount": 786,
         "currency": "RON",
         "basis": "total",
         "taxesIncluded": true
       },
       "availability": "on-request",
-      "verifiedAt": "2026-12-15T12:00:00Z",
-      "expiresAt": "2026-12-19T23:59:59Z",
+      "verifiedAt": "2026-12-16T12:00:00Z",
+      "expiresAt": "2027-02-28T23:59:59Z",
       "observation": {
         "seller": "Travelminit",
-        "url": "https://travelminit.ro/hotel-sinaia-sinaia",
-        "observedAt": "2026-12-15T12:00:00Z",
+        "url": "https://travelminit.ro/sinaia",
+        "observedAt": "2026-12-16T12:00:00Z",
         "fromPrice": false,
         "notes": [
-          "Tarif afișat pe platforma de rezervări pentru o noapte, 2 oaspeți.",
-          "Cameră dublă cu vedere spre munte; tarif redus de la 438 lei."
+          "Tarif afișat pe platforma de rezervări pentru 2 nopți, 2 oaspeți, fără masă.",
+          "Cameră dublă standard la etaj."
         ]
       }
     },

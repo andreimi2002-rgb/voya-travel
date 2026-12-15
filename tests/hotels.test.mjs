@@ -110,12 +110,18 @@ test('pagina de hotel: fișa, facilitățile grupate, fotografia destinației ma
   const cards = buildHotelCards(catalog, NOW);
   assert.equal(cards.length, 20);
   assert.equal(new Set(cards.map(c => c.slug)).size, 20);
-  const splendid = buildHotelDetail(catalog, 'hotel-splendid-mamaia', NOW);
-  assert.equal(splendid.href, '/hoteluri/splendid-conference-spa-hotel-adults-only/');
-  assert.ok(splendid.facilities.some(g => g.items.includes('Numai pentru adulți')));
-  assert.equal(splendid.imageIsDestination, true);
-  assert.equal(splendid.packages.length, 1);
-  assert.match(splendid.searchHref, /^\/pachete\/\?q=/);
+  const teleferic = buildHotelDetail(catalog, 'hotel-teleferic-grand', NOW);
+  assert.equal(teleferic.href, '/hoteluri/teleferic-grand-hotel/');
+  assert.ok(teleferic.facilities.some(g => g.items.includes('Aproape de pârtie')));
+  assert.ok(teleferic.facilities.some(g => g.items.includes('Centru spa')));
+  assert.equal(teleferic.imageIsDestination, true);
+  assert.equal(teleferic.packages.length, 1);
+  assert.match(teleferic.searchHref, /^\/pachete\/\?q=/);
+
+  // Oferta reînnoită din Mamaia (Travelminit scrie „Hotel Sulina Internațional Mamaia”) se leagă de fișă prin alias.
+  const sulina = buildHotelDetail(catalog, 'hotel-sulina-international', NOW);
+  assert.equal(sulina.packages.length, 1);
+  assert.equal(sulina.packages[0].id, 'demo-cz-mamaia');
 
   const offer = buildPackageCards(catalog, NOW).find(c => c.id === 'demo-ch-rodos');
   assert.equal(offer.hotel.href, '/hoteluri/mitsis-rodos-maris/');

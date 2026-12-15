@@ -77,7 +77,7 @@ test('sortarea după preț și dată', () => {
 });
 
 test('ofertele expirate dispar din rezultate și sunt numărate separat', () => {
-  const later = new Date('2026-12-17T08:00:00Z');
+  const later = new Date('2027-01-02T08:00:00Z');
   assert.ok(!search(index, emptyQuery(), later).some(h => h.packageId === 'demo-cz-mamaia'));
   assert.equal(countExpired(index, later), 1);
   assert.equal(countExpired(index, NOW), 0);
