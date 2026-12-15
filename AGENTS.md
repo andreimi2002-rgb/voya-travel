@@ -70,6 +70,13 @@ Netlify va fi folosit exclusiv pentru Deploy Previews, pentru a evita consumul i
 
 Orice sesiune viitoare de dezvoltare trebuie să respecte aceste reguli.
 
+### Merge-uri rare și ramuri în lanț (decizie 15.12.2026)
+
+- Pe termen apropiat nu se face merge în `main` după fiecare versiune. Se lucrează numai cu Deploy Previews; vor fi 1–3 merge-uri, mai târziu, doar la decizia proprietarului.
+- Fiecare versiune nouă pornește din ramura versiunii anterioare (ex. `feat/catalog-engine-020` din `feat/foundation-010`) și are propriul PR către `main`, deci propriul Deploy Preview.
+- La merge se integrează ultima ramură, care le conține pe toate; PR-urile anterioare se închid ca înlocuite, fără merge.
+- Fiecare push declanșează un build de preview: se urcă numai etape gata de verificat. Commit-urile care nu trebuie văzute (documentație, configurări) folosesc `[skip netlify]` în mesaj.
+
 ### Cum este implementată protecția
 
 | Barieră | Unde | Efect |
