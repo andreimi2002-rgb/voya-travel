@@ -26,6 +26,8 @@ Aceste cerințe orientează versiunile 0.2.x; **nu** sunt o solicitare de implem
 - **PREVIEW ONLY rămâne în vigoare:** fără Production Deploy, Netlify Agent Runner sau servicii plătite fără aprobare explicită.
 
 ## 0.2.0 — Motor universal de pachete turistice
+**Framework (decizie 15.12.2026): Astro**, cu `@astrojs/react` pentru componentele interactive existente (configuratorul devine „island”). Output static (`dist/`), fără adaptor Netlify, pentru portabilitate; paginile de hotel/ofertă (0.2.3) se generează ca HTML la build. Migrarea păstrează `domain/`, `lib/`, `data/` și stilurile din 0.1.0.
+
 Model de date independent de furnizor: pachet, hotel, destinație, plecare, furnizor, tarif, disponibilitate. Câmpuri: identificator extern + furnizor, tip de produs, destinație, date, durată, aeroport, transport, ocupare/camere, servicii incluse/excluse, monedă, bază de preț (per persoană/total), taxe, condiții, stare disponibilitate, URL sau referință furnizor, data verificării, expirare, comision intern, drepturi media și marcajul sursă `demo` / `comercial`. Interfață de adaptor pentru surse (API, XML, JSON, CSV, manual), validare, normalizare, deduplicare. Configurare per mediu (Development / Deploy Preview / Production) și blocarea datelor demonstrative în producție. Tarifele neconfirmate nu se prezintă drept disponibile.
 
 ## 0.2.1 — Catalog cu 100 de pachete demonstrative
