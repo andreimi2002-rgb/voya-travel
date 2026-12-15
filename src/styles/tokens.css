@@ -1,6 +1,5 @@
-/* VOYA Travel — tokens de design (identitate vizuală 0.1.0) */
+/* VOYA Travel — tokens de design (paleta siglei din 0.2.3; paleta 0.1.0 e salvată la tag-ul paleta-veche-0.2.2) */
 :root {
-  /* Culori: albastru marin, alb cald, crem și accente mediteraneene */
   /* Culorile siglei (planșa de brand, 15.12.2026) */
   --brand-navy: #0f172a;
   --brand-teal: #0b7f82;
@@ -8,20 +7,20 @@
   --brand-aqua: #5eead4;
   --brand-mint: #ccfbf1;
   --brand-orange: #fb923c;
-  --c-navy: #11283f;
-  --c-navy-2: #1b3a57;
-  --c-navy-3: #2a4d6e;
-  --c-paper: #fbf8f2;      /* alb cald */
-  --c-cream: #f3ebdd;      /* crem */
-  --c-sand: #e8dcc6;
-  --c-line: #e0d5c2;
-  --c-line-strong: #cdbfa6;
-  --c-text: #142433;
-  --c-muted: #56616c;
-  --c-terracotta: #b4552f;
-  --c-terracotta-ink: #9a4424;   /* variantă pentru text, contrast AA pe crem */
-  --c-aegean: #2c6e8f;
-  --c-sun: #e0a54b;
+  --c-navy: #0f172a;
+  --c-navy-2: #1e293b;
+  --c-navy-3: #334155;
+  --c-paper: #f8fafc;      /* alb rece, ca planșa siglei */
+  --c-cream: #eef6f5;      /* nuanță foarte deschisă de teal pentru secțiuni */
+  --c-sand: #dbeceb;
+  --c-line: #e2e8f0;
+  --c-line-strong: #cbd5e1;
+  --c-text: #0f172a;
+  --c-muted: #475569;
+  --c-terracotta: #fb923c;   /* accent decorativ = portocaliul pinului */
+  --c-terracotta-ink: #0b7f82;   /* text de accent: teal (contrast AA pe fundal deschis) */
+  --c-aegean: #0b7f82;
+  --c-sun: #f59e0b;
   --c-olive: #6b7550;
   --c-success: #2f6a4f;
   --c-error: #a3321f;
@@ -41,6 +40,6 @@
   --section-y: clamp(72px, 10vw, 128px);
   --header-h: 76px;
 
-  --shadow-card: 0 1px 2px rgb(17 40 63 / 0.05), 0 12px 32px -12px rgb(17 40 63 / 0.16);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 12px 32px -12px rgb(15 23 42 / 0.16);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }

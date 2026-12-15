@@ -182,7 +182,7 @@
   left: 0; right: 0;
   top: 120px;
   height: 1px;
-  background: rgb(251 248 242 / 0.35);
+  background: rgb(248 250 252 / 0.35);
 }
 .destination-card__art span {
   position: absolute;
@@ -199,15 +199,15 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.destination-card__desc { margin-top: 10px; font-size: 0.93rem; color: rgb(251 248 242 / 0.9); max-width: 280px; }
+.destination-card__desc { margin-top: 10px; font-size: 0.93rem; color: rgb(248 250 252 / 0.9); max-width: 280px; }
 .destination-card__tags {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid rgb(251 248 242 / 0.28);
+  border-top: 1px solid rgb(248 250 252 / 0.28);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgb(251 248 242 / 0.85);
+  color: rgb(248 250 252 / 0.85);
 }
 .destination-card__cta {
   position: absolute;
@@ -218,7 +218,7 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgb(251 248 242 / 0.92);
+  background: rgb(248 250 252 / 0.92);
   color: var(--c-navy);
   font-size: 0.78rem;
   font-weight: 600;
@@ -292,7 +292,7 @@
   right: -180px;
   bottom: -260px;
   border-radius: 50%;
-  border: 1px solid rgb(232 180 140 / 0.25);
+  border: 1px solid rgb(253 186 116 / 0.25);
   box-shadow: 0 0 0 60px rgb(255 255 255 / 0.015), 0 0 0 120px rgb(255 255 255 / 0.012);
   pointer-events: none;
 }
@@ -304,15 +304,15 @@
   align-items: center;
 }
 .consultancy h2 { color: var(--c-paper); margin-bottom: 22px; }
-.consultancy h2 em { color: #e8b48c; }
+.consultancy h2 em { color: #fdba74; }
 .consultancy__intro > p:not(.eyebrow):not(.consultancy__note) { max-width: 480px; margin-bottom: 32px; font-size: 1.05rem; }
-.consultancy__note { margin-top: 18px; font-size: 0.85rem; color: #9eadb9; }
-.consultancy :focus-visible { outline-color: #e8b48c; }
+.consultancy__note { margin-top: 18px; font-size: 0.85rem; color: #94a3b8; }
+.consultancy :focus-visible { outline-color: #fdba74; }
 .badge {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #e8b48c;
+  background: #fdba74;
   color: var(--c-navy);
   letter-spacing: 0.1em;
   font-size: 0.68rem;
@@ -334,10 +334,10 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid rgb(232 180 140 / 0.6);
+  border: 1px solid rgb(253 186 116 / 0.6);
   font-family: var(--f-display);
   font-size: 1.2rem;
-  color: #e8b48c;
+  color: #fdba74;
 }
 .step h3 { color: var(--c-paper); font-size: 1.2rem; margin-bottom: 6px; }
 .step p { font-size: 0.93rem; color: #b9c5cf; }
