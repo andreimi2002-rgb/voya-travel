@@ -15,86 +15,56 @@
   "destinations": [],
   "hotels": [
     {
-      "id": "hotel-cb-paris",
+      "id": "h-cb-paris",
       "origin": "demo",
       "name": "Tribe Paris La Défense Esplanade",
       "destinationId": "paris",
       "stars": 4,
       "area": "La Défense",
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/city-break-paris-avion-1/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cb-roma",
+      "id": "h-cb-roma",
       "origin": "demo",
       "name": "Abitart",
       "destinationId": "roma",
       "stars": 4,
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/citybreak-roma-avion-3/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cb-praga",
+      "id": "h-cb-praga",
       "origin": "demo",
       "name": "Comfort Hotel Prague City East",
       "destinationId": "praga",
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/city-break-praga-avion/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cb-lisabona",
+      "id": "h-cb-lisabona",
       "origin": "demo",
       "name": "A.S. Lisboa",
       "destinationId": "lisabona",
       "stars": 3,
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/city-break-lisabona-avion-1/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cb-istanbul",
+      "id": "h-cb-istanbul",
       "origin": "demo",
       "name": "Cihangir Hotel Bosphorus",
       "destinationId": "istanbul",
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/citybreak-istanbul-avion-1/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cb-londra",
+      "id": "h-cb-londra",
       "origin": "demo",
       "name": "Hub by Premier Inn London Tower Bridge",
       "destinationId": "londra",
-      "description": "Hotel din oferta observată la Dolphin Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.dolphin-travel.com/city-break-londra-constanta/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     }
   ],
   "packages": [
@@ -113,7 +83,7 @@
         "paris"
       ],
       "hotelIds": [
-        "hotel-cb-paris"
+        "h-cb-paris"
       ],
       "nights": 3,
       "transport": "avion",
@@ -149,7 +119,7 @@
         "roma"
       ],
       "hotelIds": [
-        "hotel-cb-roma"
+        "h-cb-roma"
       ],
       "nights": 4,
       "transport": "avion",
@@ -185,7 +155,7 @@
         "praga"
       ],
       "hotelIds": [
-        "hotel-cb-praga"
+        "h-cb-praga"
       ],
       "nights": 5,
       "transport": "avion",
@@ -221,7 +191,7 @@
         "lisabona"
       ],
       "hotelIds": [
-        "hotel-cb-lisabona"
+        "h-cb-lisabona"
       ],
       "nights": 4,
       "transport": "avion",
@@ -257,7 +227,7 @@
         "istanbul"
       ],
       "hotelIds": [
-        "hotel-cb-istanbul"
+        "h-cb-istanbul"
       ],
       "nights": 4,
       "transport": "avion",
@@ -293,7 +263,7 @@
         "londra"
       ],
       "hotelIds": [
-        "hotel-cb-londra"
+        "h-cb-londra"
       ],
       "nights": 3,
       "transport": "avion",

@@ -15,6 +15,8 @@ import { mealPlanLabel } from '../../src/catalog/view.ts';
 import { demoDestinations } from './destinations.ts';
 import { OBSERVED_AT, demoPackages, sellers } from './packages.ts';
 import type { SellerId } from './packages.ts';
+import { HOTELS_VERIFIED_AT, demoHotelRegistry } from './hotels.ts';
+import { HOTEL_REGISTRY_SUPPLIER, hotelMatchKey } from '../../src/catalog/hotels.ts';
 import type { MediaManifestEntry } from './fetch-media.ts';
 
 const DEMO_DIR = fileURLToPath(new URL('../../catalog-data/demo/', import.meta.url));
@@ -48,12 +50,9 @@ for (const p of demoPackages) {
   const seller = sellers[p.seller];
   const hotelIds: string[] = [];
   if (p.hotel) {
-    const id = `hotel-${p.id.replace(/^demo-/, '')}`;
-    hotels.push({
-      id, origin: 'demo', name: p.hotel.name, destinationId: p.destinationIds[0], stars: p.hotel.stars, area: p.hotel.area,
-      description: `Hotel din oferta observată la ${seller}. Informațiile sunt cele afișate de sursă.`,
-      facilities: [], media: [], info: { sourceUrl: p.url, verifiedAt: OBSERVED_AT },
-    });
+    // Ca într-un feed de furnizor: codul propriu al agenției, numele și datele afișate de ea. Fișa completă vine din registrul VOYA.
+    const id = `h-${p.id.replace(/^demo-/, '')}`;
+    hotels.push({ id, origin: 'demo', name: p.hotel.name, destinationId: p.destinationIds[0], stars: p.hotel.stars, area: p.hotel.area, facilities: [], media: [] });
     hotelIds.push(id);
   }
   const externalId = p.id.toUpperCase();
@@ -99,6 +98,23 @@ usedSellers.forEach((sellerId, i) => {
   };
   writeFileSync(`${DEMO_DIR}${sellerId}.json`, JSON.stringify(file, null, 2) + '\n');
 });
+
+// ── Registrul de hoteluri VOYA (0.2.4) ───────────────────────────────
+const registry: Hotel[] = demoHotelRegistry.map(h => ({
+  id: h.id, origin: 'demo', name: h.name, destinationId: h.destinationId, stars: h.stars, area: h.area, address: h.address, website: h.website,
+  description: h.description, facilities: h.facilities, media: [], aliases: h.aliases, info: { sourceUrl: h.sourceUrl, verifiedAt: HOTELS_VERIFIED_AT },
+}));
+const registryKeys = new Set(registry.flatMap(h => [h.name, ...(h.aliases ?? [])].map(n => hotelMatchKey(n, h.destinationId))));
+const unmatched = hotels.filter(h => !registryKeys.has(hotelMatchKey(h.name, h.destinationId))).map(h => h.name);
+if (unmatched.length) console.warn(`Hoteluri fără fișă în registru: ${unmatched.join(', ')}`);
+writeFileSync(`${DEMO_DIR}voya-hoteluri.json`, JSON.stringify({
+  meta: {
+    supplierId: HOTEL_REGISTRY_SUPPLIER,
+    note: `Registrul de hoteluri VOYA (demo): fișe din surse publice, verificate pe ${HOTELS_VERIFIED_AT}. Date demo, interzise în producție.`,
+    generator: 'scripts/demo/generate-catalog.ts',
+  },
+  hotels: registry,
+}, null, 2) + '\n');
 
 // ── Tabelul de research ────────────────────────────────────────────────
 const money = (n: number, c: string) => `${n.toLocaleString('ro-RO', { maximumFractionDigits: 2 })} ${c === 'EUR' ? '€' : 'lei'}`;

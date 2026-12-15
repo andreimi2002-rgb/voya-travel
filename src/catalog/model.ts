@@ -75,10 +75,21 @@ export type Hotel = {
   /** Stațiunea, cartierul sau zona în care se află hotelul. */
   area?: string;
   description?: string;
+  /** Codurile din dicționarul de facilități (src/catalog/facilities.ts); feed-urile pot trimite text liber, normalizat la import. */
   facilities: string[];
   media: MediaAsset[];
   info?: InfoSource;
   source?: SourceRef;
+  /** Adresa poștală, așa cum o publică hotelul sau o sursă oficială. */
+  address?: string;
+  /** Site-ul oficial al hotelului (sau pagina lui din site-ul lanțului hotelier). */
+  website?: string;
+  /** Alte denumiri sub care apare hotelul la furnizori — folosite la potrivirea automată. */
+  aliases?: string[];
+  /** Codurile hotelului la furnizori, „furnizor:cod” — potrivire exactă, prioritară față de nume. */
+  supplierCodes?: string[];
+  /** Înregistrările de furnizor unite în acest hotel (completat la consolidare, nu în fișiere). */
+  sources?: SourceRef[];
 };
 
 /** 'conform-ofertei' — sursa nu precizează regimul de masă (de ex. listări de oferte fără detalii). */

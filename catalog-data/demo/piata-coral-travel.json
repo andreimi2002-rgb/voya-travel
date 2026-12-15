@@ -851,90 +851,60 @@
   ],
   "hotels": [
     {
-      "id": "hotel-ch-creta",
+      "id": "h-ch-creta",
       "origin": "demo",
       "name": "Mare Garden",
       "destinationId": "creta",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/grecia/creta/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-rodos",
+      "id": "h-ch-rodos",
       "origin": "demo",
       "name": "Mitsis Rodos Maris",
       "destinationId": "rodos",
       "stars": 5,
       "area": "Kiotari",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/hotels/greece/mitsis-rodos-maris-rhodes/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-antalya",
+      "id": "h-ch-antalya",
       "origin": "demo",
       "name": "Xanadu Resort",
       "destinationId": "antalya",
       "area": "Belek",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/turcia/antalya/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-bodrum",
+      "id": "h-ch-bodrum",
       "origin": "demo",
       "name": "Bodrum Holiday Resort & Spa",
       "destinationId": "bodrum",
       "area": "Icmeler",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/turcia/bodrum/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-hurghada",
+      "id": "h-ch-hurghada",
       "origin": "demo",
       "name": "Xanadu Makadi Bay",
       "destinationId": "hurghada",
       "stars": 5,
       "area": "Makadi Bay",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/oferte-hurghada-5-100-reducere-extra-coral-travel/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-sharm",
+      "id": "h-ch-sharm",
       "origin": "demo",
       "name": "Steigenberger Alcazar",
       "destinationId": "sharm-el-sheikh",
       "stars": 5,
       "area": "Nabq Bay",
-      "description": "Hotel din oferta observată la Coral Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.coraltravel.ro/egipt/sharmelsheikh/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     }
   ],
   "packages": [
@@ -953,7 +923,7 @@
         "creta"
       ],
       "hotelIds": [
-        "hotel-ch-creta"
+        "h-ch-creta"
       ],
       "nights": 7,
       "transport": "avion",
@@ -983,7 +953,7 @@
         "rodos"
       ],
       "hotelIds": [
-        "hotel-ch-rodos"
+        "h-ch-rodos"
       ],
       "nights": 7,
       "transport": "avion",
@@ -1013,7 +983,7 @@
         "antalya"
       ],
       "hotelIds": [
-        "hotel-ch-antalya"
+        "h-ch-antalya"
       ],
       "nights": 7,
       "transport": "avion",
@@ -1043,7 +1013,7 @@
         "bodrum"
       ],
       "hotelIds": [
-        "hotel-ch-bodrum"
+        "h-ch-bodrum"
       ],
       "nights": 7,
       "transport": "avion",
@@ -1073,7 +1043,7 @@
         "hurghada"
       ],
       "hotelIds": [
-        "hotel-ch-hurghada"
+        "h-ch-hurghada"
       ],
       "nights": 7,
       "transport": "avion",
@@ -1103,7 +1073,7 @@
         "sharm-el-sheikh"
       ],
       "hotelIds": [
-        "hotel-ch-sharm"
+        "h-ch-sharm"
       ],
       "nights": 7,
       "transport": "avion",

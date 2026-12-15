@@ -5,7 +5,7 @@
 import type { Currency, ProductMealPlan, ProductTransport } from './model.ts';
 import { parseIsoDate } from '../lib/dates.ts';
 
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export const foldText = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 const mealPlanSynonyms: Record<string, ProductMealPlan> = {
   'ro': 'fara-masa', 'room only': 'fara-masa', 'fara masa': 'fara-masa', 'doar cazare': 'fara-masa', 'cazare': 'fara-masa',
@@ -17,7 +17,7 @@ const mealPlanSynonyms: Record<string, ProductMealPlan> = {
 };
 
 export function normalizeMealPlan(raw: string): ProductMealPlan | null {
-  return mealPlanSynonyms[fold(raw)] ?? null;
+  return mealPlanSynonyms[foldText(raw)] ?? null;
 }
 
 const transportSynonyms: Record<string, ProductTransport> = {
@@ -28,11 +28,11 @@ const transportSynonyms: Record<string, ProductTransport> = {
 };
 
 export function normalizeTransport(raw: string): ProductTransport | null {
-  return transportSynonyms[fold(raw)] ?? null;
+  return transportSynonyms[foldText(raw)] ?? null;
 }
 
 export function normalizeCurrency(raw: string): Currency | null {
-  const v = fold(raw);
+  const v = foldText(raw);
   if (v === 'ron' || v === 'lei' || v === 'leu') return 'RON';
   if (v === 'eur' || v === 'euro' || raw.trim() === '€') return 'EUR';
   return null;
@@ -62,7 +62,7 @@ export function normalizeDate(raw: string): string | null {
 
 /** Identificator stabil, lizibil: „Hotel Mare & Soare” → „hotel-mare-soare”. */
 export function slugify(raw: string): string {
-  return fold(raw).replace(/\s+/g, '-');
+  return foldText(raw).replace(/\s+/g, '-');
 }
 
 /** Identificator global al unei înregistrări de furnizor. */

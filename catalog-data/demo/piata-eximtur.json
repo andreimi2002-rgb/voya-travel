@@ -15,46 +15,31 @@
   "destinations": [],
   "hotels": [
     {
-      "id": "hotel-ch-corfu",
+      "id": "h-ch-corfu",
       "origin": "demo",
       "name": "Ipsos Beach",
       "destinationId": "corfu",
       "area": "Ipsos",
-      "description": "Hotel din oferta observată la Eximtur. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.eximtur.ro/plane-charters/Corfu-397-7701",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-mallorca",
+      "id": "h-ch-mallorca",
       "origin": "demo",
       "name": "Petit Garden Hotel by Flacalco",
       "destinationId": "mallorca",
       "area": "Cala Ratjada",
-      "description": "Hotel din oferta observată la Eximtur. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.eximtur.ro/plane-charters/Mallorca-424-7701",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-ch-tenerife",
+      "id": "h-ch-tenerife",
       "origin": "demo",
       "name": "Alexandre Gala",
       "destinationId": "tenerife",
       "area": "Playa de las Américas",
-      "description": "Hotel din oferta observată la Eximtur. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://www.eximtur.ro/plane-charters/Tenerife-399-7701",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     }
   ],
   "packages": [
@@ -73,7 +58,7 @@
         "corfu"
       ],
       "hotelIds": [
-        "hotel-ch-corfu"
+        "h-ch-corfu"
       ],
       "nights": 7,
       "transport": "avion",
@@ -101,7 +86,7 @@
         "mallorca"
       ],
       "hotelIds": [
-        "hotel-ch-mallorca"
+        "h-ch-mallorca"
       ],
       "nights": 7,
       "transport": "avion",
@@ -129,7 +114,7 @@
         "tenerife"
       ],
       "hotelIds": [
-        "hotel-ch-tenerife"
+        "h-ch-tenerife"
       ],
       "nights": 7,
       "transport": "avion",

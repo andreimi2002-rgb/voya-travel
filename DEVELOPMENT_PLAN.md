@@ -52,7 +52,8 @@ Reverificarea se face manual, la cerere, prin `scripts/demo/packages.ts` și `ge
 Realizat. Include și paleta siglei pe tot site-ul (punct de revenire: tag-ul `paleta-veche-0.2.2`). Detalii în docs/CATALOG.md.
 Căutare peste modelul universal, pornind de la criteriile configuratorului din 0.1.0; filtre (destinație, perioadă, durată, buget, masă, categorie hotel, transport, oraș de plecare), sortare, paginare, stări goale explicite. Independent de sursa datelor (demo sau comercial).
 
-## 0.2.4 — Pagini individuale de hotel
+## 0.2.4 — Pagini individuale de hotel (branch `feat/hotels-024`)
+Realizat: fișe unice de hotel, legate automat de feed-urile furnizorilor (registrul VOYA + consolidare), dicționar de facilități, pagini `/hoteluri/`. Detalii în docs/CATALOG.md.
 Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele asociate. Paginile de ofertă există din 0.2.2. Fără rezervare sau plată.
 
 ## 0.2.5 — Pagini de destinație și „Destinația zilei” (idei ale proprietarului, 15.12.2026; neîncepute)

@@ -360,3 +360,32 @@ details[open] > .search-form__toggle::after { transform: rotate(-135deg); }
   .search-form__toggle { pointer-events: none; }
   .search-form__toggle::after { display: none; }
 }
+
+/* ── 0.2.4 Hoteluri ─────────────────────────────────────────────── */
+.package-card__hotel-link { color: inherit; text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 3px; }
+.package-card__hotel-link:hover { text-decoration-color: currentColor; color: var(--brand-teal); }
+.hotel-country + .hotel-country { margin-top: clamp(36px, 5vw, 56px); }
+.hotel-country h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 18px; }
+.hotel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.hotel-card { display: flex; flex-direction: column; border: 1px solid var(--c-line); border-radius: 16px; overflow: hidden; background: #fff; }
+.hotel-card__media { position: relative; margin: 0; background: var(--c-cream); }
+.hotel-card__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hotel-card__media .package-card__placeholder { aspect-ratio: 16 / 10; }
+.hotel-card__body { display: grid; gap: 6px; padding: 16px 18px 18px; }
+.hotel-card__body h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.hotel-card__offers { font-size: 0.85rem; color: var(--c-muted); }
+.hotel-hero__stars { margin-top: 6px; font-size: 1.1rem; }
+.hotel-hero__lead { margin-top: 14px; color: var(--c-text); font-size: 1.02rem; }
+.hotel-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin-top: 18px; font-size: 0.92rem; }
+.hotel-facts dt { color: var(--c-muted); }
+.hotel-facts dd { margin: 0; }
+.hotel-facts a { color: var(--brand-teal); }
+.hotel-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hotel-facilities { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px 28px; }
+.hotel-gallery { margin-top: 36px; }
+.hotel-gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.hotel-gallery__grid figure { margin: 0; }
+.hotel-gallery__grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.hotel-gallery__grid figcaption { font-size: 0.7rem; color: var(--c-muted); margin-top: 4px; }
+.hotel-offers { padding-top: 0; }
+.hotel-offers h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; margin-bottom: 18px; }

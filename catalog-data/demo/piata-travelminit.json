@@ -15,57 +15,37 @@
   "destinations": [],
   "hotels": [
     {
-      "id": "hotel-cz-mamaia",
+      "id": "h-cz-mamaia",
       "origin": "demo",
       "name": "Hotel Splendid Conference & Spa (Adults Only 16+)",
       "destinationId": "mamaia",
-      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://travelminit.ro/mamaia-673957",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cz-poiana",
+      "id": "h-cz-poiana",
       "origin": "demo",
       "name": "Teleferic Grand Hotel",
       "destinationId": "poiana-brasov",
-      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://travelminit.ro/poiana-brasov",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cz-sinaia",
+      "id": "h-cz-sinaia",
       "origin": "demo",
       "name": "Hotel Sinaia",
       "destinationId": "sinaia",
       "area": "centru",
-      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://travelminit.ro/hotel-sinaia-sinaia",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     },
     {
-      "id": "hotel-cz-felix",
+      "id": "h-cz-felix",
       "origin": "demo",
       "name": "Hotel Poienița",
       "destinationId": "baile-felix",
-      "description": "Hotel din oferta observată la Travelminit. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://travelminit.ro/hotel-poienita-baile-felix",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     }
   ],
   "packages": [
@@ -84,7 +64,7 @@
         "mamaia"
       ],
       "hotelIds": [
-        "hotel-cz-mamaia"
+        "h-cz-mamaia"
       ],
       "nights": 1,
       "transport": "fara-transport",
@@ -114,7 +94,7 @@
         "poiana-brasov"
       ],
       "hotelIds": [
-        "hotel-cz-poiana"
+        "h-cz-poiana"
       ],
       "nights": 1,
       "transport": "fara-transport",
@@ -144,7 +124,7 @@
         "sinaia"
       ],
       "hotelIds": [
-        "hotel-cz-sinaia"
+        "h-cz-sinaia"
       ],
       "nights": 1,
       "transport": "fara-transport",
@@ -174,7 +154,7 @@
         "baile-felix"
       ],
       "hotelIds": [
-        "hotel-cz-felix"
+        "h-cz-felix"
       ],
       "nights": 1,
       "transport": "fara-transport",

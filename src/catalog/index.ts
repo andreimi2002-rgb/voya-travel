@@ -10,6 +10,8 @@ export * from './normalize.ts';
 export * from './validate.ts';
 export * from './offers.ts';
 export * from './environment.ts';
+export * from './hotels.ts';
+export * from './facilities.ts';
 
 /**
  * Combină mai multe surse (furnizori, canale) într-un singur catalog.

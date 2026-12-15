@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.4 — Pagini de hotel (15.12.2026, branch `feat/hotels-024`, nepublicat)
+
+- **Pagini de hotel** `/hoteluri/[nume]/`, generate static. Conțin:
+  - descrierea, categoria, zona, adresa și site-ul oficial;
+  - facilitățile, grupate (plajă și piscine, spa și sport, restaurante, copii, camere, servicii);
+  - toate ofertele în care apare hotelul;
+  - sursa informațiilor și data verificării.
+- **Lista hotelurilor** `/hoteluri/`, grupată pe țări, și link „Hoteluri” în meniu.
+- Numele hotelului din cardurile de ofertă și de pe pagina ofertei duce la pagina hotelului.
+- **Pregătit pentru importul automat de la furnizori:**
+  - fiecare hotel real are o singură fișă, oricâți furnizori l-ar vinde;
+  - hotelurile din feed-uri se leagă automat de registrul VOYA, după codul de la furnizor, după nume (fără diacritice, fără „Hotel”, „Resort”, „Adults Only”, paranteze) sau după denumiri alternative;
+  - un hotel nou din feed primește automat o fișă și o pagină și este semnalat pentru completare;
+  - câmpurile lipsă se completează din feed (comercial înaintea demo), iar diferențele, de exemplu stelele, se raportează;
+  - facilitățile trimise ca text liber, în română sau engleză, devin coduri comune, iar textele necunoscute se raportează.
+- **Registrul demo** `catalog-data/demo/voya-hoteluri.json` conține 20 de fișe ale hotelurilor reale din ofertele observate.
+  - Folosește numai fapte confirmate de surse oficiale sau de mai multe listări. Unde sursele se contrazic, câmpul rămâne gol.
+  - Nu conține fotografii de hotel, pentru că nu avem drepturi documentate. Se afișează fotografia destinației, marcată ca atare.
+- **Bugetul din configurator devine opțional.** Necompletat înseamnă fără limită de buget, așa că se afișează toate rezultatele.
+
 ## 0.2.3 — Căutare și filtre (15.12.2026, branch `feat/search-023`, nepublicat)
 
 - **Căutare pe `/pachete/`**, cu filtre după:

@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { jsonAdapter } from './adapters/json.ts';
 import type { Catalog, DataOrigin } from './model.ts';
 import { mergeCatalogs } from './index.ts';
+import { consolidateHotels } from './hotels.ts';
 import { allowedOrigins } from './environment.ts';
 import type { AppEnvironment } from './environment.ts';
 
@@ -46,5 +47,8 @@ export function loadCatalogFiles(rootDir: string, environment: AppEnvironment, o
       files.push(file);
     }
   }
-  return { catalog: mergeCatalogs(parts), files, issues };
+  // Un hotel vândut de mai mulți furnizori devine o singură fișă; registrul VOYA completează datele din feed-uri.
+  const consolidated = consolidateHotels(mergeCatalogs(parts));
+  consolidated.issues.forEach(i => issues.push({ file: '(hoteluri)', message: `${i.level === 'info' ? 'info' : 'atenție'} ${i.hotelId}: ${i.message}` }));
+  return { catalog: consolidated.catalog, files, issues };
 }

@@ -34,7 +34,7 @@ export const jsonAdapter: SourceAdapter<string> = {
       list.forEach((item, row) => {
         if (!item || typeof item !== 'object') { issues.push({ row, field: entity, message: 'Element invalid — ignorat.' }); return; }
         const record: Record<string, unknown> = { ...(item as Record<string, unknown>), origin: ctx.origin };
-        if (entity === 'packages' || entity === 'offers') {
+        if (entity === 'packages' || entity === 'offers' || entity === 'hotels') {
           const source = (record.source ?? {}) as Record<string, unknown>;
           record.source = {
             supplierId: ctx.supplierId,

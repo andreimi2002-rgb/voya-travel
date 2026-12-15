@@ -44,7 +44,7 @@ const stars = detail.hotel?.stars ? '★'.repeat(detail.hotel.stars) : '';
           {detail.destinations.length > 1 && <p class="offer-hero__route">{detail.destinations.join(' → ')}</p>}
           {detail.hotel ? (
             <p class="offer-hero__hotel">
-              {detail.hotel.name} {stars && <span class="stars" aria-label={`${detail.hotel.stars} stele`}>{stars}</span>}
+              <a class="package-card__hotel-link" href={detail.hotel.href}>{detail.hotel.name}</a> {stars && <span class="stars" aria-label={`${detail.hotel.stars} stele`}>{stars}</span>}
               {detail.hotel.area && <span class="package-card__area">· {detail.hotel.area}</span>}
             </p>
           ) : detail.accommodation && <p class="offer-hero__hotel">{detail.accommodation}</p>}

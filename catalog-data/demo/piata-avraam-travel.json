@@ -15,18 +15,13 @@
   "destinations": [],
   "hotels": [
     {
-      "id": "hotel-cz-nisipuri",
+      "id": "h-cz-nisipuri",
       "origin": "demo",
       "name": "Hotel Shipka",
       "destinationId": "nisipurile-de-aur",
       "stars": 4,
-      "description": "Hotel din oferta observată la Avraam Travel. Informațiile sunt cele afișate de sursă.",
       "facilities": [],
-      "media": [],
-      "info": {
-        "sourceUrl": "https://avraamtravel.ro/early-booking-5-zile-nisipurile-de-aur-2027-all-inclusive/",
-        "verifiedAt": "2026-12-15T12:00:00Z"
-      }
+      "media": []
     }
   ],
   "packages": [
@@ -45,7 +40,7 @@
         "nisipurile-de-aur"
       ],
       "hotelIds": [
-        "hotel-cz-nisipuri"
+        "h-cz-nisipuri"
       ],
       "nights": 4,
       "transport": "autocar",

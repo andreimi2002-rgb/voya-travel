@@ -8,6 +8,8 @@ import { formatLei, plural } from '../lib/format.ts';
 import type { Catalog, Currency, DataOrigin, MediaAsset, Offer, Price, ProductMealPlan, ProductTransport, TravelPackage } from './model.ts';
 import { isListable, offerState } from './offers.ts';
 import type { OfferState } from './offers.ts';
+import { groupFacilities } from './facilities.ts';
+import { hotelSlugs } from './hotels.ts';
 
 export type PackageGroup = 'charter' | 'circuit' | 'city-break' | 'cazare';
 
@@ -58,7 +60,7 @@ export type PackageCard = {
   place: string;
   destinations: string[];
   image?: MediaAsset;
-  hotel?: { name: string; stars?: number; area?: string };
+  hotel?: { name: string; stars?: number; area?: string; href: string };
   /** Cazarea, când pachetul nu are un hotel unic (circuite). */
   accommodation?: string;
   nights: string;
@@ -77,6 +79,7 @@ export type PackageCard = {
 export function buildPackageCards(catalog: Catalog, now: Date): PackageCard[] {
   const destinations = new Map(catalog.destinations.map(d => [d.id, d]));
   const hotels = new Map(catalog.hotels.map(h => [h.id, h]));
+  const slugs = hotelSlugs(catalog.hotels);
   return catalog.packages
     .filter(p => p.status === 'active')
     .map(p => {
@@ -95,7 +98,7 @@ export function buildPackageCards(catalog: Catalog, now: Date): PackageCard[] {
         place: dests.length === 1 ? `${dests[0].name}, ${dests[0].country}` : countries.join(', '),
         destinations: dests.map(d => d.name),
         image: dests.flatMap(d => d.media)[0],
-        hotel: hotel ? { name: hotel.name, stars: hotel.stars, area: hotel.area } : undefined,
+        hotel: hotel ? { name: hotel.name, stars: hotel.stars, area: hotel.area, href: hotelHref(slugs.get(hotel.id)!) } : undefined,
         accommodation: p.accommodation,
         nights: plural(p.nights, 'noapte', 'nopți'),
         transport: transportLabel(p.transport),
@@ -170,6 +173,83 @@ export function buildPackageDetail(catalog: Catalog, packageId: string, now: Dat
     exclusions: p.exclusions,
     conditions: p.conditions,
     offers,
+  };
+}
+
+// ── Hoteluri (0.2.4) ─────────────────────────────────────────────────────
+
+export const hotelHref = (slug: string) => `/hoteluri/${slug}/`;
+
+export type HotelCard = {
+  id: string;
+  slug: string;
+  href: string;
+  origin: DataOrigin;
+  name: string;
+  stars?: number;
+  area?: string;
+  destination: string;
+  country: string;
+  /** Fotografia hotelului; dacă lipsește, cea a destinației (marcată ca atare). */
+  image?: MediaAsset;
+  imageIsDestination: boolean;
+  /** Pachete cu cel puțin o plecare disponibilă. */
+  activeCount: number;
+  packageCount: number;
+};
+
+export type HotelDetail = HotelCard & {
+  description?: string;
+  address?: string;
+  website?: string;
+  facilities: { id: string; label: string; items: string[] }[];
+  gallery: MediaAsset[];
+  destinationText?: string;
+  packages: PackageCard[];
+  info?: { url: string; verifiedOn: string };
+  /** Căutarea în catalog după numele hotelului. */
+  searchHref: string;
+};
+
+export function buildHotelCards(catalog: Catalog, now: Date): HotelCard[] {
+  const destinations = new Map(catalog.destinations.map(d => [d.id, d]));
+  const slugs = hotelSlugs(catalog.hotels);
+  const cards = buildPackageCards(catalog, now);
+  return catalog.hotels.map(h => {
+    const dest = destinations.get(h.destinationId);
+    const own = h.media[0];
+    const packageIds = new Set(catalog.packages.filter(p => p.status === 'active' && p.hotelIds.includes(h.id)).map(p => p.id));
+    const related = cards.filter(c => packageIds.has(c.id));
+    const slug = slugs.get(h.id)!;
+    return {
+      id: h.id, slug, href: hotelHref(slug), origin: h.origin, name: h.name, stars: h.stars, area: h.area,
+      destination: dest?.name ?? '', country: dest?.country ?? '',
+      image: own ?? dest?.media[0], imageIsDestination: !own,
+      activeCount: related.filter(c => c.departures.count > 0).length,
+      packageCount: related.length,
+    };
+  }).sort((a, b) => a.country.localeCompare(b.country, 'ro') || a.destination.localeCompare(b.destination, 'ro') || a.name.localeCompare(b.name, 'ro'));
+}
+
+export function buildHotelDetail(catalog: Catalog, hotelId: string, now: Date): HotelDetail | undefined {
+  const h = catalog.hotels.find(x => x.id === hotelId);
+  const card = buildHotelCards(catalog, now).find(c => c.id === hotelId);
+  if (!h || !card) return undefined;
+  const dest = catalog.destinations.find(d => d.id === h.destinationId);
+  const packageIds = new Set(catalog.packages.filter(p => p.status === 'active' && p.hotelIds.includes(h.id)).map(p => p.id));
+  // Pachetele cu plecări disponibile primele, apoi cele expirate.
+  const packages = buildPackageCards(catalog, now).filter(c => packageIds.has(c.id)).sort((a, b) => Number(a.expired) - Number(b.expired));
+  return {
+    ...card,
+    description: h.description,
+    address: h.address,
+    website: h.website,
+    facilities: groupFacilities(h.facilities),
+    gallery: h.media.length ? h.media : (dest?.media ?? []),
+    destinationText: dest?.description,
+    packages,
+    info: h.info ? { url: h.info.sourceUrl, verifiedOn: formatDateRo(h.info.verifiedAt.slice(0, 10)) } : undefined,
+    searchHref: `/pachete/?q=${encodeURIComponent(h.name)}#rezultate`,
   };
 }
 

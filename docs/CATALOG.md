@@ -126,6 +126,36 @@ Codul este în `src/catalog/search.ts`, ca logică pură. La build, pagina `/pac
 - Când nu există rezultate, `relaxations` propune filtrele de eliminat, cu numărul de oferte pentru fiecare.
 - Același motor va funcționa pe pachetele comerciale, fără modificări: citește numai modelul universal.
 
-## Ce urmează
+## Hoteluri (0.2.4)
 
-- 0.2.4: pagini de hotel generate static de Astro.
+**O fișă pe hotel, oricâți furnizori.** Hotelurile vin în două straturi, unite la încărcare de `consolidateHotels` (`src/catalog/hotels.ts`):
+
+| Strat | Unde | Ce conține |
+|---|---|---|
+| Registrul VOYA | fișiere cu `meta.supplierId: "voya"` (demo: `catalog-data/demo/voya-hoteluri.json`) | fișe verificate: descriere scrisă de VOYA, adresă, site oficial, facilități, fotografii cu drepturi, `aliases` (alte denumiri), `supplierCodes` („furnizor:cod”), sursa și data verificării |
+| Feed-urile furnizorilor | hotelurile din fișierele furnizorilor, odată cu pachetele | ce trimite furnizorul: nume, stele, zonă, facilități ca text liber, eventual fotografii |
+
+**Potrivirea unui hotel din feed**, în ordine:
+1. codul lui la furnizor, găsit în `supplierCodes` din registru;
+2. numele și destinația. Diacriticele, majusculele, textul dintre paranteze și cuvintele generice („Hotel”, „Resort”, „Spa”, „Adults Only”, „All Inclusive”) se ignoră. De exemplu, „Hotel Splendid Conference & Spa (Adults Only 16+)” se potrivește cu „Splendid Conference & Spa Hotel – Adults Only”;
+3. același id.
+
+Dacă nu se potrivește nimic, se creează automat o fișă nouă, care primește pagină. Verificarea catalogului o semnalează ca „de completat în registru”. Același hotel trimis de doi furnizori fără fișă în registru devine tot o singură fișă.
+
+**Completarea câmpurilor.** Registrul are prioritate. Câmpurile lipsă se iau din feed-uri: întâi din cele comerciale, apoi din cele mai recente. Diferențele, de exemplu stele diferite, apar ca avertismente. Numele folosit de furnizor se adaugă automat la `aliases`. Pachetele sunt redirecționate spre fișa comună.
+
+**Facilități** (`src/catalog/facilities.ts`): un dicționar de coduri cu etichete în română și sinonime în română și engleză („Outdoor pool”, „piscină exterioară” → `piscina-exterioara`). Un text necunoscut nu se afișează. Verificarea îl raportează, ca să fie adăugat în dicționar.
+
+**Pagini:**
+- `/hoteluri/` listează hotelurile pe țări;
+- `/hoteluri/[nume]/` are adresa derivată din nume, unică; la nume identice se adaugă destinația.
+
+Fără fotografie de hotel cu drepturi documentate, pagina folosește fotografia destinației, cu mențiunea „Fotografie a destinației, nu a hotelului”.
+
+**Când vin feed-uri reale**, după contracte:
+1. fișierele furnizorului se pun în `catalog-data/commercial/`;
+2. hotelurile se leagă singure;
+3. `npm.cmd run verify:catalog` arată fișele noi și diferențele;
+4. echipa completează registrul doar pentru acestea.
+
+## Ce urmează

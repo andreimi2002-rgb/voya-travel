@@ -1,4 +1,4 @@
-# VOYA Travel — 0.2.3 (prototip privat)
+# VOYA Travel — 0.2.4 (prototip privat)
 
 > **Lumea te așteaptă.**
 
@@ -25,6 +25,12 @@ npm.cmd run dev        # http://localhost:4321
 npm.cmd run build      # astro check + verificare catalog + build static în dist/
 npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 ```
+
+## Ce conține 0.2.4
+
+- Pagini de hotel `/hoteluri/[nume]/` și lista `/hoteluri/`, cu facilități, sursa informațiilor și ofertele hotelului.
+- Fișe unice de hotel, completate automat din feed-urile furnizorilor ([docs/CATALOG.md](docs/CATALOG.md#hoteluri-024)).
+- Bugetul din configurator este opțional.
 
 ## Ce conține 0.2.3
 

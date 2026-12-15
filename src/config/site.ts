@@ -5,7 +5,7 @@
 export const site = {
   name: 'VOYA Travel',
   slogan: 'Lumea te așteaptă.',
-  version: '0.2.3',
+  version: '0.2.4',
   stage: 'Preview privat',
   locale: 'ro-RO',
   currency: 'RON',
@@ -15,6 +15,7 @@ export type NavItem = { href: string; label: string };
 
 export const primaryNav: readonly NavItem[] = [
   { href: '/pachete/', label: 'Pachete' },
+  { href: '/hoteluri/', label: 'Hoteluri' },
   { href: '/#vacante', label: 'Vacanțe' },
   { href: '/#destinatii', label: 'Destinații' },
   { href: '/#despre', label: 'Despre VOYA' },

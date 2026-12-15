@@ -6,6 +6,7 @@ import { categoryIds } from '../data/categories.ts';
 import { daysBetween, parseIsoDate } from '../lib/dates.ts';
 import { availabilityValues, catalogEntities, currencyValues, mealPlanValues, transportValues } from './model.ts';
 import type { Catalog, CatalogEntity, DataOrigin, MediaAsset } from './model.ts';
+import { isFacilityCode } from './facilities.ts';
 
 export type CatalogIssue = { level: 'error' | 'warning'; entity: CatalogEntity; id: string; message: string };
 
@@ -55,6 +56,11 @@ export function validateCatalog(c: Catalog): CatalogIssue[] {
     else if (dest.origin === 'demo' && h.origin === 'commercial') err('hotels', h.id, 'Un hotel comercial nu poate depinde de o destinație demo.');
     if (h.stars !== undefined && !(Number.isInteger(h.stars) && h.stars >= 1 && h.stars <= 5)) err('hotels', h.id, 'Categoria trebuie să fie între 1 și 5 stele.');
     checkMedia('hotels', h.id, h.media);
+    if (!h.name?.trim()) err('hotels', h.id, 'Lipsește numele hotelului.');
+    if (h.website && !/^https:\/\//.test(h.website)) warn('hotels', h.id, 'Site-ul oficial trebuie să fie un link https.');
+    if (h.info && (!/^https:\/\//.test(h.info.sourceUrl ?? '') || parseIsoDate(h.info.verifiedAt ?? '') === null)) warn('hotels', h.id, 'Sursa informațiilor trebuie să aibă link https și dată de verificare.');
+    const unknown = (h.facilities ?? []).filter(f => !isFacilityCode(f));
+    if (unknown.length) warn('hotels', h.id, `Facilități necunoscute: ${unknown.join(', ')}.`);
   }
 
   for (const p of c.packages) {

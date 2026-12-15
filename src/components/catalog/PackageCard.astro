@@ -32,7 +32,7 @@ const stars = card.hotel?.stars ? '★'.repeat(card.hotel.stars) : '';
     {card.destinations.length > 1 && <p class="package-card__route">{card.destinations.join(' → ')}</p>}
     {card.hotel ? (
       <p class="package-card__hotel">
-        {card.hotel.name} {stars && <span class="stars" aria-label={`${card.hotel.stars} stele`}>{stars}</span>}
+        <a class="package-card__hotel-link" href={card.hotel.href}>{card.hotel.name}</a> {stars && <span class="stars" aria-label={`${card.hotel.stars} stele`}>{stars}</span>}
         {card.hotel.area && <span class="package-card__area">· {card.hotel.area}</span>}
       </p>
     ) : card.accommodation && <p class="package-card__hotel">{card.accommodation}</p>}
