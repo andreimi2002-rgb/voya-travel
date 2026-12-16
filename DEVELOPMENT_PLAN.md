@@ -137,6 +137,8 @@ La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. 
 
 **În paralel, la proprietar:** Google Business Profile (în lucru), domeniul și e-mailul pe domeniu, licența de turism și asigurarea de insolvență, contractele cu tour-operatorii, procesatorul de plăți și programul de facturare (oferte de preț), modelul de contract.
 
+**La semnarea contractelor cu tour-operatorii (pas separat, decizia proprietarului, 16.12.2026):** adaptorul fiecărui tour-operator (după documentația și mediul lui de test), fișa tour-operatorului în panou (comision, avans, termene de plată și condiții implicite, preluate automat în dosare), confirmarea potrivirilor de hoteluri, extinderea modelului dacă datele reale o cer (tip cameră, prețuri pe vârste la copii, detalii zbor, taxe), ștergerea ofertelor demo.
+
 **Creștere (după primele vânzări):** importul automat din feed-urile furnizorilor (adaptoare), căutarea live prin API-urile furnizorilor, CRM, plata online direct pe site, contact center de tip Daktela (opțional, plătit).
 
 ## 0.4.0 — Offer Studio
