@@ -1,0 +1,48 @@
+---
+/**
+ * Lista destinațiilor (0.2.5): câte o pagină pentru fiecare țară din catalog.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildCountryCards } from '../../data/countries/view.ts';
+import { plural } from '../../lib/format.ts';
+
+const cards = buildCountryCards((await getCatalog()).catalog, new Date())
+  .sort((a, b) => b.offerCount - a.offerCount || a.name.localeCompare(b.name, 'ro'));
+---
+<BaseLayout title="Destinații" description="Destinațiile VOYA Travel: ce poți vedea și când e cel mai bine să mergi.">
+  <section class="catalog-hero">
+    <div class="shell">
+      <p class="eyebrow">Destinații</p>
+      <h1>Unde <em>pleci</em>?</h1>
+      <p class="catalog-hero__lead">
+        Pentru fiecare țară: ce poți vedea și când e cel mai bine să mergi, plus ofertele din catalog.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <ul class="country-grid">
+        {cards.map(c => (
+          <li>
+            <a class="country-card" href={c.href}>
+              <span class="country-card__media">
+                {c.image
+                  ? <img src={c.image.url} alt="" width={c.image.width} height={c.image.height} loading="lazy" decoding="async" />
+                  : <span class="country-hero__placeholder" aria-hidden="true"></span>}
+              </span>
+              <span class="country-card__body">
+                <span class="country-card__types">{c.types.join(' · ')}</span>
+                <span class="country-card__name">{c.name}</span>
+                <span class="country-card__tagline">{c.tagline}</span>
+                <span class="country-card__count">{c.offerCount > 0 ? plural(c.offerCount, 'ofertă', 'oferte') : 'Fără oferte acum'}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="muted country-grid__note">Fotografiile sunt de pe Wikimedia Commons; autorii și licențele sunt pe pagina fiecărei destinații și pe pagina <a href="/credite-foto/">Credite foto</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+/**
+ * Panoul de administrare (0.3.0). Pagina e statică; aplicația React rulează numai în browser (client:only),
+ * după autentificare. Nu se indexează și nu apare în meniul public.
+ */
+import '@fontsource-variable/montserrat';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/admin.css';
+import '../../styles/contract.css';
+import { site } from '../../config/site.ts';
+import { AdminApp } from '../../components/admin/AdminApp.tsx';
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Panou VOYA | {site.stage} {site.version}</title>
+  </head>
+  <body class="adm-body">
+    <AdminApp client:only="react" />
+    <noscript><p class="adm-muted" style="padding:24px">Panoul are nevoie de JavaScript.</p></noscript>
+  </body>
+</html>
