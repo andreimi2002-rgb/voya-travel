@@ -129,6 +129,11 @@ La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. 
   - contractul cu turistul și formularul de informare standard (OG 2/2018), generate PDF din dosar;
   - încărcarea documentelor de la tour-operator (bilet, voucher, informații utile);
   - trimiterea lor clientului pe e-mail.
+  - **Deciziile proprietarului pentru 0.3.3 (16.12.2026):**
+    - contract: model provizoriu acum, după structura OG 2/2018, marcat vizibil „de verificat juridic”, înlocuit cu textul avocatului;
+    - documentele de la tour-operator: Supabase Storage, spațiu privat; clientul primește linkuri temporare;
+    - trimiterea: din e-mailul sau WhatsApp-ul agentului, cu mesaj gata scris; e-mailurile automate vin după domeniu (0.3.5–0.3.6);
+    - semnarea: acceptare online. Clientul deschide un link unic, citește contractul și formularul, confirmă; se salvează momentul, versiunea textului și o amprentă a documentului. Valabilitatea juridică se confirmă cu avocatul.
 - **0.3.4:** plăți și facturare: plata prin link (procesatorul se alege), factura prin API-ul unui program de facturare cu e-Factura, evidența încasărilor.
 - **0.3.5:** pagini legale (termeni, confidențialitate, cookies cu consimțământ, ANPC / SOL, datele firmei și licența), e-mailuri automate către client.
 - **0.3.6:** pregătirea producției: proiect Supabase de producție, SMTP propriu, CAPTCHA, backup automat, curățare după 12 luni, monitorizare, SEO de lansare. Publicarea rămâne numai cu aprobarea proprietarului.
