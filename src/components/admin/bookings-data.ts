@@ -106,3 +106,66 @@ export async function requestsForPhone(db: SupabaseClient, phone: string): Promi
   if (!phone) return [];
   return all<ClientRequest>(db.from('requests').select('*').eq('phone', phone).order('created_at', { ascending: false }));
 }
+
+// ─── Documente și contract (0.3.3) ─────────────────────────────────────────────────────────────────────────
+export type BookingDocument = { id: string; booking_id: string; kind: 'bilet' | 'voucher' | 'informatii' | 'contract-semnat' | 'altele'; title: string;
+  storage_path: string; file_name: string; size_bytes: number; content_type: string; created_at: string; created_by: string | null };
+export const documentKindLabels: Record<BookingDocument['kind'], string> = {
+  bilet: 'Bilet de avion / transport', voucher: 'Voucher cazare', informatii: 'Informații utile', 'contract-semnat': 'Contract semnat', altele: 'Alt document',
+};
+const BUCKET = 'dosare';
+
+export const loadDocuments = (db: SupabaseClient, bookingId: string) =>
+  all<BookingDocument>(db.from('booking_documents').select('*').eq('booking_id', bookingId).order('created_at'));
+
+export async function uploadDocument(db: SupabaseClient, bookingId: string, file: File, kind: BookingDocument['kind'], title: string, safeName: string): Promise<void> {
+  const path = `${bookingId}/${Date.now()}-${safeName}`;
+  const up = await db.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+  if (up.error) throw up.error;
+  const { error } = await db.from('booking_documents').insert({
+    booking_id: bookingId, kind, title: title.trim(), storage_path: path, file_name: file.name.slice(0, 200), size_bytes: file.size, content_type: file.type,
+  });
+  if (error) { await db.storage.from(BUCKET).remove([path]); throw error; }
+}
+
+export async function removeDocument(db: SupabaseClient, d: BookingDocument): Promise<void> {
+  const { error } = await db.from('booking_documents').delete().eq('id', d.id);
+  if (error) throw error;
+  await db.storage.from(BUCKET).remove([d.storage_path]);
+}
+
+/** Link temporar către un fișier privat (pentru deschidere în panou sau trimitere clientului). */
+export async function signedUrl(db: SupabaseClient, path: string, seconds: number): Promise<string> {
+  const { data, error } = await db.storage.from(BUCKET).createSignedUrl(path, seconds);
+  if (error || !data) throw error ?? new Error('Linkul nu a putut fi creat.');
+  return data.signedUrl;
+}
+
+export const loadContracts = (db: SupabaseClient, bookingId: string) =>
+  all<import('../../lib/contract.ts').ContractLinkRow>(db.from('booking_contracts').select('*').eq('booking_id', bookingId).order('created_at', { ascending: false }));
+
+export async function createContractLink(db: SupabaseClient, bookingId: string, snapshot: import('../../lib/contract.ts').ContractSnapshot): Promise<void> {
+  const { error } = await db.from('booking_contracts').insert({ booking_id: bookingId, template_version: snapshot.version, snapshot });
+  if (error) throw error;
+}
+
+export async function revokeContractLink(db: SupabaseClient, id: string): Promise<void> {
+  const { error } = await db.from('booking_contracts').update({ revoked_at: new Date().toISOString() }).eq('id', id);
+  if (error) throw error;
+}
+
+/** Detaliile pachetului din catalog (transport, cazare, masă, ce include), pentru contract. */
+export async function loadPackageInfo(db: SupabaseClient, packageId: string): Promise<import('../../lib/contract.ts').PackageInfo | null> {
+  if (!packageId) return null;
+  const { data } = await db.from('catalog_items').select('data').eq('entity', 'package').eq('id', packageId).maybeSingle();
+  if (!data) return null;
+  const p = data.data as import('../../catalog/model.ts').TravelPackage;
+  const { transportLabel, mealPlanLabel } = await import('../../catalog/view.ts');
+  let accommodation = p.accommodation ?? '';
+  if (p.hotelIds.length) {
+    const h = await db.from('catalog_items').select('data').eq('entity', 'hotel').in('id', p.hotelIds);
+    const names = (h.data ?? []).map(r => { const x = r.data as { name: string; stars?: number }; return `${x.name}${x.stars ? ` ${x.stars}*` : ''}`; });
+    if (names.length) accommodation = names.join(', ');
+  }
+  return { transport: transportLabel(p.transport), mealPlan: mealPlanLabel(p.mealPlan), accommodation, inclusions: p.inclusions, exclusions: p.exclusions, conditions: p.conditions ?? '' };
+}

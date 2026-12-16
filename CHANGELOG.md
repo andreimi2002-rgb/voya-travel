@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.3 — Documentele dosarului și contractul (16.12.2026, branch `feat/documents-033`, nepublicat)
+
+După deciziile proprietarului din 16.12.2026.
+- **Baza de date** (`supabase/migrations/0004_documente_contract.sql`):
+  - spațiul privat `dosare` în Supabase Storage (PDF, JPG, PNG, cel mult 10 MB); numai echipa citește, încarcă și șterge;
+  - `booking_documents`: biletul, voucherul, informațiile utile și contractul semnat ale fiecărui dosar;
+  - `booking_contracts`: linkurile de acceptare. Fiecare păstrează textul complet din momentul creării, amprenta SHA-256 calculată în baza de date, expirarea (14 zile, cel mult 60) și dovada acceptării (momentul, numele scris, IP-ul, browserul). Echipa poate doar anula un link; textul și acceptarea nu se pot modifica;
+  - funcțiile publice `contract_get` și `contract_accept`: singura cale prin care un vizitator fără cont ajunge la un contract, numai cu linkul unic, valabil și neanulat; acceptarea se face o singură dată și numai pentru textul cu amprenta afișată;
+  - istoricul dosarului înregistrează documentele și linkurile, fără textul contractului, linkul sau datele de acceptare.
+- **Panoul**, în fișa dosarului:
+  - „Contract și formular de informare”: lipsurile din dosar, previzualizare și tipărire (PDF din browser), crearea linkului, starea fiecărui link (în așteptare, acceptat, anulat, expirat), copierea și anularea;
+  - „Documente de călătorie”: încărcare, deschidere prin link temporar (2 minute), ștergere;
+  - „Trimite clientului”: mesaj gata scris, cu linkul de contract și linkuri de 7 zile la documente, deschis în e-mailul sau WhatsApp-ul agentului;
+  - dovada acceptării (moment, nume, IP, browser, amprentă) la fiecare contract acceptat.
+- **Pagina publică `/contract/`**: clientul citește contractul și formularul de informare standard (OG 2/2018), scrie numele, bifează și acceptă. Linkul stă după „#”, deci nu ajunge în jurnalele serverelor; pagina nu se indexează și nu trimite Referer.
+- **Contractul este un model provizoriu**, marcat vizibil „de verificat juridic”. Nu se folosește cu clienți reali până la textul avocatului. Datele firmei (denumire, CUI, licență, asigurare) rămân „[de completat]” până după înființare.
+- Teste noi (`tests/contract.test.mjs`): textul fixat, lipsurile, datele firmei neinventate, starea linkurilor, numele fișierelor, mesajul, regulile SQL. SQL-ul a fost verificat și pe un PostgreSQL local (PGlite), cu un spațiu de stocare simulat.
+- Nu intră încă: plata prin link și factura (0.3.4), e-mailurile automate (0.3.5–0.3.6).
+
 ## 0.3.2 — Dosarul de rezervare (16.12.2026, branch `feat/booking-032`, nepublicat)
 
 Echivalentul fluxului Eurosite → Q, în panoul `/admin/`, după deciziile proprietarului.

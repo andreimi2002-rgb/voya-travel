@@ -14,15 +14,17 @@ import {
 import type { AuditEntry, Candidate, ClientRequest, RequestStatus, Staff, StaffRole } from './data.ts';
 import { ImportView, OfferEditor, OfferList } from './CatalogAdmin.tsx';
 import { BookingDetail, BookingList, BookingNew, ClientDetail, ClientList, FollowUpView, RequestBookings } from './BookingsAdmin.tsx';
+import { ContractPrint } from './DocumentsAdmin.tsx';
 
 // ─── Rutare simplă după hash: #/cereri, #/cereri/<id>, #/oferte, #/oferte/<id|noua>, #/import, #/echipa, #/cont ──
 type Route = { view: 'cereri' } | { view: 'cerere'; id: string } | { view: 'oferte' } | { view: 'oferta'; id: string | null }
   | { view: 'import' } | { view: 'echipa' } | { view: 'cont' }
   | { view: 'de-urmarit' } | { view: 'dosare' } | { view: 'dosar-nou'; query: URLSearchParams } | { view: 'dosar'; id: string }
-  | { view: 'clienti' } | { view: 'client'; id: string };
+  | { view: 'clienti' } | { view: 'client'; id: string } | { view: 'contract'; id: string; linkId: string | null };
 function parseRoute(hash: string): Route {
   const [path, search = ''] = hash.replace(/^#/, '').split('?');
-  const [, a, b] = path.split('/');
+  const [, a, b, c, d] = path.split('/');
+  if (a === 'dosare' && b && c === 'contract') return { view: 'contract', id: b, linkId: d || null };
   if (a === 'de-urmarit') return { view: 'de-urmarit' };
   if (a === 'dosare' && b === 'nou') return { view: 'dosar-nou', query: new URLSearchParams(search) };
   if (a === 'dosare' && b) return { view: 'dosar', id: b };
@@ -172,7 +174,7 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
   useEffect(reloadStaff, [reloadStaff]);
   const isAdmin = me.role === 'admin';
   const tab = route.view === 'cerere' ? 'cereri' : route.view === 'oferta' || route.view === 'import' ? 'oferte'
-    : route.view === 'dosar' || route.view === 'dosar-nou' ? 'dosare' : route.view === 'client' ? 'clienti' : route.view;
+    : route.view === 'dosar' || route.view === 'dosar-nou' || route.view === 'contract' ? 'dosare' : route.view === 'client' ? 'clienti' : route.view;
 
   return (
     <div className="adm-shell">
@@ -199,6 +201,7 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
         {route.view === 'dosare' && <BookingList db={db} staff={staff} />}
         {route.view === 'dosar-nou' && <BookingNew key={route.query.toString()} db={db} me={me} query={route.query} />}
         {route.view === 'dosar' && <BookingDetail key={route.id} db={db} id={route.id} staff={staff} me={me} />}
+        {route.view === 'contract' && <ContractPrint key={route.id + (route.linkId ?? '')} db={db} bookingId={route.id} linkId={route.linkId} />}
         {route.view === 'clienti' && <ClientList db={db} />}
         {route.view === 'client' && <ClientDetail key={route.id} db={db} id={route.id} me={me} />}
         {route.view === 'oferte' && <OfferList db={db} me={me} />}

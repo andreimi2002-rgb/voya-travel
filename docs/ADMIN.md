@@ -99,6 +99,31 @@ Fișa clientului arată datele lui, dosarele și cererile de pe site trimise de 
 - Dosarele (contract, plăți) se păstrează cât cere legislația contabilă. Perioada exactă o confirmă contabilul.
 - Turiștii care nu sunt titulari pot fi anonimizați mai devreme, de un administrator, în SQL Editor. De exemplu, `select public.anonymize_travelers(date '2026-01-01');` anonimizează turiștii din dosarele încheiate înainte de acea dată. Regula se automatizează la 0.3.6.
 
+## Documentele și contractul (0.3.3)
+
+### Pornire (o singură dată)
+
+SQL Editor → New query → lipește tot conținutul `supabase/migrations/0004_documente_contract.sql` → „Run” („Success. No rows returned”). În Storage apare spațiul `dosare`, marcat privat. Nu îl face public.
+
+### Contractul
+
+- În fișa dosarului, „Contract și formular de informare” arată ce lipsește din dosar (adresa titularului, datele nașterii, datele firmei etc.).
+- „Previzualizează / tipărește” arată contractul cu datele curente. Pentru PDF, la tipărire alegi „Salvează ca PDF”.
+- „Creează link de acceptare” fixează textul din acel moment. Clientul vede exact acest text, chiar dacă dosarul se modifică după aceea. Dacă schimbi ceva important, anulează linkul vechi și creează altul.
+- Clientul deschide linkul, citește, scrie numele, bifează și apasă „Accept contractul”. Se salvează momentul, numele, adresa IP, browserul și amprenta textului (SHA-256). Linkul expiră după 14 zile.
+- **Modelul este provizoriu, de verificat juridic.** Nu se folosește cu clienți reali până la textul avocatului. Datele firmei se completează în `src/config/site.ts` (`agency`) după înființare. Avocatul confirmă și valabilitatea acceptării online.
+
+### Documentele de călătorie
+
+- Se încarcă din fișa dosarului (PDF, JPG, PNG, cel mult 10 MB) și stau în spațiul privat `dosare`.
+- „Deschide” creează un link valabil 2 minute, numai pentru tine.
+
+### Trimiterea către client
+
+- „Trimite clientului” → bifezi linkul de contract și documentele → „Pregătește mesajul”. Linkurile documentelor sunt valabile 7 zile.
+- Mesajul se deschide în e-mailul sau WhatsApp-ul tău, sau îl copiezi. Panoul nu trimite nimic singur.
+- După trimitere, schimbă statusul dosarului în „Documente trimise”.
+
 ## Membri noi în echipă
 
 1. Supabase → Authentication → Users → Add user → Create new user: e-mailul colegului, o parolă temporară, „Auto Confirm User” bifat.
@@ -142,7 +167,7 @@ Regulile sunt în baza de date (Row Level Security), nu doar în interfață. Ch
 ## Backup
 
 Planul gratuit nu are backup descărcabil. Până la lansare:
-- **Săptămânal:** Supabase → Table Editor → `requests`, `staff`, `clients`, `bookings`, `booking_travelers`, `booking_payments`, `booking_extras` și `catalog_items` → „Export to CSV”. Fișierele se salvează în afara proiectului, într-un loc protejat, pentru că conțin date personale.
+- **Săptămânal:** Supabase → Table Editor → `requests`, `staff`, `clients`, `bookings`, `booking_travelers`, `booking_payments`, `booking_extras`, `booking_documents`, `booking_contracts` și `catalog_items` → „Export to CSV”. Din Storage → `dosare`, descarci fișierele dosarelor active. Fișierele se salvează în afara proiectului, într-un loc protejat, pentru că conțin date personale.
 - La lansare: planul Pro (backup zilnic automat, în jur de 25 $ pe lună) sau un export programat. Decizia aparține proprietarului.
 
 ## Limitele planului gratuit

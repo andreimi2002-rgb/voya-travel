@@ -155,3 +155,8 @@
   .adm-top nav { flex-basis: 100%; order: 3; }
   .adm-top nav a { padding: 6px 9px; font-size: 0.86rem; }
 }
+
+/* Documente și contract (0.3.3) */
+.adm-provisional { margin: 0 0 10px; padding: 7px 10px; border: 1px dashed #b91c1c; border-radius: 8px; color: #991b1b; font-size: 0.85rem; font-weight: 600; }
+.adm-card .adm-check + .adm-check { margin-top: 4px; }
+.adm-card input[type="file"] { padding: 6px; max-width: 100%; min-width: 0; }

@@ -125,7 +125,7 @@ La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. 
     - la tour-operator: codul rezervării, termenul opțiunii (cu avertizare), plățile către TO (net), servicii extra (asigurări, transferuri, vize);
     - acces: toată echipa, cu responsabil pe dosar și istoric complet;
     - păstrare: cât cere legislația contabilă (perioada se confirmă cu contabilul); turiștii care nu sunt titulari pot fi anonimizați mai devreme.
-- **0.3.3:** documentele, adică:
+- **0.3.3 (realizat, branch `feat/documents-033`):** documentele, adică:
   - contractul cu turistul și formularul de informare standard (OG 2/2018), generate PDF din dosar;
   - încărcarea documentelor de la tour-operator (bilet, voucher, informații utile);
   - trimiterea lor clientului pe e-mail.

@@ -1,0 +1,26 @@
+---
+/**
+ * Acceptarea online a contractului (0.3.3). Pagina e accesibilă numai cu linkul unic din dosar (#t=…).
+ * Nu se indexează și nu trimite adresa paginii mai departe (referrer).
+ */
+import '@fontsource-variable/montserrat';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import '../../styles/contract.css';
+import { ContractAccept } from '../../components/contract/ContractAccept.tsx';
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Contract | VOYA Travel</title>
+  </head>
+  <body class="ctr-page">
+    <ContractAccept client:only="react" />
+    <noscript><p class="ctr-msg">Pagina are nevoie de JavaScript.</p></noscript>
+  </body>
+</html>

@@ -5,7 +5,7 @@
 export const site = {
   name: 'VOYA Travel',
   slogan: 'Vezi lumea. Altfel.',
-  version: '0.3.2',
+  version: '0.3.3',
   stage: 'Preview privat',
   locale: 'ro-RO',
   currency: 'RON',
@@ -33,4 +33,15 @@ export const contact: { whatsapp: string | null; phone: string | null; email: st
   whatsapp: null,
   phone: null,
   email: null,
+};
+
+/**
+ * Datele firmei pentru contracte și documente (0.3.3). Rămân `null` până la înființarea firmei și confirmarea
+ * proprietarului — nu se inventează. În contract, câmpurile lipsă apar ca „[de completat]”.
+ */
+export const agency: {
+  legalName: string | null; cui: string | null; regCom: string | null; address: string | null;
+  license: string | null; insurer: string | null; insurancePolicy: string | null; phone: string | null; email: string | null;
+} = {
+  legalName: null, cui: null, regCom: null, address: null, license: null, insurer: null, insurancePolicy: null, phone: null, email: null,
 };

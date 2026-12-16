@@ -24,6 +24,7 @@ import {
   loadClients, removeExtra, removePayment, requestsForPhone, saveTravelers, updateBooking, updateClient,
 } from './bookings-data.ts';
 import type { BookingBundle, BookingPatch } from './bookings-data.ts';
+import { BookingPaperwork } from './DocumentsAdmin.tsx';
 
 type Msg = { kind: 'err' | 'ok'; text: string } | null;
 const Feedback = ({ msg }: { msg: Msg }) => (msg ? <p className={msg.kind === 'err' ? 'adm-error' : 'adm-ok'} role="alert">{msg.text}</p> : null);
@@ -480,6 +481,7 @@ export function BookingDetail({ db, id, staff, me }: { db: SupabaseClient; id: s
       <EditCard db={db} b={b} staff={staff} onSaved={load} />
       <PaymentsCard db={db} b={b} payments={payments} m={m} onSaved={load} />
       <ExtrasCard db={db} b={b} extras={extras} onSaved={load} />
+      <BookingPaperwork db={db} parts={bundle} onChanged={load} />
 
       <div className="adm-card">
         <h2>Istoric</h2>
@@ -738,7 +740,9 @@ const fieldNames: Record<string, string> = {
   first_name: 'Prenume', last_name: 'Nume', birth_date: 'Data nașterii', position: 'Ordinea', is_holder: 'Titular',
   kind: 'Tip', description: 'Descriere', supplier: 'Furnizor', price: 'Preț', supplier_id: 'Cod furnizor',
 };
-const partNames: Record<string, string> = { booking_travelers: 'turist', booking_extras: 'serviciu extra', booking_payments: 'plată' };
+const partNames: Record<string, string> = {
+  booking_travelers: 'turist', booking_extras: 'serviciu extra', booking_payments: 'plată', booking_documents: 'document', booking_contracts: 'link de contract',
+};
 
 function BookingHistory({ rows, names, currency }: { rows: AuditEntry[]; names: Map<string, string>; currency: Booking['currency'] }) {
   if (!rows.length) return <p className="adm-muted">Nicio modificare înregistrată.</p>;
@@ -752,6 +756,12 @@ function BookingHistory({ rows, names, currency }: { rows: AuditEntry[]; names: 
   const describe = (h: AuditEntry): ReactNode => {
     const c = h.changes as Record<string, unknown>;
     const part = typeof c.parte === 'string' ? partNames[c.parte] ?? c.parte : null;
+    if (c.parte === 'booking_contracts' && h.action === 'UPDATE') {
+      if (c.accepted_at) return 'contractul a fost acceptat online de client';
+      if (c.revoked_at) return 'a anulat linkul de contract';
+    }
+    if (c.parte === 'booking_contracts' && h.action === 'INSERT') return 'a creat un link de acceptare a contractului';
+    if (c.parte === 'booking_documents' && h.action === 'INSERT') return `a încărcat un document (${String(c.file_name ?? c.kind ?? '')})`;
     if (h.action === 'INSERT') {
       if (!part) return `a deschis dosarul ${String(c.number ?? '')}`;
       if (c.parte === 'booking_payments') return `a înregistrat ${c.direction === 'client' ? 'o încasare' : 'o plată către TO'} de ${money(Number(c.amount), currency)}`;
@@ -774,7 +784,7 @@ function BookingHistory({ rows, names, currency }: { rows: AuditEntry[]; names: 
   };
   return (
     <ol className="adm-history">
-      {rows.map(h => <li key={h.id}><strong>{formatWhen(h.at)}</strong> · {h.actor ? names.get(h.actor) ?? 'membru al echipei' : 'sistem'} · {describe(h)}</li>)}
+      {rows.map(h => <li key={h.id}><strong>{formatWhen(h.at)}</strong> · {h.actor ? names.get(h.actor) ?? 'membru al echipei' : (h.changes as Record<string, unknown>).parte === 'booking_contracts' ? 'client (online)' : 'sistem'} · {describe(h)}</li>)}
     </ol>
   );
 }
