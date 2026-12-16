@@ -21,7 +21,7 @@ Pagina `/destinatii/[țară]/` se generează static din:
    - textele, cu sursele în `sources`;
    - codul ISO `ADM0_A3` din Natural Earth (de exemplu `GRC`);
    - limitele hărții `[vest, sud, est, nord]`, în grade.
-2. Adaugă unul sau două puncte de referință pentru vreme în `src/data/countries/climate-stations.ts`. `sea` este un punct pe mare din apropiere și lipsește la destinațiile fără mare.
+2. Adaugă un punct de referință pentru vreme (unul pe țară, decizia proprietarului din 16.12.2026) în `src/data/countries/climate-stations.ts`. `sea` este un punct pe mare din apropiere și lipsește la destinațiile fără mare.
 3. Calculează vremea:
    ```powershell
    node --experimental-strip-types scripts/content/fetch-climate.ts

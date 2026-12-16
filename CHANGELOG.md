@@ -19,6 +19,11 @@
   - Mamaia: Hotel Sulina Internațional, 02.01.2027, în locul ofertei expirate de la Hotel Splendid;
   - Sinaia: Pensiunea Argeșu, 01.03.2027 (2 nopți), în locul ofertei de la Hotel Sinaia, care expira pe 20.12.2026.
   - Fișele celor două hoteluri noi au data proprie de verificare.
+- **Sigla și sloganul noi** (primite de la proprietar pe 16.12.2026):
+  - simbolul „V” din două panglici teal, cu pin de hartă, și „voya travel” mai mare, redesenate vectorial;
+  - sloganul „Vezi lumea. Altfel.” înlocuiește „Lumea te așteaptă.”: în sigla din subsol, în titlul paginii principale, în titlul ferestrei și pe pagina 404;
+  - fișierele din `public/brand/`, faviconul și iconițele au fost refăcute (`voya-simbol-dark.svg` a fost scos, au apărut variantele cu slogan). Detalii în `docs/BRAND.md`.
+- **Vremea pe luni: o singură stație pe țară.** A doua stație (Atena, Istanbul, sudul insulei Tenerife, Sinaia) a fost scoasă complet, cu tot cu datele ei.
 
 ## 0.2.4 — Pagini de hotel (15.12.2026, branch `feat/hotels-024`, nepublicat)
 

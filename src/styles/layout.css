@@ -17,14 +17,12 @@
   text-transform: uppercase;
 }
 
-/* Logo — sigla oficială (SVG inline, culori din tokens) */
+/* Logo — sigla oficială v2 (SVG inline; simbolul are gradienți ficși, textul ia culorile din tokens) */
 .logo {
-  --logo-disc: var(--brand-teal);
-  --logo-ink: #fff;
-  --logo-pin: var(--brand-orange);
-  --logo-pin-dot: #fff;
-  --logo-word: var(--brand-navy);
-  --logo-travel: var(--brand-teal);
+  --logo-word: #071d35;
+  --logo-travel: #14a7ac;
+  --logo-tag: #071d35;
+  --logo-tag-accent: #f77d19;
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -32,21 +30,17 @@
   line-height: 0;
 }
 .logo--light {
-  --logo-disc: var(--brand-teal-bright);
-  --logo-ink: var(--brand-navy);
-  --logo-pin-dot: var(--brand-navy);
   --logo-word: #fff;
   --logo-travel: var(--brand-aqua);
+  --logo-tag: #e2e8f0;
 }
-.logo__svg { display: block; height: 44px; width: auto; aspect-ratio: 410.25 / 100; }
-.logo__disc { fill: var(--logo-disc); }
-.logo__ink { fill: var(--logo-ink); }
-.logo__ink-stroke { stroke: var(--logo-ink); }
-.logo__pin { fill: var(--logo-pin); }
-.logo__pin-dot { fill: var(--logo-pin-dot); }
+.logo__svg { display: block; height: 46px; width: auto; aspect-ratio: 405.22 / 100; }
+.logo--slogan .logo__svg { aspect-ratio: 405.22 / 126.3; }
 .logo__word { fill: var(--logo-word); }
 .logo__travel { fill: var(--logo-travel); }
-.site-footer .logo__svg { height: 48px; }
+.logo__tag { fill: var(--logo-tag); }
+.logo__tag-accent { fill: var(--logo-tag-accent); }
+.site-footer .logo__svg { height: 64px; }
 @media (max-width: 640px) { .logo__svg { height: 38px; } }
 
 /* Header */
@@ -168,12 +162,6 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.12);
 }
 .site-footer__brand p { max-width: 340px; margin-top: 14px; }
-.site-footer__slogan {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: 1.2rem;
-  color: var(--c-paper);
-}
 .site-footer h2 {
   font-family: var(--f-body);
   font-size: 0.75rem;

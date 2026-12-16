@@ -21,7 +21,7 @@ test('fiecare țară din catalog are o pagină de destinație, cu hartă și dat
   for (const c of countries) {
     assert.match(c.slug, /^[a-z-]+$/);
     assert.ok(maps.maps[c.slug]?.land, `${c.slug} fără hartă`);
-    assert.ok(c.climate.length >= 1);
+    assert.equal(c.climate.length, 1, `${c.slug}: un singur punct de vreme`);
     for (const id of c.climate) {
       const s = climateStations.find(x => x.id === id);
       assert.equal(s?.country, c.slug, `${id} aparține altei țări`);
@@ -59,7 +59,7 @@ test('pagina unei țări: obiective numerotate pe hartă, calendar, vreme și of
   assert.ok(page.highlights.every(h => h.x >= 0 && h.x <= width && h.y >= 0 && h.y <= height));
   assert.equal(page.bestTime.calendar.length, 12);
   assert.equal(page.bestTime.calendar[5].level, 'best'); // iunie
-  assert.equal(page.climate.length, 2);
+  assert.equal(page.climate.length, 1);
   assert.ok(page.packages.length >= 4, 'Grecia are mai multe oferte în catalog');
   assert.ok(page.packages.every(p => !p.expired));
   assert.equal(page.offerCount, page.packages.length);

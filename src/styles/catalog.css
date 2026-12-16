@@ -441,7 +441,7 @@ details[open] > .search-form__toggle::after { transform: rotate(-135deg); }
 .season-advice .eyebrow { margin: 0; }
 .country-best__crowds { margin: 28px 0 0; max-width: 70ch; }
 
-.country-climate { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px; margin-top: 24px; }
+.country-climate { display: grid; gap: 32px; margin-top: 24px; max-width: 760px; }
 .country-climate__intro { max-width: 70ch; }
 .country-climate__source { font-size: 0.82rem; margin-top: 24px; max-width: 90ch; }
 .climate { margin: 0; background: #fff; border-radius: var(--radius-m); padding: 20px 20px 16px; box-shadow: var(--shadow-card); }

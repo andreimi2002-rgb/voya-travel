@@ -25,7 +25,7 @@ export type Country = {
   description: string[];
   types: HolidayType[];
   highlights: Highlight[];
-  /** Id-uri din climate-stations.ts, în ordinea afișării. */
+  /** Id-ul punctului de vreme din climate-stations.ts (unul pe țară; decizia proprietarului, 16.12.2026). */
   climate: string[];
   bestTime: {
     summary: string;
@@ -57,7 +57,7 @@ export const countries: readonly Country[] = [
       { name: 'Lindos, Rodos', text: 'Sat alb sub o acropolă antică, deasupra golfului; orașul medieval Rodos este patrimoniu UNESCO.', lat: 36.0917, lon: 28.0883 },
       { name: 'Corfu', text: 'Orașul vechi cu influențe venețiene, patrimoniu UNESCO, și golfuri verzi precum Paleokastritsa.', lat: 39.6243, lon: 19.9217 },
     ],
-    climate: ['creta', 'atena'],
+    climate: ['creta'],
     bestTime: {
       summary: 'Pentru plajă, iunie și septembrie: marea e caldă, iar căldura și aglomerația sunt mai mici decât în iulie–august. Pentru circuite, aprilie–mai și octombrie.',
       best: [6, 9], good: [5, 7, 8, 10],
@@ -86,7 +86,7 @@ export const countries: readonly Country[] = [
       { name: 'Antalya', text: 'Centrul vechi Kaleiçi, cu portul roman și Poarta lui Hadrian; stațiunile Belek, Side și Kemer sunt aproape.', lat: 36.8841, lon: 30.7056 },
       { name: 'Bodrum', text: 'Castelul Sfântul Petru, cu Muzeul de Arheologie Subacvatică, și golfurile peninsulei.', lat: 37.0344, lon: 27.4305 },
     ],
-    climate: ['antalya', 'istanbul'],
+    climate: ['antalya'],
     bestTime: {
       summary: 'Pe Riviera Turcească, din mai până în octombrie; iunie și septembrie îmbină marea caldă cu o căldură mai suportabilă. Istanbulul și Capadocia se vizitează cel mai bine primăvara și toamna.',
       best: [6, 9, 10], good: [5, 7, 8],
@@ -144,7 +144,7 @@ export const countries: readonly Country[] = [
       { name: 'Mallorca', text: 'Catedrala din Palma, munții Tramuntana și golfuri mici (cala) cu apă turcoaz.', lat: 39.5696, lon: 2.6502 },
       { name: 'Teide, Tenerife', text: 'Parcul național cu cel mai înalt vârf al Spaniei (3.715 m), accesibil parțial cu telecabina.', lat: 28.2724, lon: -16.6425 },
     ],
-    climate: ['mallorca', 'tenerife'],
+    climate: ['mallorca'],
     bestTime: {
       summary: 'Pentru Mallorca, iunie și septembrie; pentru Tenerife, oricând, inclusiv iarna. Andaluzia și orașele mari se vizitează cel mai bine primăvara și toamna.',
       best: [5, 6, 9, 10], good: [4, 7, 8, 11],
@@ -402,7 +402,7 @@ export const countries: readonly Country[] = [
       { name: 'Mamaia', text: 'Stațiune între Marea Neagră și lacul Siutghiol, lângă Constanța.', lat: 44.247, lon: 28.62 },
       { name: 'Băile Felix', text: 'Stațiune balneară cu ape termale, lângă Oradea.', lat: 46.9989, lon: 21.985 },
     ],
-    climate: ['mamaia', 'sinaia'],
+    climate: ['mamaia'],
     bestTime: {
       summary: 'Pentru litoral, iulie și august (iunie și septembrie sunt mai liniștite). Pentru munte, ianuarie–februarie pentru schi și iunie–septembrie pentru drumeții.',
       best: [7, 8], good: [1, 2, 6, 9],

@@ -99,7 +99,6 @@ main:focus { outline: none; }
 }
 .eyebrow--light { color: #fdba74; }
 
-.accent-dot { color: var(--c-terracotta); }
 
 /* Butoane */
 .button {
