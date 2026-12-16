@@ -13,12 +13,22 @@ import {
 } from './data.ts';
 import type { AuditEntry, Candidate, ClientRequest, RequestStatus, Staff, StaffRole } from './data.ts';
 import { ImportView, OfferEditor, OfferList } from './CatalogAdmin.tsx';
+import { BookingDetail, BookingList, BookingNew, ClientDetail, ClientList, FollowUpView, RequestBookings } from './BookingsAdmin.tsx';
 
 // ─── Rutare simplă după hash: #/cereri, #/cereri/<id>, #/oferte, #/oferte/<id|noua>, #/import, #/echipa, #/cont ──
 type Route = { view: 'cereri' } | { view: 'cerere'; id: string } | { view: 'oferte' } | { view: 'oferta'; id: string | null }
-  | { view: 'import' } | { view: 'echipa' } | { view: 'cont' };
+  | { view: 'import' } | { view: 'echipa' } | { view: 'cont' }
+  | { view: 'de-urmarit' } | { view: 'dosare' } | { view: 'dosar-nou'; query: URLSearchParams } | { view: 'dosar'; id: string }
+  | { view: 'clienti' } | { view: 'client'; id: string };
 function parseRoute(hash: string): Route {
-  const [, a, b] = hash.replace(/^#/, '').split('/');
+  const [path, search = ''] = hash.replace(/^#/, '').split('?');
+  const [, a, b] = path.split('/');
+  if (a === 'de-urmarit') return { view: 'de-urmarit' };
+  if (a === 'dosare' && b === 'nou') return { view: 'dosar-nou', query: new URLSearchParams(search) };
+  if (a === 'dosare' && b) return { view: 'dosar', id: b };
+  if (a === 'dosare') return { view: 'dosare' };
+  if (a === 'clienti' && b) return { view: 'client', id: b };
+  if (a === 'clienti') return { view: 'clienti' };
   if (a === 'cereri' && b) return { view: 'cerere', id: b };
   if (a === 'oferte' && b) return { view: 'oferta', id: b === 'noua' ? null : decodeURIComponent(b) };
   if (a === 'oferte') return { view: 'oferte' };
@@ -161,14 +171,18 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
   const reloadStaff = useCallback(() => { loadStaff(db).then(setStaff).catch(() => setStaff([])); }, [db]);
   useEffect(reloadStaff, [reloadStaff]);
   const isAdmin = me.role === 'admin';
-  const tab = route.view === 'cerere' ? 'cereri' : route.view === 'oferta' || route.view === 'import' ? 'oferte' : route.view;
+  const tab = route.view === 'cerere' ? 'cereri' : route.view === 'oferta' || route.view === 'import' ? 'oferte'
+    : route.view === 'dosar' || route.view === 'dosar-nou' ? 'dosare' : route.view === 'client' ? 'clienti' : route.view;
 
   return (
     <div className="adm-shell">
       <header className="adm-top">
         <a className="adm-brand" href="#/cereri">VOYA <span>admin</span></a>
         <nav aria-label="Secțiuni">
+          <a href="#/de-urmarit" aria-current={tab === 'de-urmarit' ? 'page' : undefined}>De urmărit</a>
           <a href="#/cereri" aria-current={tab === 'cereri' ? 'page' : undefined}>Cereri</a>
+          <a href="#/dosare" aria-current={tab === 'dosare' ? 'page' : undefined}>Dosare</a>
+          <a href="#/clienti" aria-current={tab === 'clienti' ? 'page' : undefined}>Clienți</a>
           <a href="#/oferte" aria-current={tab === 'oferte' ? 'page' : undefined}>Oferte</a>
           {isAdmin && <a href="#/echipa" aria-current={tab === 'echipa' ? 'page' : undefined}>Echipa</a>}
           <a href="#/cont" aria-current={tab === 'cont' ? 'page' : undefined}>Contul meu</a>
@@ -181,6 +195,12 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
       <main className="adm-main">
         {route.view === 'cereri' && <RequestList db={db} staff={staff} />}
         {route.view === 'cerere' && <RequestDetail db={db} id={route.id} staff={staff} me={me} />}
+        {route.view === 'de-urmarit' && <FollowUpView db={db} staff={staff} />}
+        {route.view === 'dosare' && <BookingList db={db} staff={staff} />}
+        {route.view === 'dosar-nou' && <BookingNew key={route.query.toString()} db={db} me={me} query={route.query} />}
+        {route.view === 'dosar' && <BookingDetail key={route.id} db={db} id={route.id} staff={staff} me={me} />}
+        {route.view === 'clienti' && <ClientList db={db} />}
+        {route.view === 'client' && <ClientDetail key={route.id} db={db} id={route.id} me={me} />}
         {route.view === 'oferte' && <OfferList db={db} me={me} />}
         {route.view === 'oferta' && <OfferEditor key={route.id ?? 'noua'} db={db} id={route.id} />}
         {route.view === 'import' && <ImportView db={db} />}
@@ -339,6 +359,7 @@ function RequestDetail({ db, id, staff, me }: { db: SupabaseClient; id: string; 
         </form>
       </div>
 
+      <RequestBookings db={db} requestId={id} />
       <div className="adm-card">
         <h2>Istoric</h2>
         <History rows={historyRows} names={names} />

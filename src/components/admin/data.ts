@@ -37,6 +37,8 @@ export function friendlyError(e: unknown): string {
   if (/Password should be|weak/i.test(msg)) return 'Parola e prea slabă: folosește cel puțin 10 caractere, cu litere și cifre.';
   if (/Failed to fetch|NetworkError/i.test(msg)) return 'Nu există conexiune la baza de date. Verifică internetul și încearcă din nou.';
   if (/permission denied|row-level security/i.test(msg)) return 'Nu ai drepturi pentru această acțiune.';
+  if (/violates foreign key constraint .*bookings_client_id/i.test(msg)) return 'Clientul are dosare: șterge mai întâi dosarele lui.';
+  if (/violates check constraint/i.test(msg)) return 'Unele câmpuri nu respectă regulile (lungime, format sau valori permise). Verifică datele.';
   return 'A apărut o eroare: ' + msg;
 }
 

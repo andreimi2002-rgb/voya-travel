@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.2 — Dosarul de rezervare (16.12.2026, branch `feat/booking-032`, nepublicat)
+
+Echivalentul fluxului Eurosite → Q, în panoul `/admin/`, după deciziile proprietarului.
+- **Baza de date** (`supabase/migrations/0003_dosare.sql`):
+  - tabelele `clients` (titulari), `bookings` (dosare), `booking_travelers` (turiști), `booking_extras` (servicii extra) și `booking_payments` (încasări de la clienți, plăți către tour-operatori);
+  - fără CNP și fără date de pașaport;
+  - numerotare automată VOYA-AAAA-NNNN;
+  - RLS: numai echipa; numai administratorii șterg dosare și clienți; plățile nu se modifică, se anulează;
+  - istoric complet la dosar, fără copierea datelor personale;
+  - funcția `anonymize_travelers` pentru turiștii care nu sunt titulari.
+- **Panoul:**
+  - „De urmărit”: opțiuni care expiră, avansuri și resturi de încasat, plăți către tour-operatori, plecări fără documente;
+  - „Dosare”: listă cu filtre pe status și căutare după număr, client, telefon sau cod TO;
+  - „Dosar nou”, din cerere (cererea trece „în lucru”), din ofertă (preț și date preluate) sau gol, cu clientul existent sau nou;
+  - fișa dosarului: status cu etape, bani (total client, rest de încasat, comision, datorat tour-operatorului), turiști cu vârsta la plecare, plăți, servicii extra, detalii editabile, istoric;
+  - „Clienți”: fișa clientului cu dosarele și cererile lui.
+- Teste noi (`tests/bookings.test.mjs`): sume, avertizări, preluarea din ofertă, clienți, regulile SQL și coloanele permise. SQL-ul a fost verificat și pe un PostgreSQL local (PGlite).
+- Nu intră încă: contractul și documentele PDF (0.3.3), plata prin link și factura (0.3.4).
+
 ## 0.3.1 — Ofertele în baza de date și în panou (16.12.2026, branch `feat/offers-031`, nepublicat)
 
 - **Catalogul în Supabase** (`supabase/migrations/0002_catalog_oferte.sql`):

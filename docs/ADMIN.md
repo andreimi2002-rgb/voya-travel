@@ -1,11 +1,11 @@
-# Panoul de administrare și baza de date (0.3.0–0.3.1)
+# Panoul de administrare și baza de date (0.3.0–0.3.2)
 
 ## Cum se leagă piesele
 
 | Piesă | Ce face | Unde |
 |---|---|---|
 | **Supabase** (planul gratuit, regiunea Frankfurt) | Baza de date (PostgreSQL), conturile echipei, regulile de acces | supabase.com, proiectul `voya-dev` |
-| **Panoul VOYA** `/admin/` | Locul unde lucrează echipa: cereri, oferte, import, echipă, contul meu | pe site, după login |
+| **Panoul VOYA** `/admin/` | Locul unde lucrează echipa: de urmărit, cereri, dosare, clienți, oferte, import, echipă, contul meu | pe site, după login |
 | **Site-ul public** | Fereastra „Contact” salvează cererile în Supabase; la build citește ofertele publicate | Netlify (preview) |
 
 Supabase este „depozitul”, iar panoul `/admin/` este „biroul”. Echipa lucrează zilnic numai în `/admin/`. Supabase se deschide doar pentru setări, conturi noi și verificări tehnice.
@@ -53,6 +53,52 @@ Tabelul `app_settings` are cheia `environment` = `development`. Proiectul Supaba
 
 Importul de acum se face din panou, cu fișiere. Importurile programate (de exemplu în fiecare noapte, direct din API-ul sau XML-ul tour-operatorului) au nevoie de un server: o funcție Supabase programată. Se scriu după contract, pe documentația fiecărui furnizor, și folosesc aceleași funcții de import din baza de date.
 
+## Dosarele de rezervare (0.3.2)
+
+### Pornire (o singură dată)
+
+SQL Editor → New query → lipește tot conținutul `supabase/migrations/0003_dosare.sql` → „Run” („Success. No rows returned”). Apoi reîncarcă `/admin/`: apar „De urmărit”, „Dosare” și „Clienți”.
+
+### Fluxul (echivalentul Eurosite → Q)
+
+1. **Dosar nou**, pornit din trei locuri:
+   - dintr-o **cerere**: în fișa cererii, „Creează dosar din această cerere” (cererea trece automat „în lucru”);
+   - dintr-o **ofertă**: Oferte → pachetul → „Dosar” la plecarea dorită, sau alegi pachetul și data în formularul de dosar;
+   - **gol**: Dosare → „Dosar nou”, completat manual.
+2. **Clientul (titularul)**: îl cauți după nume, telefon sau e-mail; dacă e nou, îl adaugi (nume, prenume, telefon sau e-mail, data nașterii, adresa pentru contract). Titularul devine primul turist.
+3. **Rezervarea la tour-operator** o faci în portalul lui, ca până acum. În dosar notezi codul rezervării și până când e ținută opțiunea.
+4. **Turiștii**: nume, prenume, data nașterii; panoul arată vârsta la plecare. Datele de pașaport sau de buletin **nu** se păstrează în panou.
+5. **Bani**: prețul tour-operatorului (total dosar), comisionul VOYA (procent sau sumă), avansul cerut și termenele (avans, rest, plata către tour-operator), după condițiile tour-operatorului. Panoul calculează totalul clientului, restul de încasat și ce datorezi tour-operatorului.
+6. **Plăți**: înregistrezi fiecare încasare de la client și fiecare plată către tour-operator. O plată greșită se anulează (rămâne în istoric) și se înregistrează din nou.
+7. **Servicii extra**: asigurări, transferuri, vize, excursii, cu prețul lor.
+8. **Statusul**: ofertat → opțiune la TO → confirmat → avans plătit → plătit integral → documente trimise → încheiat (sau anulat, cu motiv).
+
+Numărul dosarului (VOYA-2027-0001) se dă automat, câte o serie pe an. Tot ce se schimbă apare în „Istoric”, fără să copieze datele personale.
+
+### De urmărit
+
+Pagina de start pentru lucru zilnic. Arată:
+- opțiunile care expiră în 2 zile;
+- avansurile și resturile clienților cu scadența în 7 zile;
+- plățile către tour-operatori cu scadența în 7 zile;
+- plecările din următoarele 14 zile fără documente trimise.
+
+Ce e depășit apare cu roșu.
+
+### Clienți
+
+Fișa clientului arată datele lui, dosarele și cererile de pe site trimise de pe același telefon. De acolo deschizi direct un dosar nou pentru el.
+
+### Acces și ștergere
+
+- Toată echipa vede și lucrează toate dosarele. Fiecare dosar are un responsabil.
+- Numai administratorii șterg dosare sau clienți. Un client cu dosare nu se poate șterge. Pentru o rezervare renunțată, folosește statusul „Anulat”, nu ștergerea.
+
+### Păstrarea datelor
+
+- Dosarele (contract, plăți) se păstrează cât cere legislația contabilă. Perioada exactă o confirmă contabilul.
+- Turiștii care nu sunt titulari pot fi anonimizați mai devreme, de un administrator, în SQL Editor. De exemplu, `select public.anonymize_travelers(date '2026-01-01');` anonimizează turiștii din dosarele încheiate înainte de acea dată. Regula se automatizează la 0.3.6.
+
 ## Membri noi în echipă
 
 1. Supabase → Authentication → Users → Add user → Create new user: e-mailul colegului, o parolă temporară, „Auto Confirm User” bifat.
@@ -96,7 +142,7 @@ Regulile sunt în baza de date (Row Level Security), nu doar în interfață. Ch
 ## Backup
 
 Planul gratuit nu are backup descărcabil. Până la lansare:
-- **Săptămânal:** Supabase → Table Editor → `requests`, `staff` și `catalog_items` → „Export to CSV”. Fișierele se salvează în afara proiectului, într-un loc protejat, pentru că conțin date personale.
+- **Săptămânal:** Supabase → Table Editor → `requests`, `staff`, `clients`, `bookings`, `booking_travelers`, `booking_payments`, `booking_extras` și `catalog_items` → „Export to CSV”. Fișierele se salvează în afara proiectului, într-un loc protejat, pentru că conțin date personale.
 - La lansare: planul Pro (backup zilnic automat, în jur de 25 $ pe lună) sau un export programat. Decizia aparține proprietarului.
 
 ## Limitele planului gratuit

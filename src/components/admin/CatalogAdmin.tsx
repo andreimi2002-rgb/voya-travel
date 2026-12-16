@@ -213,7 +213,7 @@ function ImportedPackage({ rows, row }: { rows: AdminRow[]; row: AdminRow }) {
         <h2>Plecări ({offers.length})</h2>
         <div className="adm-table-wrap">
           <table className="adm-table">
-            <thead><tr><th>Plecare</th><th>Din</th><th>Preț</th><th>Disponibilitate</th><th>Verificat</th><th>Status</th></tr></thead>
+            <thead><tr><th>Plecare</th><th>Din</th><th>Preț</th><th>Disponibilitate</th><th>Verificat</th><th>Status</th><th></th></tr></thead>
             <tbody>
               {offers.map(r => {
                 const o = r.data as unknown as Offer;
@@ -223,6 +223,7 @@ function ImportedPackage({ rows, row }: { rows: AdminRow[]; row: AdminRow }) {
                     <td>{formatMoney(o.price.amount, o.price.currency)} {o.price.basis === 'per-person' ? '/ pers.' : 'total'}</td>
                     <td>{availabilityLabels[o.availability]}</td><td>{formatWhen(o.verifiedAt)}</td>
                     <td>{r.published ? 'Publicată' : 'Retrasă'}</td>
+                    <td>{r.published && row.published && <a className="adm-btn adm-btn--small" href={`#/dosare/nou?oferta=${encodeURIComponent(r.id)}`}>Dosar</a>}</td>
                   </tr>
                 );
               })}
