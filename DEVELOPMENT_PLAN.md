@@ -116,6 +116,15 @@ La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. 
   - datele turiștilor (setul exact se decide de proprietar);
   - furnizorul și codul rezervării la tour-operator;
   - prețul de vânzare, comisionul, avansul și restul de plată, statusurile.
+  - **Deciziile proprietarului pentru 0.3.2 (16.12.2026):**
+    - date: toți turiștii — nume, prenume, data nașterii; titularul — în plus telefon, e-mail, adresă; fără CNP și fără date de pașaport (acestea se introduc direct în portalul tour-operatorului);
+    - fișă de client (titular) refolosibilă: dosarele și cererile lui, căutare după telefon / e-mail;
+    - preț: prețul tour-operatorului; VOYA câștigă comisionul de la tour-operator (procent sau sumă, notat în dosar);
+    - plăți: avansul și termenul restului după condițiile tour-operatorului, completate pe dosar; panoul arată scadențele apropiate;
+    - dosarul pornește dintr-o cerere, dintr-o ofertă sau gol; număr VOYA-AAAA-NNNN; statusuri: ofertat → opțiune la TO → confirmat → avans plătit → plătit integral → documente trimise → încheiat / anulat;
+    - la tour-operator: codul rezervării, termenul opțiunii (cu avertizare), plățile către TO (net), servicii extra (asigurări, transferuri, vize);
+    - acces: toată echipa, cu responsabil pe dosar și istoric complet;
+    - păstrare: cât cere legislația contabilă (perioada se confirmă cu contabilul); turiștii care nu sunt titulari pot fi anonimizați mai devreme.
 - **0.3.3:** documentele, adică:
   - contractul cu turistul și formularul de informare standard (OG 2/2018), generate PDF din dosar;
   - încărcarea documentelor de la tour-operator (bilet, voucher, informații utile);
