@@ -1,0 +1,45 @@
+/* VOYA Travel — tokens de design (paleta siglei din 0.2.3; paleta 0.1.0 e salvată la tag-ul paleta-veche-0.2.2) */
+:root {
+  /* Culorile siglei (planșa de brand, 15.12.2026) */
+  --brand-navy: #0f172a;
+  --brand-teal: #0b7f82;
+  --brand-teal-bright: #0ea5a8;
+  --brand-aqua: #5eead4;
+  --brand-mint: #ccfbf1;
+  --brand-orange: #fb923c;
+  --c-navy: #0f172a;
+  --c-navy-2: #1e293b;
+  --c-navy-3: #334155;
+  --c-paper: #f8fafc;      /* alb rece, ca planșa siglei */
+  --c-cream: #eef6f5;      /* nuanță foarte deschisă de teal pentru secțiuni */
+  --c-sand: #dbeceb;
+  --c-line: #e2e8f0;
+  --c-line-strong: #cbd5e1;
+  --c-text: #0f172a;
+  --c-muted: #475569;
+  --c-terracotta: #fb923c;   /* accent decorativ = portocaliul pinului */
+  --c-terracotta-ink: #0b7f82;   /* text de accent: teal (contrast AA pe fundal deschis) */
+  --c-aegean: #0b7f82;
+  --c-sun: #f59e0b;
+  --c-olive: #6b7550;
+  --c-success: #2f6a4f;
+  --c-error: #a3321f;
+  --c-error-bg: #fbeee9;
+
+  /* Tipografie */
+  /* Montserrat — același font ca sigla (titluri ExtraBold/Bold, text Regular/Medium) */
+  --f-display: 'Montserrat Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body: 'Montserrat Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spațiere și formă */
+  --shell: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --section-y: clamp(72px, 10vw, 128px);
+  --header-h: 76px;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 12px 32px -12px rgb(15 23 42 / 0.16);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

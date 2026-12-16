@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalog } from '../lib/catalog-build.ts';
+import { mediaCredits } from '../catalog/view.ts';
+import { formatDateRo } from '../lib/dates.ts';
+
+const { catalog } = await getCatalog();
+const credits = mediaCredits(catalog).sort((a, b) => a.place.localeCompare(b.place, 'ro'));
+---
+<BaseLayout title="Credite foto" description="Autorii și licențele fotografiilor folosite pe VOYA Travel.">
+  <section class="section credits">
+    <div class="shell">
+      <p class="eyebrow">Drepturi de utilizare</p>
+      <h1>Credite foto</h1>
+      <p class="credits__lead">
+        Folosim numai fotografii cu licență liberă (domeniu public, CC0, CC BY, CC BY-SA), cu autorul și sursa menționate.
+        Fotografiile nu au fost modificate, cu excepția redimensionării. Ilustrațiile și pictogramele sunt create pentru VOYA Travel.
+      </p>
+      {credits.length === 0 ? <p>Momentan nu sunt folosite fotografii.</p> : (
+        <div class="credits__table-wrap">
+          <table class="credits__table">
+            <caption class="visually-hidden">Lista fotografiilor, cu autor, licență și sursă</caption>
+            <thead>
+              <tr><th scope="col">Loc</th><th scope="col">Autor</th><th scope="col">Licență</th><th scope="col">Sursă</th><th scope="col">Verificat</th></tr>
+            </thead>
+            <tbody>
+              {credits.map(({ place, media }) => (
+                <tr>
+                  <th scope="row">{place}</th>
+                  <td>{media.credit.author}</td>
+                  <td>{media.credit.licenseUrl ? <a href={media.credit.licenseUrl} rel="noopener license" target="_blank">{media.credit.license}</a> : media.credit.license}</td>
+                  <td><a href={media.credit.sourceUrl} rel="noopener" target="_blank">{media.credit.source}</a></td>
+                  <td>{formatDateRo(media.credit.verifiedAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

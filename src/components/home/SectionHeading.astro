@@ -1,0 +1,11 @@
+---
+type Props = { id: string; eyebrow: string; title: string; lead?: string; tone?: 'dark' | 'light' };
+const { id, eyebrow, title, lead, tone = 'dark' } = Astro.props;
+---
+<div class={`section-heading section-heading--${tone}`} data-reveal>
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id={id}>{title}</h2>
+  </div>
+  {lead && <p class="section-heading__lead">{lead}</p>}
+</div>

@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "supplierId": "piata-eximtur",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Eximtur pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-eximtur",
+      "name": "Eximtur",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [
+    {
+      "id": "h-ch-corfu",
+      "origin": "demo",
+      "name": "Ipsos Beach",
+      "destinationId": "corfu",
+      "area": "Ipsos",
+      "facilities": [],
+      "media": []
+    },
+    {
+      "id": "h-ch-mallorca",
+      "origin": "demo",
+      "name": "Petit Garden Hotel by Flacalco",
+      "destinationId": "mallorca",
+      "area": "Cala Ratjada",
+      "facilities": [],
+      "media": []
+    },
+    {
+      "id": "h-ch-tenerife",
+      "origin": "demo",
+      "name": "Alexandre Gala",
+      "destinationId": "tenerife",
+      "area": "Playa de las Américas",
+      "facilities": [],
+      "media": []
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-ch-corfu",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-CORFU",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Corfu",
+      "destinationIds": [
+        "corfu"
+      ],
+      "hotelIds": [
+        "h-ch-corfu"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "conform-ofertei",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Cazare 7 nopți"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Eximtur pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-mallorca",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-MALLORCA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Mallorca",
+      "destinationIds": [
+        "mallorca"
+      ],
+      "hotelIds": [
+        "h-ch-mallorca"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "conform-ofertei",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Cazare 7 nopți"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Eximtur pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ch-tenerife",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-TENERIFE",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur charter în Tenerife",
+      "destinationIds": [
+        "tenerife"
+      ],
+      "hotelIds": [
+        "h-ch-tenerife"
+      ],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "conform-ofertei",
+      "inclusions": [
+        "Zbor charter dus-întors din București",
+        "Cazare 7 nopți"
+      ],
+      "exclusions": [],
+      "conditions": "Ofertă observată la Eximtur pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ch-corfu-20270615",
+      "origin": "demo",
+      "packageId": "demo-ch-corfu",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-CORFU-2027-06-15",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-15",
+      "returnDate": "2027-06-22",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1056,
+        "currency": "EUR",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-14T23:59:59Z",
+      "observation": {
+        "seller": "Eximtur",
+        "url": "https://www.eximtur.ro/plane-charters/Corfu-397-7701",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Preț pe cameră pentru 2 adulți, ofertă specială (−14%, de la 1.222 €).",
+          "Regimul de masă nu este precizat în listare."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-mallorca-20270613",
+      "origin": "demo",
+      "packageId": "demo-ch-mallorca",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-MALLORCA-2027-06-13",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-13",
+      "returnDate": "2027-06-20",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1154,
+        "currency": "EUR",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-12T23:59:59Z",
+      "observation": {
+        "seller": "Eximtur",
+        "url": "https://www.eximtur.ro/plane-charters/Mallorca-424-7701",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Preț pe cameră pentru 2 adulți, ofertă specială (−33%, de la 1.727 €).",
+          "Regimul de masă nu este precizat în listare."
+        ]
+      }
+    },
+    {
+      "id": "demo-ch-tenerife-20270616",
+      "origin": "demo",
+      "packageId": "demo-ch-tenerife",
+      "source": {
+        "supplierId": "piata-eximtur",
+        "externalId": "DEMO-CH-TENERIFE-2027-06-16",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-16",
+      "returnDate": "2027-06-23",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1971,
+        "currency": "EUR",
+        "basis": "total",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-15T23:59:59Z",
+      "observation": {
+        "seller": "Eximtur",
+        "url": "https://www.eximtur.ro/plane-charters/Tenerife-399-7701",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Preț pe cameră pentru 2 adulți, ofertă specială (−18%, de la 2.390 €).",
+          "Regimul de masă nu este precizat în listare."
+        ]
+      }
+    }
+  ]
+}
