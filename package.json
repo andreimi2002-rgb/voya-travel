@@ -1,6 +1,6 @@
 {
   "name": "voya-travel",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.10",
     "@fontsource-variable/montserrat": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
     "astro": "^7.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

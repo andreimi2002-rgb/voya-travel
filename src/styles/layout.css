@@ -261,3 +261,12 @@
   .contact-form__row { grid-template-columns: 1fr; }
   .contact-panel { width: calc(100vw - 24px); }
 }
+.contact-form__row--single { grid-template-columns: 1fr; margin-top: 6px; }
+.contact-form__consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-weight: 400 !important; font-size: 0.85rem !important; color: var(--c-muted); }
+.contact-form__consent input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--brand-teal); }
+.contact-form [hidden] { display: none !important; }
+.contact-success { padding: 18px; border-radius: 12px; background: #f0fdfa; border: 1px solid #99f6e4; display: grid; gap: 10px; justify-items: start; }
+.contact-success:focus { outline: none; }
+.contact-success__title { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; font-size: 1.05rem; color: #0b5e61; }
+.contact-success p { margin: 0; }
+.contact-success__again { padding: 0; border: 0; background: none; color: var(--c-terracotta-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }

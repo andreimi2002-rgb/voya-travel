@@ -96,8 +96,12 @@ Trei variante, de reluat la cererea proprietarului:
 
 Variantele 2 și 3 cer aprobarea explicită a proprietarului pentru serviciul plătit și cheia API, care nu intră în repository. Varianta 1 rămâne rezervă pentru 2.
 
-## 0.3.0 — Administrare și solicitări
-Autentificare și autorizare înainte de date personale reale; administrare catalog, solicitări, audit, backup. Nu stoca pașapoarte sau date de plată în această etapă.
+## 0.3.0 — Administrare și solicitări (varianta completă, aprobată pe 16.12.2026; branch `feat/admin-030`)
+Decizie: bază de date online Supabase (plan gratuit, Frankfurt), conturi pentru echipă cu roluri, cererile de pe site salvate în baza de date (decizia proprietarului: da). Nu se stochează pașapoarte sau date de plată. Detalii: [docs/ADMIN.md](docs/ADMIN.md).
+
+- **0.3.0 (realizat):** conturi și roluri (administrator, agent), panoul `/admin/` cu cererile (status, responsabil, notițe, istoric) și echipa; fereastra „Contact” salvează cererea (telefon + acord) în baza de date; reguli RLS, limită de cereri pe oră, istoric automat (audit), păstrare 12 luni.
+- **0.3.1 (următorul pas):** administrarea ofertelor din panou: pachete, hoteluri, plecări, publicare / retragere. Site-ul citește la build ofertele publicate. Aceleași reguli: datele demo nu ajung în producție.
+- **0.3.2:** backup programat, curățarea automată după 12 luni (pg_cron), CAPTCHA pe formular și SMTP propriu pentru e-mailurile de cont, înainte de orice lansare publică.
 
 ## 0.4.0 — Offer Studio
 Oferte personalizate din date autorizate, comparații, export și linkuri cu acces controlat. Verificare a prețului și disponibilității înainte de confirmare.

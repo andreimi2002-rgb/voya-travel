@@ -1,18 +1,21 @@
 ---
 /**
  * Fereastra „Contact” (16.12.2026), pe toate paginile: butonul din colțul din dreapta-jos deschide două file.
- * - „Scrie-ne”: vizitatorul descrie vacanța dorită; mesajul se deschide în WhatsApp-ul lui, către numărul agenției.
+ * - „Scrie-ne”: vizitatorul descrie vacanța dorită și își lasă telefonul. Din 0.3.0 cererea se salvează în baza de date
+ *   (Supabase, tabelul `requests`), cu acordul lui, iar echipa o vede în /admin/. Dacă numărul de WhatsApp al agenției
+ *   e configurat, o poate trimite și pe WhatsApp.
  * - „Telefon și e-mail”: datele de contact din `src/config/site.ts`.
- * Site-ul nu salvează și nu trimite nimic. Cât timp numărul nu e configurat, se afișează doar mesajul compus.
+ * Fără baza de date configurată (build fără variabile de mediu), formularul revine la WhatsApp / previzualizare.
  */
 import { contact } from '../../config/site.ts';
 import { contactTimes, MESSAGE_MAX, normalizeWhatsAppNumber } from '../../lib/contact-request.ts';
 import { Icon } from '../brand/Icon.tsx';
 
 const wa = normalizeWhatsAppNumber(contact.whatsapp);
+const dbOn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 const soon = 'Disponibil după înființarea agenției';
 ---
-<div class="contact-widget" data-contact data-wa={wa ?? ''}>
+<div class="contact-widget" data-contact data-wa={wa ?? ''} data-db={dbOn ? '1' : ''}>
   <button type="button" class="contact-fab" aria-expanded="false" aria-controls="contact-panel" data-contact-toggle>
     <Icon name="chat" size={22} /><span>Contact</span>
   </button>
@@ -31,7 +34,7 @@ const soon = 'Disponibil după înființarea agenției';
     </div>
 
     <div id="contact-scrie" role="tabpanel" aria-labelledby="contact-tab-scrie" class="contact-panel__body">
-      <p class="contact-panel__lead">Spune-ne ce vacanță îți dorești și te contactăm noi, pe WhatsApp.</p>
+      <p class="contact-panel__lead">Spune-ne ce vacanță îți dorești și te contactăm noi{dbOn ? ' la telefon sau pe WhatsApp' : ', pe WhatsApp'}.</p>
       <form class="contact-form" novalidate data-contact-form>
         <label for="contact-message">Ce îți dorești?</label>
         <textarea id="contact-message" name="message" rows="5" maxlength={MESSAGE_MAX} required aria-describedby="contact-message-hint contact-error"
@@ -43,6 +46,14 @@ const soon = 'Disponibil după înființarea agenției';
             <label for="contact-name">Numele tău <span class="contact-form__optional">(opțional)</span></label>
             <input id="contact-name" name="name" type="text" maxlength="80" autocomplete="given-name" />
           </div>
+          {dbOn && (
+            <div>
+              <label for="contact-phone">Telefon</label>
+              <input id="contact-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required aria-describedby="contact-error" placeholder="07xx xxx xxx" />
+            </div>
+          )}
+        </div>
+        <div class="contact-form__row contact-form__row--single">
           <div>
             <label for="contact-when">Când te putem contacta?</label>
             <select id="contact-when" name="when">
@@ -51,15 +62,29 @@ const soon = 'Disponibil după înființarea agenției';
           </div>
         </div>
 
+        {dbOn && (
+          <label class="contact-form__consent">
+            <input type="checkbox" name="consent" value="1" required aria-describedby="contact-error" />
+            <span>Sunt de acord ca VOYA Travel să folosească aceste date numai ca să mă contacteze despre cererea mea. Datele se păstrează cel mult 12 luni.</span>
+          </label>
+        )}
         <p id="contact-error" class="contact-form__error" role="alert" data-contact-error></p>
-        <button type="submit" class="button contact-form__submit">
-          {wa ? 'Trimite pe WhatsApp' : 'Vezi mesajul'} <Icon name="arrow" size={18} />
+        <button type="submit" class="button contact-form__submit" data-contact-submit>
+          {dbOn ? 'Trimite cererea' : wa ? 'Trimite pe WhatsApp' : 'Vezi mesajul'} <Icon name="arrow" size={18} />
         </button>
         <p class="contact-form__note">
-          {wa
-            ? 'Mesajul se deschide în WhatsApp, iar tu decizi dacă îl trimiți. Site-ul nu îl salvează.'
-            : 'Preview: numărul de WhatsApp al agenției va fi activat după înființare. Acum vezi doar cum arată mesajul; nu se trimite nimic.'}
+          {dbOn
+            ? 'Preview: cererile se salvează într-o bază de date de test și le vede doar echipa VOYA. Politica de confidențialitate va fi publicată înainte de lansare.'
+            : wa
+              ? 'Mesajul se deschide în WhatsApp, iar tu decizi dacă îl trimiți. Site-ul nu îl salvează.'
+              : 'Preview: numărul de WhatsApp al agenției va fi activat după înființare. Acum vezi doar cum arată mesajul; nu se trimite nimic.'}
         </p>
+        <div class="contact-success" data-contact-success hidden tabindex="-1">
+          <p class="contact-success__title"><Icon name="check" size={20} /> Am primit cererea ta.</p>
+          <p>Te contactăm cât mai curând, în intervalul ales. Mulțumim!</p>
+          {wa && <a class="button button--ghost" data-contact-wa href="#" target="_blank" rel="noopener">Trimite-o și pe WhatsApp</a>}
+          <button type="button" class="contact-success__again" data-contact-again>Scrie altă cerere</button>
+        </div>
         <div class="contact-preview" data-contact-preview hidden>
           <p class="contact-preview__title">Mesajul care ar ajunge pe WhatsApp-ul agenției:</p>
           <pre data-contact-preview-text></pre>
@@ -88,13 +113,14 @@ const soon = 'Disponibil după înființarea agenției';
 </div>
 
 <script>
-  import { buildContactMessage, validateContactRequest, whatsappHref } from '../../lib/contact-request.ts';
+  import { buildContactMessage, toRequestRow, validateContactRequest, whatsappHref } from '../../lib/contact-request.ts';
 
   const root = document.querySelector<HTMLElement>('[data-contact]');
   const toggle = root?.querySelector<HTMLButtonElement>('[data-contact-toggle]');
   const panel = root?.querySelector<HTMLElement>('#contact-panel');
   if (root && toggle && panel) {
     const wa = root.dataset.wa || '';
+    const db = root.dataset.db === '1';
     const setOpen = (open: boolean, focus = true) => {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
@@ -138,25 +164,65 @@ const soon = 'Disponibil după înființarea agenției';
     const error = form.querySelector<HTMLElement>('[data-contact-error]')!;
     const preview = form.querySelector<HTMLElement>('[data-contact-preview]')!;
     const previewText = form.querySelector<HTMLElement>('[data-contact-preview-text]')!;
-    message.addEventListener('input', () => {
-      count.textContent = String(message.value.length);
-      if (error.textContent) { error.textContent = ''; message.removeAttribute('aria-invalid'); }
+    const success = form.querySelector<HTMLElement>('[data-contact-success]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-contact-submit]')!;
+    const fieldOf = { message: 'contact-message', name: 'contact-name', phone: 'contact-phone', consent: null } as const;
+
+    const clearErrors = () => {
+      error.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    };
+    message.addEventListener('input', () => { count.textContent = String(message.value.length); });
+    form.addEventListener('input', () => { if (error.textContent) clearErrors(); });
+
+    const showFormParts = (on: boolean) => {
+      [...form.children].forEach(el => { if (el !== success && el !== preview) (el as HTMLElement).hidden = !on; });
+      success.hidden = on;
+    };
+    form.querySelector('[data-contact-again]')?.addEventListener('click', () => {
+      form.reset(); count.textContent = '0'; showFormParts(true); message.focus();
     });
-    form.addEventListener('submit', e => {
+
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      clearErrors();
       const data = new FormData(form);
       const request = {
-        message: String(data.get('message') ?? ''), name: String(data.get('name') ?? ''), when: String(data.get('when') ?? ''),
-        page: location.origin + location.pathname,
+        message: String(data.get('message') ?? ''), name: String(data.get('name') ?? ''), phone: String(data.get('phone') ?? ''),
+        when: String(data.get('when') ?? ''), consent: data.get('consent') === '1', page: location.origin + location.pathname,
       };
-      const problem = validateContactRequest(request);
-      if (problem) {
-        error.textContent = problem;
-        message.setAttribute('aria-invalid', 'true');
-        message.focus();
+      const problems = validateContactRequest(request, { requirePhone: db, requireConsent: db });
+      const keys = Object.keys(problems) as (keyof typeof problems)[];
+      if (keys.length) {
+        error.textContent = keys.map(k => problems[k]).join(' ');
+        keys.forEach(k => { const id = fieldOf[k]; if (id) document.getElementById(id)?.setAttribute('aria-invalid', 'true'); });
+        const first = fieldOf[keys[0]];
+        (first ? document.getElementById(first) : form.querySelector<HTMLInputElement>('[name="consent"]'))?.focus();
         return;
       }
       const text = buildContactMessage(request);
+      if (db) {
+        submit.disabled = true;
+        try {
+          const { supabase } = await import('../../lib/supabase.ts');
+          const client = supabase();
+          if (!client) throw new Error('neconfigurat');
+          const { error: dbError } = await client.from('requests').insert(toRequestRow(request));
+          if (dbError) throw dbError;
+          const waLink = form.querySelector<HTMLAnchorElement>('[data-contact-wa]');
+          if (waLink && wa) waLink.href = whatsappHref(wa, text);
+          showFormParts(false);
+          success.focus();
+        } catch (err) {
+          const msg = (err as { message?: string })?.message ?? '';
+          error.textContent = msg.includes('Prea multe cereri')
+            ? msg
+            : 'Cererea nu a putut fi trimisă. Verifică conexiunea și încearcă din nou' + (wa ? ', sau scrie-ne pe WhatsApp.' : '.');
+        } finally {
+          submit.disabled = false;
+        }
+        return;
+      }
       if (wa) {
         window.open(whatsappHref(wa, text), '_blank', 'noopener');
       } else {

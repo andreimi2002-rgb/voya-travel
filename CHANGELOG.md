@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — Administrare și cereri (16.12.2026, branch `feat/admin-030`, nepublicat)
+
+- **Baza de date Supabase** (plan gratuit, Frankfurt), aprobată de proprietar. Schema este în `supabase/migrations/0001_echipa_cereri_audit.sql`:
+  - `staff`: echipa, cu rolurile administrator și agent;
+  - `requests`: cererile clienților;
+  - `audit_log`: istoricul modificărilor, scris automat de triggere;
+  - RLS pe fiecare tabel, drepturi acordate coloană cu coloană, limită de 40 de cereri pe oră, funcția de ștergere după 12 luni.
+- **Panoul `/admin/`**, cu login prin e-mail și parolă:
+  - lista cererilor, cu filtre pe status și căutare;
+  - fișa unei cereri, cu link de telefon și WhatsApp spre client, status, responsabil, notițe și istoric;
+  - pagina „Echipa” (numai administratori): conturi noi, roluri, dezactivare;
+  - „Contul meu”: schimbarea parolei; resetarea parolei pe e-mail.
+- **Fereastra „Contact”** salvează cererea în baza de date. Cere telefonul și acordul pentru prelucrarea datelor (se salvează momentul și versiunea textului). După trimitere confirmă primirea și, când numărul e configurat, oferă și trimiterea pe WhatsApp. Fără variabilele Supabase, revine la comportamentul din 0.2.5.
+- **Chei:** numai în `.env` (local) și în Netlify, pentru contextul deploy-preview. Un test verifică faptul că nu apar în cod.
+- Ghid de configurare, roluri, GDPR și backup: `docs/ADMIN.md`.
+
 ## 0.2.5 — Pagini de destinație și „Destinația zilei” (16.12.2026, branch `feat/destinations-025`, nepublicat)
 
 - **Pagini de destinație** `/destinatii/[țară]/` pentru cele 14 țări din catalog, plus lista `/destinatii/` și link „Destinații” în meniu. Fiecare pagină are:

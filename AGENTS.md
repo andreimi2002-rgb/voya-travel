@@ -14,6 +14,7 @@ până la aprobarea explicită a lansării comerciale de către proprietar.
 
 - Lucrează într-un branch dedicat (0.1.0: `feat/foundation-010`, 0.2.0: `feat/catalog-engine-020`). Nu face merge automat în `main`.
 - Stack: Astro (output static) + React pentru componentele interactive + TypeScript strict (decizie 15.12.2026; în 0.1.0: React + Vite). Păstrează componentele care funcționează; nu reconstrui inutil.
+- Din 0.3.0: Supabase (plan gratuit, Frankfurt; aprobat de proprietar pe 16.12.2026) pentru baza de date, conturile echipei și cereri. Fiecare tabel are RLS și drepturi acordate explicit. Schema se schimbă numai prin fișiere noi în `supabase/migrations/`. Cheia publică stă în `.env` și în Netlify (numai deploy-preview); cheia secret / service_role nu se folosește în site și nu intră în repository. Vezi [docs/ADMIN.md](docs/ADMIN.md).
 - Nu utiliza Netlify Agent Runner.
 - Nu activa servicii sau API-uri plătite și nu crea conturi fără aprobare.
 - Nu introduce chei API, secrete sau date personale în repository, loguri sau Git.
