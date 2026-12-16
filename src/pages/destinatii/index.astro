@@ -7,7 +7,7 @@ import { getCatalog } from '../../lib/catalog-build.ts';
 import { buildCountryCards } from '../../data/countries/view.ts';
 import { plural } from '../../lib/format.ts';
 
-const cards = buildCountryCards(getCatalog().catalog, new Date())
+const cards = buildCountryCards((await getCatalog()).catalog, new Date())
   .sort((a, b) => b.offerCount - a.offerCount || a.name.localeCompare(b.name, 'ro'));
 ---
 <BaseLayout title="Destinații" description="Destinațiile VOYA Travel: ce poți vedea și când e cel mai bine să mergi.">

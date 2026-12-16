@@ -5,7 +5,7 @@ import { buildDailyPicks, dayNumber, pickForDay } from '../../data/countries/vie
 
 // „Destinația zilei” (0.2.5): lista se pregătește la build; browserul alege după data zilei, fără build zilnic.
 const now = new Date();
-const picks = buildDailyPicks(getCatalog().catalog, now);
+const picks = buildDailyPicks((await getCatalog()).catalog, now);
 const today = pickForDay(picks, dayNumber(now.getFullYear(), now.getMonth() + 1, now.getDate()), now);
 ---
 <section class="hero" aria-labelledby="hero-title">

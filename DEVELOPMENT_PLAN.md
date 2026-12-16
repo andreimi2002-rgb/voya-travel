@@ -109,7 +109,9 @@ Proprietarul vrea partea tehnică cât mai completă înainte de înființarea f
 La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. Rolul Q îl are panoul `/admin/`. Alternativa este un back-office cumpărat, după o ofertă de preț.
 
 **Minimul pentru prima vânzare:**
-- **0.3.1:** administrarea ofertelor din panou (pachete, hoteluri, plecări, publicare / retragere); site-ul citește ofertele publicate.
+- **0.3.1 (realizat, branch `feat/offers-031`):** catalogul în baza de date (tabelul `catalog_items`, cu origine demo / reală și refuzul datelor demo în producție); în panou: lista ofertelor cu filtre, publicare / retragere, oferta introdusă manual cu plecări, importul din fișier JSON (verificare în browser, mod parțial sau complet, raport pentru fiecare import); site-ul citește ofertele publicate la build.
+  - **Amânat:** afișarea live pe `/pachete/` (fără build). Un pachet nou ar avea nevoie și de pagina lui, generată acum la build. Se face ca pas separat, înainte de lansare sau odată cu căutarea live la furnizori. Până atunci, modificările apar după „Retry deploy” pe preview.
+  - **După contract:** adaptoarele reale (API / XML / CSV ale fiecărui tour-operator) și importurile programate (funcție Supabase programată).
 - **0.3.2:** dosarul de rezervare. Pornește dintr-o cerere sau dintr-o ofertă. Conține:
   - datele turiștilor (setul exact se decide de proprietar);
   - furnizorul și codul rezervării la tour-operator;

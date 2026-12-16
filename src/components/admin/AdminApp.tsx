@@ -1,5 +1,5 @@
 /**
- * Panoul de administrare VOYA (0.3.0): autentificare, cererile clienților, echipa.
+ * Panoul de administrare VOYA (0.3.0–0.3.1): autentificare, cererile clienților, ofertele, echipa.
  * Rulează numai în browser; datele vin din Supabase, iar ce poate vedea și modifica fiecare utilizator
  * e decis de regulile RLS din baza de date (supabase/migrations/), nu de această interfață.
  */
@@ -12,12 +12,17 @@ import {
   loadRequests, loadStaff, statusLabels, statusOrder,
 } from './data.ts';
 import type { AuditEntry, Candidate, ClientRequest, RequestStatus, Staff, StaffRole } from './data.ts';
+import { ImportView, OfferEditor, OfferList } from './CatalogAdmin.tsx';
 
-// ─── Rutare simplă după hash: #/cereri, #/cereri/<id>, #/echipa, #/cont ─────────────────────────────────────
-type Route = { view: 'cereri' } | { view: 'cerere'; id: string } | { view: 'echipa' } | { view: 'cont' };
+// ─── Rutare simplă după hash: #/cereri, #/cereri/<id>, #/oferte, #/oferte/<id|noua>, #/import, #/echipa, #/cont ──
+type Route = { view: 'cereri' } | { view: 'cerere'; id: string } | { view: 'oferte' } | { view: 'oferta'; id: string | null }
+  | { view: 'import' } | { view: 'echipa' } | { view: 'cont' };
 function parseRoute(hash: string): Route {
   const [, a, b] = hash.replace(/^#/, '').split('/');
   if (a === 'cereri' && b) return { view: 'cerere', id: b };
+  if (a === 'oferte' && b) return { view: 'oferta', id: b === 'noua' ? null : decodeURIComponent(b) };
+  if (a === 'oferte') return { view: 'oferte' };
+  if (a === 'import') return { view: 'import' };
   if (a === 'echipa') return { view: 'echipa' };
   if (a === 'cont') return { view: 'cont' };
   return { view: 'cereri' };
@@ -156,7 +161,7 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
   const reloadStaff = useCallback(() => { loadStaff(db).then(setStaff).catch(() => setStaff([])); }, [db]);
   useEffect(reloadStaff, [reloadStaff]);
   const isAdmin = me.role === 'admin';
-  const tab = route.view === 'cerere' ? 'cereri' : route.view;
+  const tab = route.view === 'cerere' ? 'cereri' : route.view === 'oferta' || route.view === 'import' ? 'oferte' : route.view;
 
   return (
     <div className="adm-shell">
@@ -164,6 +169,7 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
         <a className="adm-brand" href="#/cereri">VOYA <span>admin</span></a>
         <nav aria-label="Secțiuni">
           <a href="#/cereri" aria-current={tab === 'cereri' ? 'page' : undefined}>Cereri</a>
+          <a href="#/oferte" aria-current={tab === 'oferte' ? 'page' : undefined}>Oferte</a>
           {isAdmin && <a href="#/echipa" aria-current={tab === 'echipa' ? 'page' : undefined}>Echipa</a>}
           <a href="#/cont" aria-current={tab === 'cont' ? 'page' : undefined}>Contul meu</a>
         </nav>
@@ -175,6 +181,9 @@ function Shell({ db, me }: { db: SupabaseClient; me: Staff }) {
       <main className="adm-main">
         {route.view === 'cereri' && <RequestList db={db} staff={staff} />}
         {route.view === 'cerere' && <RequestDetail db={db} id={route.id} staff={staff} me={me} />}
+        {route.view === 'oferte' && <OfferList db={db} me={me} />}
+        {route.view === 'oferta' && <OfferEditor key={route.id ?? 'noua'} db={db} id={route.id} />}
+        {route.view === 'import' && <ImportView db={db} />}
         {route.view === 'echipa' && (isAdmin ? <Team db={db} me={me} staff={staff} reload={reloadStaff} /> : <Notice title="Fără acces">Numai administratorii gestionează echipa.</Notice>)}
         {route.view === 'cont' && <Account db={db} me={me} />}
       </main>

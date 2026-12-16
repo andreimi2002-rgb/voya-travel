@@ -9,7 +9,7 @@ import { getCatalog } from '../../lib/catalog-build.ts';
 import { buildHotelCards } from '../../catalog/view.ts';
 import { countDemo } from '../../catalog/environment.ts';
 
-const { catalog } = getCatalog();
+const { catalog } = await getCatalog();
 const hotels = buildHotelCards(catalog, new Date());
 const countries = [...new Set(hotels.map(h => h.country))];
 ---

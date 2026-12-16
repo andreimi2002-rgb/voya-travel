@@ -8,12 +8,12 @@ import { Icon } from '../../components/brand/Icon.tsx';
 import { getCatalog } from '../../lib/catalog-build.ts';
 import { buildPackageDetail } from '../../catalog/view.ts';
 
-export function getStaticPaths() {
-  return getCatalog().catalog.packages.map(p => ({ params: { id: p.id } }));
+export async function getStaticPaths() {
+  return (await getCatalog()).catalog.packages.map(p => ({ params: { id: p.id } }));
 }
 
 const { id } = Astro.params;
-const detail = buildPackageDetail(getCatalog().catalog, id!, new Date());
+const detail = buildPackageDetail((await getCatalog()).catalog, id!, new Date());
 if (!detail) throw new Error(`Pachet inexistent: ${id}`);
 const observed = detail.observation;
 const credit = detail.image?.credit;

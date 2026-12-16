@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.1 — Ofertele în baza de date și în panou (16.12.2026, branch `feat/offers-031`, nepublicat)
+
+- **Catalogul în Supabase** (`supabase/migrations/0002_catalog_oferte.sql`):
+  - `catalog_items`: furnizori, destinații, hoteluri, pachete și plecări, în modelul universal VOYA, fiecare cu originea (demo / reală), sursa (manual / import) și statusul publicat;
+  - `import_runs`: raportul fiecărui import;
+  - `app_settings`: mediul (`development` / `production`); în producție baza de date refuză datele demo;
+  - RLS: vizitatorii citesc numai coloanele publice ale înregistrărilor publicate; echipa citește tot și scrie; numai administratorii șterg;
+  - funcțiile de import `catalog_import_batch` și `catalog_import_finish` (rulează cu drepturile utilizatorului, fără cheie secretă); importurile nu suprascriu ce a fost editat manual; modul „complet” retrage ce lipsește din fișier;
+  - modificările manuale intră automat în istoric (`audit_log`).
+- **Panoul `/admin/`** are secțiunea „Oferte”:
+  - lista pachetelor, cu filtre (furnizor, status, demo / reale, sursă), plecări, următoarea dată și prețul „de la” al tour-operatorului;
+  - publicare / retragere; ștergere (administratori);
+  - formular pentru o ofertă nouă sau editarea uneia introduse manual: furnizor, destinație și hotel (existente sau noi), plecări cu prețuri; data întoarcerii și expirarea se calculează automat; totul se verifică înainte de salvare;
+  - „Import din fișier”: fișiere JSON (de exemplu cele demo), verificate împreună în browser înainte de scriere, import parțial sau complet, „Rapoarte de import”.
+- **Site-ul citește ofertele publicate din baza de date** la build (`src/lib/catalog-build.ts`). Cât timp tabelul lipsește sau e gol, preview-ul folosește fișierele și scrie un avertisment în jurnal; în producție nu există această rezervă.
+- Teste noi (`tests/catalog-db.test.mjs`): importul demo din panou dă exact catalogul din fișiere, oferta manuală, editarea, regulile SQL pentru vizitatori.
+- **Amânat:** afișarea live pe `/pachete/`, fără build; adaptoarele reale și importurile programate (după contractele cu tour-operatorii).
+
 ## 0.3.0 — Administrare și cereri (16.12.2026, branch `feat/admin-030`, nepublicat)
 
 - **Baza de date Supabase** (plan gratuit, Frankfurt), aprobată de proprietar. Schema este în `supabase/migrations/0001_echipa_cereri_audit.sql`:

@@ -4,7 +4,7 @@ import { getCatalog } from '../lib/catalog-build.ts';
 import { mediaCredits } from '../catalog/view.ts';
 import { formatDateRo } from '../lib/dates.ts';
 
-const { catalog } = getCatalog();
+const { catalog } = await getCatalog();
 const credits = mediaCredits(catalog).sort((a, b) => a.place.localeCompare(b.place, 'ro'));
 ---
 <BaseLayout title="Credite foto" description="Autorii și licențele fotografiilor folosite pe VOYA Travel.">

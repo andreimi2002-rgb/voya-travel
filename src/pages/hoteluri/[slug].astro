@@ -12,12 +12,12 @@ import { plural } from '../../lib/format.ts';
 import { countrySlugOf } from '../../data/countries/view.ts';
 import { countryHref } from '../../data/countries/countries.ts';
 
-export function getStaticPaths() {
-  return buildHotelCards(getCatalog().catalog, new Date()).map(h => ({ params: { slug: h.slug }, props: { id: h.id } }));
+export async function getStaticPaths() {
+  return buildHotelCards((await getCatalog()).catalog, new Date()).map(h => ({ params: { slug: h.slug }, props: { id: h.id } }));
 }
 
 const { id } = Astro.props as { id: string };
-const hotel = buildHotelDetail(getCatalog().catalog, id, new Date());
+const hotel = buildHotelDetail((await getCatalog()).catalog, id, new Date());
 if (!hotel) throw new Error(`Hotel inexistent: ${id}`);
 const stars = hotel.stars ? '★'.repeat(hotel.stars) : '';
 const [cover, ...more] = hotel.gallery;

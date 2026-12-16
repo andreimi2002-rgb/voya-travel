@@ -10,7 +10,7 @@ import { countDemo } from '../../catalog/environment.ts';
 import PackageCard from '../catalog/PackageCard.astro';
 import { Icon } from '../brand/Icon.tsx';
 
-const { catalog } = getCatalog();
+const { catalog } = await getCatalog();
 const { featured, groups, total } = pickHomeOffers(catalog, new Date(), 6);
 const isDemo = countDemo(catalog) > 0;
 ---

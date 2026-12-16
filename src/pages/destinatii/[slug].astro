@@ -12,12 +12,12 @@ import { countries } from '../../data/countries/countries.ts';
 import { buildCountryPage } from '../../data/countries/view.ts';
 import { plural } from '../../lib/format.ts';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
   return countries.map(c => ({ params: { slug: c.slug } }));
 }
 
 const { slug } = Astro.params as { slug: string };
-const page = buildCountryPage(getCatalog().catalog, slug, new Date());
+const page = buildCountryPage((await getCatalog()).catalog, slug, new Date());
 if (!page) throw new Error(`Destinație inexistentă: ${slug}`);
 const cover = page.image;
 const levelText = { best: 'recomandat', good: 'bun', other: 'mai puțin potrivit' } as const;

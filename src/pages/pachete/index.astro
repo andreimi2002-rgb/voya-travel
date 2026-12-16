@@ -8,7 +8,7 @@ import { countDemo } from '../../catalog/environment.ts';
 import { budgetSteps, buildSearchIndex, durationBuckets, mealLabels, sortOptions, transportFilterLabels } from '../../catalog/search.ts';
 import { exchange } from '../../config/exchange.ts';
 
-const { catalog } = getCatalog();
+const { catalog } = await getCatalog();
 const cards = buildPackageCards(catalog, new Date());
 const index = buildSearchIndex(catalog);
 const hasDemo = countDemo(catalog) > 0;
