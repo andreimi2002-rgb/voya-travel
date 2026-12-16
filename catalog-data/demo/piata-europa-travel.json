@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "supplierId": "piata-europa-travel",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Europa Travel pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-europa-travel",
+      "name": "Europa Travel",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [],
+  "packages": [
+    {
+      "id": "demo-ci-grecia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-GRECIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Paște la Atena și în Peloponez: Meteora și Delphi",
+      "destinationIds": [
+        "atena",
+        "meteora"
+      ],
+      "hotelIds": [],
+      "nights": 5,
+      "transport": "autocar",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3★ în Salonic și Atena",
+      "inclusions": [
+        "Transport cu autocarul din București",
+        "5 nopți cu mic dejun (hoteluri de 3★)",
+        "Ghid însoțitor vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Intrări la obiective (de ex. Acropole 30 €, Delphi 10 €)",
+        "Taxe de oraș",
+        "Asigurare de călătorie",
+        "Excursii opționale"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-turcia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-TURCIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Anatolia și Cappadocia",
+      "destinationIds": [
+        "istanbul",
+        "capadocia"
+      ],
+      "hotelIds": [],
+      "nights": 7,
+      "transport": "autocar",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3–5★ pe traseu",
+      "inclusions": [
+        "Transport cu autocarul din București",
+        "7 nopți cu mic dejun (hoteluri de 3–5★)",
+        "Ghid însoțitor vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Intrări la obiective",
+        "Ghizi locali (10 €/zi)",
+        "Taxe de oraș",
+        "Asigurare de călătorie",
+        "Excursii opționale (zbor cu balonul ~280–330 €)"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-portugalia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-PORTUGALIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Minunile Portugaliei",
+      "destinationIds": [
+        "lisabona",
+        "porto"
+      ],
+      "hotelIds": [],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3–4★ pe traseu",
+      "inclusions": [
+        "Zbor LOT din București, taxe de aeroport",
+        "Transferuri aeroport – hotel",
+        "7 nopți cu mic dejun",
+        "Transport cu autocarul pe traseu",
+        "Degustare de vin de Porto",
+        "Ghid vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Asigurare de călătorie",
+        "Intrări la obiective",
+        "Excursii opționale (Sintra 65 €, Braga 69 €)"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-balcani",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-BALCANI",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Muntenegru: Budva, Kotor și Dubrovnik",
+      "destinationIds": [
+        "kotor"
+      ],
+      "hotelIds": [],
+      "nights": 6,
+      "transport": "autocar",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3★ (Niș, Budva, Belgrad)",
+      "inclusions": [
+        "Transport cu autocarul din București",
+        "6 nopți cu mic dejun (hoteluri de 3★)",
+        "Ghid însoțitor vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Excursii opționale: Kotor – Perast (20 €) și Dubrovnik (40 €)",
+        "Intrări, taxe de oraș, ghizi locali",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-franta",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-FRANTA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Franța: Paris, Reims și Strasbourg",
+      "destinationIds": [
+        "paris"
+      ],
+      "hotelIds": [],
+      "nights": 8,
+      "transport": "autocar",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3–4★ pe traseu",
+      "inclusions": [
+        "Transport cu autocarul din București",
+        "8 nopți cu mic dejun (hoteluri de 3–4★)",
+        "Ghid însoțitor vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Excursie opțională la castelele de pe Valea Loarei (59 €)",
+        "Intrări și transport local",
+        "Taxe de oraș",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-iordania",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-IORDANIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Iordania: Comorile din Deșertul Arabiei",
+      "destinationIds": [
+        "petra",
+        "wadi-rum"
+      ],
+      "hotelIds": [],
+      "nights": 7,
+      "transport": "avion",
+      "mealPlan": "demipensiune",
+      "accommodation": "Hoteluri de 3–4★ și o noapte în tabăra din Wadi Rum",
+      "inclusions": [
+        "Zbor TAROM București – Amman, cu bagaje",
+        "Transferuri și transport pe traseu",
+        "7 nopți cu mic dejun și cină",
+        "Intrare la Petra",
+        "Tur cu jeep-ul în Wadi Rum",
+        "Ghid vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Bacșișuri (5 €/zi)",
+        "Excursii opționale",
+        "Asigurare de călătorie"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    },
+    {
+      "id": "demo-ci-sicilia",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-SICILIA",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "circuit",
+      "title": "Circuit Sicilia, Sardinia și Corsica",
+      "destinationIds": [
+        "taormina",
+        "palermo"
+      ],
+      "hotelIds": [],
+      "nights": 10,
+      "transport": "avion",
+      "mealPlan": "mic-dejun",
+      "accommodation": "Hoteluri de 3★ pe traseu",
+      "inclusions": [
+        "Zboruri Lufthansa dus-întors, cu bagaje și taxe de aeroport",
+        "10 nopți cu mic dejun",
+        "Feriboturi Palermo – Cagliari, Santa Teresa – Bonifacio, Bonifacio – Genova",
+        "Transport cu autocarul și transferuri",
+        "Ghid vorbitor de limba română"
+      ],
+      "exclusions": [
+        "Taxe de oraș (~3 €/zi)",
+        "Excursii opționale (Etna 99 €, Siracusa și Noto 95 €)",
+        "Intrări la obiective",
+        "Bacșișuri"
+      ],
+      "conditions": "Ofertă observată la Europa Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-ci-grecia-20270428",
+      "origin": "demo",
+      "packageId": "demo-ci-grecia",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-GRECIA-2027-04-28",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-04-28",
+      "returnDate": "2027-05-03",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 519,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-04-27T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/autocar/paste-la-atena-si-peloponez-cu-autocarul-6-zile-meteora-si-delphi",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Plecare de Paște.",
+          "Grup minim 35 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-turcia-20270508",
+      "origin": "demo",
+      "packageId": "demo-ci-turcia",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-TURCIA-2027-05-08",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-08",
+      "returnDate": "2027-05-15",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 679,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-07T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/autocar/circuit-anatolia-si-cappadocia-cu-autocarul-8-zile-istanbul-si-cappadocia",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Traseu: Edirne, Troia, Pergam, Efes, Pamukkale, Konya, Cappadocia, Ankara, Istanbul.",
+          "Grup minim 35 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-portugalia-20271008",
+      "origin": "demo",
+      "packageId": "demo-ci-portugalia",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-PORTUGALIA-2027-10-08",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-10-08",
+      "returnDate": "2027-10-15",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1399,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-10-07T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/avion/circuit-minunile-portugaliei-cu-avionul",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Pagina sursei afișează date diferite în antet și în tabelul de prețuri; 08.10.2027 apare în ambele.",
+          "Grup minim 35 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-balcani-20270530",
+      "origin": "demo",
+      "packageId": "demo-ci-balcani",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-BALCANI-2027-05-30",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-30",
+      "returnDate": "2027-06-05",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 539,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-29T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/autocar/circuit-muntenegru-cu-autocarul-7-zile-budva-kotor-si-dubrovnik",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Kotor și Dubrovnik sunt excursii opționale.",
+          "Antetul paginii afișează 569 €, tabelul de prețuri 539 € pentru această dată.",
+          "Grup minim 35 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-franta-20270619",
+      "origin": "demo",
+      "packageId": "demo-ci-franta",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-FRANTA-2027-06-19",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-06-19",
+      "returnDate": "2027-06-27",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1009,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-06-18T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/autocar/circuit-franta-cu-autocarul-9-zile-paris-reims-si-strasbourg",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Traseu: Budapesta, Viena, Nürnberg, Heidelberg, Reims, Paris (Versailles), Strasbourg, München, Salzburg.",
+          "Grup minim 35 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-iordania-20270323",
+      "origin": "demo",
+      "packageId": "demo-ci-iordania",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-IORDANIA-2027-03-23",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-03-23",
+      "returnDate": "2027-03-30",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1399,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-03-22T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/avion/circuit-iordania-comorile-din-desertul-arabiei-cu-avionul",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Același itinerar apare la o altă agenție (România Turistică) la 1.149 €.",
+          "Grup minim 25 de persoane."
+        ]
+      }
+    },
+    {
+      "id": "demo-ci-sicilia-20270521",
+      "origin": "demo",
+      "packageId": "demo-ci-sicilia",
+      "source": {
+        "supplierId": "piata-europa-travel",
+        "externalId": "DEMO-CI-SICILIA-2027-05-21",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-05-21",
+      "returnDate": "2027-05-31",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 1999,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-05-20T23:59:59Z",
+      "observation": {
+        "seller": "Europa Travel",
+        "url": "https://europatravel.ro/circuite/avion/circuit-sicilia-sardinia-corsica-cu-avionul",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Nu am găsit un circuit doar în Sicilia; acesta continuă în Sardinia și Corsica."
+        ]
+      }
+    }
+  ]
+}

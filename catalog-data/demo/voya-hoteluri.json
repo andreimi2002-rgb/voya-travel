@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "supplierId": "voya",
+    "note": "Registrul de hoteluri VOYA (demo): fișe din surse publice, verificate pe 2026-12-15. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "hotels": [
+    {
+      "id": "hotel-mare-garden",
+      "origin": "demo",
+      "name": "Mare Garden",
+      "destinationId": "creta",
+      "area": "Georgioupolis",
+      "description": "Hotel în Georgioupolis, pe coasta de nord-vest a Cretei, între Chania și Rethymno, la câteva minute de mers pe jos de plaja stațiunii.",
+      "facilities": [
+        "piscina-exterioara",
+        "parcare"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.expedia.com/Apokoronas-Hotels-Mare-Garden.h100546222.Hotel-Information",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-mitsis-rodos-maris",
+      "origin": "demo",
+      "name": "Mitsis Rodos Maris",
+      "destinationId": "rodos",
+      "stars": 5,
+      "area": "Kiotari",
+      "description": "Resort all inclusive de 5 stele, direct pe plaja din Kiotari, pe coasta de sud-est a insulei Rodos.",
+      "facilities": [
+        "langa-plaja"
+      ],
+      "media": [],
+      "aliases": [
+        "Mitsis Rodos Maris Resort & Spa"
+      ],
+      "info": {
+        "sourceUrl": "https://www.easyjet.com/en/holidays/greece/rhodes/kiotari/mitsis-rodos-maris",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-ipsos-beach",
+      "origin": "demo",
+      "name": "Ipsos Beach",
+      "destinationId": "corfu",
+      "area": "Ipsos",
+      "address": "Ipsos, 49083 Corfu",
+      "description": "Hotel în stațiunea Ipsos, pe coasta de nord-est a insulei Corfu, aproape de plaja Ipsos.",
+      "facilities": [
+        "piscina-exterioara",
+        "wifi",
+        "parcare",
+        "langa-plaja"
+      ],
+      "media": [],
+      "aliases": [
+        "Ipsos Beach Hotel"
+      ],
+      "info": {
+        "sourceUrl": "https://www.booking.com/hotel/gr/ipsos-beach.html",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-xanadu-resort",
+      "origin": "demo",
+      "name": "Xanadu Resort",
+      "destinationId": "antalya",
+      "area": "Belek",
+      "website": "https://www.xanaduhotels.com.tr/en/xanadu-resort",
+      "description": "Resort în zona turistică Belek, pe coasta mediteraneeană a provinciei Antalya, aproape de mai multe situri istorice.",
+      "facilities": [],
+      "media": [],
+      "aliases": [
+        "Xanadu Resort Hotel"
+      ],
+      "info": {
+        "sourceUrl": "https://www.xanaduhotels.com.tr/en/xanadu-resort",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-bodrum-holiday-resort",
+      "origin": "demo",
+      "name": "Bodrum Holiday Resort & Spa",
+      "destinationId": "bodrum",
+      "area": "İçmeler",
+      "address": "İçmeler Koyu, Kızılağaç Mevkii, Bodrum",
+      "description": "Resort cu plajă proprie în golful İçmeler din peninsula Bodrum, pe coasta egeeană a Turciei.",
+      "facilities": [
+        "plaja-proprie",
+        "piscina-exterioara",
+        "spa",
+        "baie-turceasca",
+        "bar"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.frommers.com/destinations/bodrum/hotels/bodrum-holiday-resort--spa",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-xanadu-makadi-bay",
+      "origin": "demo",
+      "name": "Xanadu Makadi Bay",
+      "destinationId": "hurghada",
+      "stars": 5,
+      "area": "Makadi Bay",
+      "description": "Resort all inclusive de 5 stele pe malul Mării Roșii, în Makadi Bay, la aproximativ 40 de minute de aeroportul din Hurghada.",
+      "facilities": [
+        "plaja-proprie",
+        "piscina-exterioara",
+        "parc-acvatic",
+        "spa",
+        "bar"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.easyjet.com/en/holidays/egypt/hurghada/makadi-bay/xanadu-makadi-bay",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-steigenberger-alcazar",
+      "origin": "demo",
+      "name": "Steigenberger Alcazar",
+      "destinationId": "sharm-el-sheikh",
+      "stars": 5,
+      "area": "Nabq Bay",
+      "website": "https://hrewards.com/en/steigenberger-alcazar-el-sheikh",
+      "description": "Resort de 5 stele al lanțului Steigenberger în Nabq Bay, la aproximativ 15 minute de aeroportul din Sharm el-Sheikh.",
+      "facilities": [
+        "sali-conferinta"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://hrewards.com/en/steigenberger-alcazar-el-sheikh",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-petit-garden-flacalco",
+      "origin": "demo",
+      "name": "Petit Garden Hotel by Flacalco",
+      "destinationId": "mallorca",
+      "stars": 3,
+      "area": "Cala Ratjada",
+      "address": "Carrer Bustamante 39, Cala Ratjada",
+      "description": "Hotel de 3 stele în Cala Ratjada, în nord-estul insulei Mallorca, parte a complexului Flacalco, înconjurat de o grădină mediteraneană.",
+      "facilities": [
+        "piscina-exterioara",
+        "loc-joaca",
+        "aer-conditionat",
+        "wifi",
+        "sali-conferinta",
+        "receptie-non-stop"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.thomascook.com/holidays/spain/balearic-islands/majorca/cala-ratjada/petit-garden-hotel-by-flacalco-5522721/",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-alexandre-gala",
+      "origin": "demo",
+      "name": "Alexandre Gala",
+      "destinationId": "tenerife",
+      "stars": 4,
+      "area": "Playa de las Américas",
+      "address": "Av. del Arquitecto Gómez Cuesta 3, Playa de las Américas, Arona",
+      "description": "Hotel de 4 stele potrivit pentru familii, în Playa de las Américas, în sudul insulei Tenerife, la câteva minute de mers pe jos de plajă.",
+      "facilities": [
+        "piscina-exterioara",
+        "club-copii",
+        "spa",
+        "wifi"
+      ],
+      "media": [],
+      "aliases": [
+        "Alexandre Hotel Gala",
+        "Hotel Gala Tenerife"
+      ],
+      "info": {
+        "sourceUrl": "https://www.jet2holidays.com/canary-islands/tenerife/playa-de-las-americas/alexandre-gala",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-tribe-paris-la-defense",
+      "origin": "demo",
+      "name": "Tribe Paris La Défense Esplanade",
+      "destinationId": "paris",
+      "stars": 4,
+      "area": "La Défense",
+      "address": "11 rue de l'Abreuvoir, 92400 Courbevoie",
+      "website": "https://all.accor.com/hotel/B879/index.en.shtml",
+      "description": "Hotel de 4 stele al grupului Accor, deschis în 2022, la câteva minute de mers pe jos de Esplanade de la Défense.",
+      "facilities": [
+        "restaurant",
+        "bar",
+        "terasa",
+        "coworking"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://all.accor.com/hotel/B879/index.en.shtml",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-abitart",
+      "origin": "demo",
+      "name": "Abitart",
+      "destinationId": "roma",
+      "stars": 4,
+      "area": "Ostiense",
+      "address": "Via Pellegrino Matteucci 10/20, Roma",
+      "website": "https://www.abitarthotel.com/",
+      "description": "Hotel-boutique de 4 stele cu tematică artistică, între cartierele Ostiense și Testaccio din Roma.",
+      "facilities": [],
+      "media": [],
+      "aliases": [
+        "Abitart Hotel",
+        "Hotel Abitart"
+      ],
+      "info": {
+        "sourceUrl": "https://www.turismoroma.it/en/hospitality/abitart-hotel-1",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-comfort-prague-city-east",
+      "origin": "demo",
+      "name": "Comfort Hotel Prague City East",
+      "destinationId": "praga",
+      "stars": 3,
+      "area": "Praga 10",
+      "address": "Bečvářova 14, Praga 10",
+      "description": "Hotel de 3 stele în estul Pragăi, lângă stația de tramvai Solidarita, cu legătură directă spre centrul orașului.",
+      "facilities": [
+        "aer-conditionat",
+        "parcare"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://prague.eu/en/ubytovani/comfort-hotel-prague-city-east",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-as-lisboa",
+      "origin": "demo",
+      "name": "A.S. Lisboa",
+      "destinationId": "lisabona",
+      "stars": 3,
+      "area": "Almirante Reis",
+      "address": "Av. Almirante Reis 188, 1000-055 Lisboa",
+      "description": "Hotel independent de 3 stele, cu 75 de camere, pe bulevardul Almirante Reis, cu acces direct spre centru, aeroport și Parque das Nações.",
+      "facilities": [],
+      "media": [],
+      "aliases": [
+        "Hotel A.S. Lisboa",
+        "Hotel AS Lisboa"
+      ],
+      "info": {
+        "sourceUrl": "https://visitlisboa.com/en/places/hotel-a-s-lisboa",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-cihangir-bosphorus",
+      "origin": "demo",
+      "name": "Cihangir Hotel Bosphorus",
+      "destinationId": "istanbul",
+      "area": "Cihangir, Beyoğlu",
+      "description": "Hotel în cartierul Cihangir din Beyoğlu, la aproximativ 300 m de stația de metrou Taksim, cu terasă cu vedere spre Bosfor.",
+      "facilities": [
+        "terasa",
+        "restaurant",
+        "parcare"
+      ],
+      "media": [],
+      "aliases": [
+        "Cihangir Hotel"
+      ],
+      "info": {
+        "sourceUrl": "https://www.expedia.com/Istanbul-(and-vicinity)-hotels-Cihangir-Hotel-Bosphorus.h7813097.Hotel-information",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-hub-london-tower-bridge",
+      "origin": "demo",
+      "name": "Hub by Premier Inn London Tower Bridge",
+      "destinationId": "londra",
+      "stars": 3,
+      "area": "City of London",
+      "address": "28 Great Tower Street, Londra",
+      "website": "https://www.premierinn.com/gb/en/hotels/england/greater-london/london/hub-london-tower-bridge.html",
+      "description": "Hotel cu camere compacte și moderne, la aproximativ 10 minute de mers pe jos de Tower Bridge și Turnul Londrei. Nu are parcare proprie.",
+      "facilities": [
+        "restaurant",
+        "wifi",
+        "lift"
+      ],
+      "media": [],
+      "aliases": [
+        "hub London Tower Bridge"
+      ],
+      "info": {
+        "sourceUrl": "https://www.premierinn.com/gb/en/hotels/england/greater-london/london/hub-london-tower-bridge.html",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-sulina-international",
+      "origin": "demo",
+      "name": "Hotel Sulina Internațional",
+      "destinationId": "mamaia",
+      "stars": 4,
+      "description": "Hotel de 4 stele în stațiunea Mamaia, aproape de parcul acvatic Aqua Magic. Listările publice dau distanțe diferite până la plajă, așa că nu o precizăm până la confirmare.",
+      "facilities": [],
+      "media": [],
+      "aliases": [
+        "Hotel Sulina International",
+        "Hotel Sulina Internațional Mamaia"
+      ],
+      "info": {
+        "sourceUrl": "https://www.kayak.com/Mamaia-Hotels-Hotel-Sulina-International.2309812.ksp",
+        "verifiedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "hotel-teleferic-grand",
+      "origin": "demo",
+      "name": "Teleferic Grand Hotel",
+      "destinationId": "poiana-brasov",
+      "stars": 4,
+      "area": "Poiana Brașov",
+      "address": "Str. Poiana Soarelui 243, Poiana Brașov",
+      "description": "Hotel de 4 stele în Poiana Brașov, la baza pârtiei Subteleferic, la câteva zeci de metri de telecabină.",
+      "facilities": [
+        "langa-partie",
+        "spa",
+        "piscina-interioara",
+        "restaurant"
+      ],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.booking.com/hotel/ro/teleferic-grand.html",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "pensiunea-argesu",
+      "origin": "demo",
+      "name": "Pensiunea Argeșu",
+      "destinationId": "sinaia",
+      "address": "Calea Prahovei 17-19, Sinaia",
+      "description": "Pensiune pe Calea Prahovei, în Sinaia, pe Valea Prahovei. Listările publice dau categorii diferite, așa că nu afișăm o clasificare până la confirmare.",
+      "facilities": [],
+      "media": [],
+      "aliases": [
+        "Pensiunea Argesu Sinaia"
+      ],
+      "info": {
+        "sourceUrl": "https://www.kayak.com/Sinaia-Hotels-Pensiunea-Argesu.519168.ksp",
+        "verifiedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "hotel-poienita",
+      "origin": "demo",
+      "name": "Hotel Poienița",
+      "destinationId": "baile-felix",
+      "address": "Calea Beiușului 26, Băile Felix",
+      "description": "Hotel în stațiunea balneară Băile Felix, la câțiva kilometri de Oradea. Listările publice se contrazic privind piscina și parcarea, așa că nu le afișăm până la confirmare.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://www.meetings-conventions.com/Meeting-Event-Venues/Baile-Felix-Romania/Convention-Hotel/Poenita-Hotel-p53819074",
+        "verifiedAt": "2026-12-15"
+      }
+    },
+    {
+      "id": "hotel-shipka",
+      "origin": "demo",
+      "name": "Hotel Shipka",
+      "destinationId": "nisipurile-de-aur",
+      "area": "Nisipurile de Aur",
+      "description": "Hotel în stațiunea Nisipurile de Aur, lângă Varna, pe litoralul bulgăresc al Mării Negre.",
+      "facilities": [],
+      "media": [],
+      "info": {
+        "sourceUrl": "https://m.booking.com/hotel/bg/shipka-golden-sands.en-gb.html",
+        "verifiedAt": "2026-12-15"
+      }
+    }
+  ]
+}

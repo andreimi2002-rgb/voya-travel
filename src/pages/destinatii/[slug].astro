@@ -1,0 +1,136 @@
+---
+/**
+ * Pagina unei țări (0.2.5): descriere, „Ce poți vedea” cu hartă, „Când e cel mai bine să mergi”
+ * și ofertele din catalog. Textele sunt scrise de VOYA; sursele sunt afișate.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageCard from '../../components/catalog/PackageCard.astro';
+import CountryMap from '../../components/destinations/CountryMap.astro';
+import { Icon } from '../../components/brand/Icon.tsx';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { countries } from '../../data/countries/countries.ts';
+import { buildCountryPage } from '../../data/countries/view.ts';
+import { plural } from '../../lib/format.ts';
+
+export function getStaticPaths() {
+  return countries.map(c => ({ params: { slug: c.slug } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const page = buildCountryPage(getCatalog().catalog, slug, new Date());
+if (!page) throw new Error(`Destinație inexistentă: ${slug}`);
+const cover = page.image;
+const levelText = { best: 'recomandat', good: 'bun', other: 'mai puțin potrivit' } as const;
+---
+<BaseLayout title={page.name} description={`${page.name}: ce poți vedea și când e cel mai bine să mergi. VOYA Travel — în dezvoltare.`}>
+  <section class="offer-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Navigare">
+        <a href="/destinatii/">Destinații</a> <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.name}</span>
+      </nav>
+
+      <div class="offer-hero__grid">
+        <figure class="offer-hero__media">
+          {cover
+            ? <img src={cover.url} alt={cover.alt} width={cover.width} height={cover.height} />
+            : <div class="country-hero__placeholder" aria-hidden="true"></div>}
+          {cover && (
+            <figcaption>
+              Foto: {cover.credit.author} ·{' '}
+              {cover.credit.licenseUrl ? <a href={cover.credit.licenseUrl} rel="noopener license" target="_blank">{cover.credit.license}</a> : cover.credit.license}
+              {' '}· <a href={cover.credit.sourceUrl} rel="noopener" target="_blank">{cover.credit.source}</a>
+            </figcaption>
+          )}
+        </figure>
+
+        <div class="offer-hero__info">
+          <p class="eyebrow">{page.types.join(' · ')}</p>
+          <h1>{page.name}</h1>
+          <p class="hotel-hero__lead country-tagline">{page.tagline}</p>
+          {page.description.map(p => <p class="country-intro">{p}</p>)}
+          <dl class="hotel-facts">
+            <dt>Oferte</dt>
+            <dd>{page.offerCount > 0 ? plural(page.offerCount, 'ofertă disponibilă', 'oferte disponibile') : 'Nicio ofertă disponibilă acum'}</dd>
+            {page.places.length > 0 && <>
+              <dt>În catalog</dt>
+              <dd class="country-places">{page.places.map((p, i) => <>{i > 0 && ', '}<a href={p.href}>{p.name}</a></>)}</dd>
+            </>}
+          </dl>
+          <div class="hotel-hero__actions">
+            {page.offerCount > 0 && <a class="button" href="#oferte">Vezi ofertele <Icon name="arrow" size={18} /></a>}
+            <a class="button button--ghost" href="#cand">Când să mergi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section country-see" aria-labelledby="ce-vezi">
+    <div class="shell country-see__grid">
+      <div>
+        <p class="eyebrow">De văzut</p>
+        <h2 id="ce-vezi">Ce poți vedea</h2>
+        <ol class="country-highlights">
+          {page.highlights.map(h => (
+            <li><span class="country-highlights__n" aria-hidden="true">{h.n}</span><div><h3>{h.name}</h3><p>{h.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+      <CountryMap page={page} />
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="cand" aria-labelledby="cand-titlu">
+    <div class="shell">
+      <p class="eyebrow">Sezon</p>
+      <h2 id="cand-titlu">Când e cel mai bine să mergi</h2>
+      <p class="country-best__summary">{page.bestTime.summary}</p>
+
+      <ol class="season-strip" aria-label="Calendarul lunilor">
+        {page.bestTime.calendar.map(c => (
+          <li class={`season-strip__m season-strip__m--${c.level}`} title={`${c.name}: ${levelText[c.level]}`}>
+            <span>{c.short}</span><span class="visually-hidden">: {levelText[c.level]}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="season-legend" aria-hidden="true">
+        <li><span class="season-legend__key season-strip__m--best"></span>Recomandat</li>
+        <li><span class="season-legend__key season-strip__m--good"></span>Bun</li>
+        <li><span class="season-legend__key season-strip__m--other"></span>Mai puțin potrivit</li>
+      </ul>
+
+      <div class="season-advice">
+        {page.bestTime.advice.map((a, i) => (
+          <article>
+            <p class="eyebrow">{page.bestTime.adviceLabels[i]}</p>
+            <h3>{a.when}</h3>
+            <p>{a.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="country-best__crowds"><strong>Aglomerație.</strong> {page.bestTime.crowds}</p>
+    </div>
+  </section>
+
+  <section class="section hotel-offers" id="oferte" aria-labelledby="oferte-titlu">
+    <div class="shell">
+      <h2 id="oferte-titlu">Oferte în {page.name}</h2>
+      {page.packages.length
+        ? <div class="package-grid">{page.packages.map(c => <PackageCard card={c} />)}</div>
+        : <p class="muted">Nu avem acum oferte pentru {page.name}. Poți cere o ofertă personalizată din configurator.</p>}
+      <p class="country-offers__more"><a class="link-arrow" href={page.offersHref}>Caută în catalog <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="section country-sources" aria-labelledby="surse">
+    <div class="shell">
+      <h2 id="surse">Surse</h2>
+      <p class="muted">Textele sunt scrise de VOYA Travel. Informațiile despre obiective au fost verificate în:</p>
+      <ul>
+        {page.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label} ↗</a></li>)}
+      </ul>
+      <a class="button button--ghost" href="/destinatii/">Toate destinațiile</a>
+    </div>
+  </section>
+</BaseLayout>
