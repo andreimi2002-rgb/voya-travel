@@ -1,0 +1,27 @@
+---
+/**
+ * Harta statică a țării (SVG din Natural Earth, domeniu public), cu locurile din „Ce poți vedea” numerotate.
+ * Fără servicii externe de hărți, chei API sau cookie-uri.
+ */
+import type { CountryPage } from '../../data/countries/view.ts';
+
+const { page } = Astro.props as { page: CountryPage };
+const { map, highlights } = page;
+// Mărimea marcajelor e relativă la hartă, ca să arate la fel pe orice țară.
+const r = Math.round(map.width / 48);
+---
+<figure class="country-map">
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-labelledby={`harta-${page.slug}`}>
+    <title id={`harta-${page.slug}`}>Harta: {page.name}, cu locurile numerotate din lista „Ce poți vedea”.</title>
+    <rect class="country-map__sea" width={map.width} height={map.height} />
+    <path class="country-map__neighbors" d={map.neighbors} />
+    <path class="country-map__land" d={map.land} />
+    {highlights.map(h => (
+      <g class="country-map__pin">
+        <circle cx={h.x} cy={h.y} r={r} />
+        <text x={h.x} y={h.y} dy=".35em" text-anchor="middle" font-size={r * 1.15}>{h.n}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Hartă orientativă. Contururi: Natural Earth (domeniu public).</figcaption>
+</figure>

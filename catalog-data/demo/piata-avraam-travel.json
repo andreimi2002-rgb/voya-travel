@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "supplierId": "piata-avraam-travel",
+    "note": "RESEARCH DE PIAȚĂ — oferte publice observate la Avraam Travel pe 2026-12-15. Nu sunt oferte VOYA. Date demo, interzise în producție.",
+    "generator": "scripts/demo/generate-catalog.ts"
+  },
+  "suppliers": [
+    {
+      "id": "piata-avraam-travel",
+      "name": "Avraam Travel",
+      "origin": "demo",
+      "active": true
+    }
+  ],
+  "destinations": [],
+  "hotels": [
+    {
+      "id": "h-cz-nisipuri",
+      "origin": "demo",
+      "name": "Hotel Shipka",
+      "destinationId": "nisipurile-de-aur",
+      "stars": 4,
+      "facilities": [],
+      "media": []
+    }
+  ],
+  "packages": [
+    {
+      "id": "demo-cz-nisipuri",
+      "origin": "demo",
+      "source": {
+        "supplierId": "piata-avraam-travel",
+        "externalId": "DEMO-CZ-NISIPURI",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "productType": "sejur",
+      "title": "Sejur la Nisipurile de Aur cu autocarul",
+      "destinationIds": [
+        "nisipurile-de-aur"
+      ],
+      "hotelIds": [
+        "h-cz-nisipuri"
+      ],
+      "nights": 4,
+      "transport": "autocar",
+      "mealPlan": "all-inclusive",
+      "inclusions": [
+        "Transport cu autocarul din București",
+        "4 nopți cu all inclusive",
+        "Însoțitor de grup",
+        "Taxe de drum, pod și parcare"
+      ],
+      "exclusions": [
+        "Cheltuieli personale",
+        "Intrări la obiective"
+      ],
+      "conditions": "Ofertă observată la Avraam Travel pe 15 decembrie 2026, în scop de research. VOYA nu o comercializează; prețul și disponibilitatea se pot schimba.",
+      "status": "active"
+    }
+  ],
+  "offers": [
+    {
+      "id": "demo-cz-nisipuri-20270704",
+      "origin": "demo",
+      "packageId": "demo-cz-nisipuri",
+      "source": {
+        "supplierId": "piata-avraam-travel",
+        "externalId": "DEMO-CZ-NISIPURI-2027-07-04",
+        "channel": "manual",
+        "importedAt": "2026-12-15T12:00:00Z"
+      },
+      "departureDate": "2027-07-04",
+      "returnDate": "2027-07-08",
+      "departureCity": "București",
+      "occupancy": {
+        "adults": 2,
+        "childrenAges": []
+      },
+      "price": {
+        "amount": 295,
+        "currency": "EUR",
+        "basis": "per-person",
+        "taxesIncluded": true
+      },
+      "availability": "on-request",
+      "verifiedAt": "2026-12-15T12:00:00Z",
+      "expiresAt": "2027-07-03T23:59:59Z",
+      "observation": {
+        "seller": "Avraam Travel",
+        "url": "https://avraamtravel.ro/early-booking-5-zile-nisipurile-de-aur-2027-all-inclusive/",
+        "observedAt": "2026-12-15T12:00:00Z",
+        "fromPrice": false,
+        "notes": [
+          "Cameră dublă cu vedere la parc; supliment de cameră single 110 €.",
+          "Tariful early booking era anunțat ca valabil până la 30.11.2026 — de reconfirmat."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+import { primaryNav, site } from '../../config/site.ts';
+import { categories } from '../../data/categories.ts';
+import Logo from '../brand/Logo.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo tone="light" slogan />
+        <p>Agenție de turism în curs de înființare. Vom comercializa pachete turistice ale tour-operatorilor parteneri, după semnarea contractelor de colaborare.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Vacanțe</h2>
+        <ul>{categories.map(c => <li><a href="/#vacante">{c.label}</a></li>)}</ul>
+      </div>
+      <div class="site-footer__col">
+        <h2>VOYA</h2>
+        <ul>
+          <li><a href="/#configurator">Configurator de vacanțe</a></li>
+          <li><a href="/pachete/">Pachete (catalog demonstrativ)</a></li>
+          {primaryNav.slice(2).map(i => <li><a href={i.href}>{i.label}</a></li>)}
+          <li><a href="/credite-foto/">Credite foto</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2>Informații legale</h2>
+        <ul class="site-footer__pending">
+          <li>Datele de identificare ale firmei</li>
+          <li>Licența de turism</li>
+          <li>Termeni și condiții</li>
+          <li>Politica de confidențialitate</li>
+        </ul>
+        <p class="site-footer__note">Vor fi publicate după finalizarea formalităților de înființare.</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© {year} {site.name} · nume de brand provizoriu</span>
+      <span>Prototip v{site.version} · fără rezervări, plăți sau colectare de date personale</span>
+      <a href="#continut">Înapoi sus ↑</a>
+    </div>
+  </div>
+</footer>

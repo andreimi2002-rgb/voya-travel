@@ -1,0 +1,3 @@
+# Preview privat — indexarea nu este permisă.
+User-agent: *
+Disallow: /
