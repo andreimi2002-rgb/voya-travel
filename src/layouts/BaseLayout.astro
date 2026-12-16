@@ -6,6 +6,7 @@ import '../styles/index.css';
 import { site } from '../config/site.ts';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import ContactWidget from '../components/layout/ContactWidget.astro';
 
 type Props = { title?: string; description?: string };
 const {
@@ -37,6 +38,7 @@ const {
       <slot />
     </main>
     <Footer />
+    <ContactWidget />
     <script>
       // Animație discretă la apariția secțiunilor ([data-reveal]). Conținutul rămâne vizibil fără JS
       // sau când utilizatorul preferă mișcare redusă.

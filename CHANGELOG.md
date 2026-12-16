@@ -19,6 +19,10 @@
   - simbolul „V” din două panglici teal, cu pin de hartă, și „voya travel” mai mare, redesenate vectorial;
   - sloganul „Vezi lumea. Altfel.” înlocuiește „Lumea te așteaptă.”: în sigla din subsol, în titlul paginii principale, în titlul ferestrei și pe pagina 404;
   - fișierele din `public/brand/`, faviconul și iconițele au fost refăcute (`voya-simbol-dark.svg` a fost scos, au apărut variantele cu slogan). Detalii în `docs/BRAND.md`.
+- **Homepage: ofertele înaintea configuratorului** (decizia proprietarului, 16.12.2026):
+  - după hero apar 6 oferte valabile, câte una din fiecare tip pe rând, cu numărul de oferte pe tip și butonul „Toate ofertele”. Secțiunea ia datele din catalog, deci afișează automat ofertele reale când acestea înlocuiesc ofertele observate. Fără oferte, arată un mesaj de așteptare. Înlocuiește caseta „Catalog”;
+  - configuratorul este ascuns și se deschide la click pe „Configurator” (antet), „Configurează vacanța”, un tip de vacanță, o destinație sau orice link spre `/#configurator`. Are buton „Ascunde configuratorul”.
+- **Fereastra „Contact”** pe toate paginile, cu file pentru „Scrie-ne” (cererea vizitatorului, trimisă din WhatsApp-ul lui către numărul agenției) și „Telefon și e-mail”. Datele de contact sunt goale până la confirmare; până atunci se vede doar mesajul compus. Detalii în `docs/CONTACT.md`.
 - **Vremea pe luni a fost scoasă complet** (decizia proprietarului, 16.12.2026): graficele, datele calculate și scriptul de calcul. Pe pagini rămâne „Când e cel mai bine să mergi”, ale cărei recomandări au fost verificate în dezvoltare pe mediile ERA5-Land/ERA5 (1991–2020).
 
 ## 0.2.4 — Pagini de hotel (15.12.2026, branch `feat/hotels-024`, nepublicat)

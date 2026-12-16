@@ -260,3 +260,21 @@ export function mediaCredits(catalog: Catalog): { place: string; media: MediaAss
     ...catalog.hotels.flatMap(h => h.media.map(media => ({ place: h.name, media }))),
   ];
 }
+
+/**
+ * Ofertele recomandate pe homepage: numai pachete cu plecări valabile, alese pe rând din fiecare grupă
+ * (charter, circuit, city break, cazare), ca să se vadă varietatea; plus numărul de oferte pe grupă.
+ */
+export function pickHomeOffers(catalog: Catalog, now: Date, limit: number) {
+  const cards = buildPackageCards(catalog, now).filter(c => !c.expired);
+  const byGroup = packageGroups.map(g => ({ ...g, cards: cards.filter(c => c.group === g.id) }));
+  const featured: PackageCard[] = [];
+  for (let i = 0; featured.length < limit && byGroup.some(g => g.cards[i]); i++) {
+    for (const g of byGroup) if (g.cards[i] && featured.length < limit) featured.push(g.cards[i]);
+  }
+  return {
+    featured,
+    groups: byGroup.filter(g => g.cards.length > 0).map(g => ({ id: g.id, label: g.label, count: g.cards.length })),
+    total: cards.length,
+  };
+}

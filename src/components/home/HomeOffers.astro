@@ -1,0 +1,49 @@
+---
+/**
+ * Ofertele de pe homepage, imediat după hero (decizia proprietarului, 16.12.2026: în locul configuratorului).
+ * Vin din catalog: acum ofertele observate în piață (date demo, numai în preview); după semnarea contractelor,
+ * aceeași secțiune afișează automat pachetele reale ale tour-operatorilor, fără modificări în interfață.
+ */
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { pickHomeOffers } from '../../catalog/view.ts';
+import { countDemo } from '../../catalog/environment.ts';
+import PackageCard from '../catalog/PackageCard.astro';
+import { Icon } from '../brand/Icon.tsx';
+
+const { catalog } = getCatalog();
+const { featured, groups, total } = pickHomeOffers(catalog, new Date(), 6);
+const isDemo = countDemo(catalog) > 0;
+---
+<section class="section home-offers" id="oferte" aria-labelledby="oferte-title">
+  <div class="shell">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">Oferte {isDemo && <span class="demo-badge demo-badge--observed">Oferte observate</span>}</p>
+        <h2 id="oferte-title">{total > 0 ? 'Vacanțe de ales acum.' : 'Ofertele vin în curând.'}</h2>
+      </div>
+      <p class="section-heading__lead">
+        {total === 0
+          ? 'Aici vor apărea pachetele tour-operatorilor parteneri, după semnarea contractelor de colaborare. Până atunci, spune-ne ce îți dorești și te contactăm noi.'
+          : isDemo
+            ? 'Oferte reale, observate la agenții din România și afișate ca reper de piață. Le vom înlocui cu pachetele tour-operatorilor parteneri după semnarea contractelor.'
+            : 'Pachete de la tour-operatorii parteneri, cu plecări disponibile.'}
+      </p>
+    </div>
+
+    {total > 0 && (
+      <>
+        <ul class="home-offers__groups" aria-label="Tipuri de oferte">
+          {groups.map(g => <li><a href={`/pachete/?tip=${g.id}#rezultate`}>{g.label} <strong>{g.count}</strong></a></li>)}
+        </ul>
+        <div class="package-grid">{featured.map(c => <PackageCard card={c} />)}</div>
+      </>
+    )}
+
+    <div class="home-offers__actions">
+      {total > 0 && <a class="button" href="/pachete/">Toate ofertele ({total}) <Icon name="arrow" size={18} /></a>}
+      <a class="button button--ghost" href="/#configurator" data-planner-open data-planner-anchor aria-controls="configurator-panel" aria-expanded="false">
+        Configurator de vacanțe
+      </a>
+    </div>
+  </div>
+</section>

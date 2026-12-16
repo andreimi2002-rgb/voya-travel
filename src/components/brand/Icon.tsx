@@ -1,6 +1,6 @@
 import type { CategoryIcon } from '../../data/categories.ts';
 
-type IconName = CategoryIcon | 'arrow' | 'arrow-down' | 'menu' | 'close' | 'minus' | 'plus' | 'check' | 'compass' | 'shield' | 'chat';
+type IconName = CategoryIcon | 'arrow' | 'arrow-down' | 'menu' | 'close' | 'minus' | 'plus' | 'check' | 'compass' | 'shield' | 'chat' | 'phone' | 'mail';
 
 const paths: Record<IconName, string> = {
   sun: 'M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
@@ -21,6 +21,8 @@ const paths: Record<IconName, string> = {
   compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5 5-2Z',
   shield: 'M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Zm-3 9 2 2 4-4',
   chat: 'M5 18.5V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8l-3 2.5ZM9 9h6m-6 3h4',
+  phone: 'M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z',
+  mail: 'M4 6h16v12H4V6Zm0 0 8 6.5L20 6',
 };
 
 export function Icon({ name, size = 22, className }: { name: IconName; size?: number; className?: string }) {
