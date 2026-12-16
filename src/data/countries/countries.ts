@@ -2,8 +2,8 @@
  * Paginile de destinație (0.2.5): conținut editorial VOYA, câte o pagină pentru fiecare țară din catalog.
  *
  * - Textele sunt scrise de VOYA, nu copiate. Faptele verificabile (obiective, statut UNESCO) au surse în `sources`.
- * - „Când e cel mai bine să mergi” se sprijină pe mediile lunare din `climate.generated.json` (afișate pe pagină)
- *   și pe tiparele generale de aglomerație (vacanțele școlare și sezonul de vârf).
+ * - „Când e cel mai bine să mergi” se sprijină pe mediile climatice lunare (ERA5/ERA5-Land, 1991–2020, consultate în
+ *   dezvoltare, 16.12.2026; nu se mai afișează) și pe tiparele generale de aglomerație (vacanțele școlare și sezonul de vârf).
  * - Nu sunt date demo: conținutul poate rămâne și în producție. Ofertele afișate vin din catalog.
  * - `name` trebuie să fie identic cu `country` din destinațiile catalogului (legătura cu ofertele).
  */
@@ -25,8 +25,6 @@ export type Country = {
   description: string[];
   types: HolidayType[];
   highlights: Highlight[];
-  /** Id-ul punctului de vreme din climate-stations.ts (unul pe țară; decizia proprietarului, 16.12.2026). */
-  climate: string[];
   bestTime: {
     summary: string;
     /** Lunile recomandate (1–12) și cele bune, pentru calendarul vizual. */
@@ -57,7 +55,6 @@ export const countries: readonly Country[] = [
       { name: 'Lindos, Rodos', text: 'Sat alb sub o acropolă antică, deasupra golfului; orașul medieval Rodos este patrimoniu UNESCO.', lat: 36.0917, lon: 28.0883 },
       { name: 'Corfu', text: 'Orașul vechi cu influențe venețiene, patrimoniu UNESCO, și golfuri verzi precum Paleokastritsa.', lat: 39.6243, lon: 19.9217 },
     ],
-    climate: ['creta'],
     bestTime: {
       summary: 'Pentru plajă, iunie și septembrie: marea e caldă, iar căldura și aglomerația sunt mai mici decât în iulie–august. Pentru circuite, aprilie–mai și octombrie.',
       best: [6, 9], good: [5, 7, 8, 10],
@@ -86,7 +83,6 @@ export const countries: readonly Country[] = [
       { name: 'Antalya', text: 'Centrul vechi Kaleiçi, cu portul roman și Poarta lui Hadrian; stațiunile Belek, Side și Kemer sunt aproape.', lat: 36.8841, lon: 30.7056 },
       { name: 'Bodrum', text: 'Castelul Sfântul Petru, cu Muzeul de Arheologie Subacvatică, și golfurile peninsulei.', lat: 37.0344, lon: 27.4305 },
     ],
-    climate: ['antalya'],
     bestTime: {
       summary: 'Pe Riviera Turcească, din mai până în octombrie; iunie și septembrie îmbină marea caldă cu o căldură mai suportabilă. Istanbulul și Capadocia se vizitează cel mai bine primăvara și toamna.',
       best: [6, 9, 10], good: [5, 7, 8],
@@ -115,7 +111,6 @@ export const countries: readonly Country[] = [
       { name: 'Muntele Sinai', text: 'Mănăstirea Sfânta Ecaterina, la poalele muntelui; urcarea se face de obicei noaptea, pentru răsărit.', lat: 28.5392, lon: 33.975 },
       { name: 'Abu Simbel', text: 'Templele lui Ramses al II-lea, mutate în anii ’60 pentru a fi salvate de apele lacului Nasser.', lat: 22.3372, lon: 31.6258 },
     ],
-    climate: ['hurghada'],
     bestTime: {
       summary: 'Martie–mai și octombrie–noiembrie: cald, dar fără arșița verii. Iarna e plăcută pentru excursii, dar apa e mai răcoroasă și serile sunt reci.',
       best: [3, 4, 5, 10, 11], good: [1, 2, 6, 9, 12],
@@ -144,7 +139,6 @@ export const countries: readonly Country[] = [
       { name: 'Mallorca', text: 'Catedrala din Palma, munții Tramuntana și golfuri mici (cala) cu apă turcoaz.', lat: 39.5696, lon: 2.6502 },
       { name: 'Teide, Tenerife', text: 'Parcul național cu cel mai înalt vârf al Spaniei (3.715 m), accesibil parțial cu telecabina.', lat: 28.2724, lon: -16.6425 },
     ],
-    climate: ['mallorca'],
     bestTime: {
       summary: 'Pentru Mallorca, iunie și septembrie; pentru Tenerife, oricând, inclusiv iarna. Andaluzia și orașele mari se vizitează cel mai bine primăvara și toamna.',
       best: [5, 6, 9, 10], good: [4, 7, 8, 11],
@@ -173,7 +167,6 @@ export const countries: readonly Country[] = [
       { name: 'Coasta Amalfi', text: 'Positano, Amalfi și Ravello, sate pe faleză legate de un drum panoramic.', lat: 40.634, lon: 14.6027 },
       { name: 'Taormina, Sicilia', text: 'Teatrul antic cu vedere spre mare și spre vulcanul Etna.', lat: 37.8526, lon: 15.288 },
     ],
-    climate: ['roma'],
     bestTime: {
       summary: 'Aprilie–iunie și septembrie–octombrie: temperaturi bune pentru mers pe jos și cozi mai scurte decât vara.',
       best: [4, 5, 9, 10], good: [3, 6, 11],
@@ -202,7 +195,6 @@ export const countries: readonly Country[] = [
       { name: 'Coimbra', text: 'Universitate veche, cu Biblioteca Joanina, pe un deal deasupra râului Mondego.', lat: 40.2073, lon: -8.426 },
       { name: 'Algarve', text: 'Faleze aurii, grote marine și plaje în sudul țării, în jurul orașului Lagos.', lat: 37.089, lon: -8.668 },
     ],
-    climate: ['lisabona'],
     bestTime: {
       summary: 'Din aprilie până în octombrie; mai, iunie și septembrie sunt cele mai echilibrate luni. Iarna e blândă, dar ploioasă.',
       best: [5, 6, 9], good: [4, 7, 8, 10],
@@ -231,7 +223,6 @@ export const countries: readonly Country[] = [
       { name: 'Aït Ben Haddou', text: 'Ksar fortificat din lut pe vechiul drum al caravanelor, lângă Ouarzazate; patrimoniu UNESCO.', lat: 31.047, lon: -7.129 },
       { name: 'Casablanca', text: 'Moscheea Hassan al II-lea, construită pe malul oceanului.', lat: 33.6084, lon: -7.6325 },
     ],
-    climate: ['marrakech'],
     bestTime: {
       summary: 'Martie–mai și septembrie–noiembrie: zile calde, dar nu toride. Vara, Marrakech și deșertul sunt foarte fierbinți; iarna nopțile sunt reci.',
       best: [3, 4, 5, 10, 11], good: [2, 9, 12],
@@ -259,7 +250,6 @@ export const countries: readonly Country[] = [
       { name: 'Durmitor', text: 'Parc național cu munți, Lacul Negru și canionul râului Tara; patrimoniu UNESCO.', lat: 43.15, lon: 19.0833 },
       { name: 'Lacul Skadar', text: 'Cel mai mare lac din Balcani, parc național, cu sate de pescari și multe specii de păsări.', lat: 42.2333, lon: 19.15 },
     ],
-    climate: ['kotor'],
     bestTime: {
       summary: 'Iunie și septembrie pentru mare; mai și octombrie pentru circuite. Iarna, zona golfului Kotor este printre cele mai ploioase din Europa.',
       best: [6, 9], good: [5, 7, 8, 10],
@@ -288,7 +278,6 @@ export const countries: readonly Country[] = [
       { name: 'Amman', text: 'Citadela de pe dealul Jabal al-Qal’a și teatrul roman din centru.', lat: 31.9539, lon: 35.9349 },
       { name: 'Aqaba', text: 'Port la Marea Roșie, cu recife bune pentru snorkeling.', lat: 29.5321, lon: 35.0063 },
     ],
-    climate: ['petra'],
     bestTime: {
       summary: 'Martie–mai și septembrie–noiembrie. Vara, Petra și Wadi Rum sunt foarte calde; iarna poate fi frig la Petra și Amman.',
       best: [3, 4, 5, 10, 11], good: [9],
@@ -316,7 +305,6 @@ export const countries: readonly Country[] = [
       { name: 'Strasbourg', text: 'Catedrala gotică și cartierul Petite France, în Alsacia.', lat: 48.5818, lon: 7.751 },
       { name: 'Nisa', text: 'Promenade des Anglais și orașul vechi; Cannes și Monaco sunt aproape.', lat: 43.695, lon: 7.265 },
     ],
-    climate: ['paris'],
     bestTime: {
       summary: 'Aprilie–iunie și septembrie–octombrie pentru Paris și circuite. Decembrie are târgurile de Crăciun, în special în Alsacia.',
       best: [5, 6, 9], good: [4, 7, 8, 10, 12],
@@ -345,7 +333,6 @@ export const countries: readonly Country[] = [
       { name: 'Brno', text: 'Al doilea oraș al țării, cu Vila Tugendhat, patrimoniu UNESCO.', lat: 49.1951, lon: 16.6068 },
       { name: 'Elveția Boemiei', text: 'Parc național cu formațiuni de gresie și arcada naturală Pravčická brána.', lat: 50.882, lon: 14.281 },
     ],
-    climate: ['praga'],
     bestTime: {
       summary: 'Mai–iunie și septembrie: vreme plăcută pentru plimbări. Decembrie are târgurile de Crăciun, dar e frig.',
       best: [5, 6, 9], good: [4, 7, 8, 10, 12],
@@ -373,7 +360,6 @@ export const countries: readonly Country[] = [
       { name: 'Edinburgh', text: 'Castelul de pe stâncă și Royal Mile, în capitala Scoției.', lat: 55.9486, lon: -3.1999 },
       { name: 'Lake District', text: 'Lacuri și munți în nord-vestul Angliei; parc național și patrimoniu UNESCO.', lat: 54.4609, lon: -3.0886 },
     ],
-    climate: ['londra'],
     bestTime: {
       summary: 'Mai–septembrie, cu zile lungi și temperaturi plăcute; ploaia poate apărea în orice lună. Decembrie e potrivit pentru atmosfera de sărbători.',
       best: [5, 6, 7, 8, 9], good: [4, 10, 12],
@@ -402,7 +388,6 @@ export const countries: readonly Country[] = [
       { name: 'Mamaia', text: 'Stațiune între Marea Neagră și lacul Siutghiol, lângă Constanța.', lat: 44.247, lon: 28.62 },
       { name: 'Băile Felix', text: 'Stațiune balneară cu ape termale, lângă Oradea.', lat: 46.9989, lon: 21.985 },
     ],
-    climate: ['mamaia'],
     bestTime: {
       summary: 'Pentru litoral, iulie și august (iunie și septembrie sunt mai liniștite). Pentru munte, ianuarie–februarie pentru schi și iunie–septembrie pentru drumeții.',
       best: [7, 8], good: [1, 2, 6, 9],
@@ -432,7 +417,6 @@ export const countries: readonly Country[] = [
       { name: 'Veliko Tărnovo', text: 'Fostă capitală medievală, cu cetatea Țarevets.', lat: 43.0757, lon: 25.6172 },
       { name: 'Bansko', text: 'Stațiune de schi la poalele munților Pirin.', lat: 41.8383, lon: 23.4885 },
     ],
-    climate: ['nisipurile-de-aur'],
     bestTime: {
       summary: 'Pentru litoral, iulie și august, cu iunie și septembrie ca variante mai liniștite și adesea mai ieftine. Pentru schi, ianuarie–februarie.',
       best: [7, 8], good: [1, 2, 6, 9],

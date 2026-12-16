@@ -6,11 +6,7 @@
   - o descriere și „Ce poți vedea”: 6–7 obiective, scrise de VOYA, cu sursele notate (oficiile de turism, lista UNESCO);
   - o hartă statică SVG cu obiectivele numerotate, generată din Natural Earth (domeniu public), fără servicii de hărți, chei API sau cookie-uri;
   - „Când e cel mai bine să mergi”: recomandarea, un calendar pe luni, sfaturi pe tipuri de vacanță și aglomerația;
-  - vremea pe luni: grafic cu temperaturile aerului și ale apei, grafic separat cu precipitațiile, tabel cu valorile;
   - ofertele din catalog pentru țara respectivă și linkul spre căutare.
-- **Vremea** este calculată o singură dată și salvată în date (`src/data/countries/climate.generated.json`). Site-ul nu face apeluri la vizită.
-  - Aer: ERA5-Land (temperaturi) și ERA5 (precipitații), media 1991–2020, prin Open-Meteo.
-  - Apă: Open-Meteo Marine, media 2023–2025.
 - **„Destinația zilei”** pe homepage, în locul ilustrației din hero.
   - Lista se pregătește la build: numai destinațiile cu fotografie documentată și ofertă valabilă.
   - Browserul alege destinația după data zilei și sare peste cele expirate între timp, fără build zilnic. Ilustrația rămâne ca rezervă.
@@ -23,7 +19,7 @@
   - simbolul „V” din două panglici teal, cu pin de hartă, și „voya travel” mai mare, redesenate vectorial;
   - sloganul „Vezi lumea. Altfel.” înlocuiește „Lumea te așteaptă.”: în sigla din subsol, în titlul paginii principale, în titlul ferestrei și pe pagina 404;
   - fișierele din `public/brand/`, faviconul și iconițele au fost refăcute (`voya-simbol-dark.svg` a fost scos, au apărut variantele cu slogan). Detalii în `docs/BRAND.md`.
-- **Vremea pe luni: o singură stație pe țară.** A doua stație (Atena, Istanbul, sudul insulei Tenerife, Sinaia) a fost scoasă complet, cu tot cu datele ei.
+- **Vremea pe luni a fost scoasă complet** (decizia proprietarului, 16.12.2026): graficele, datele calculate și scriptul de calcul. Pe pagini rămâne „Când e cel mai bine să mergi”, ale cărei recomandări au fost verificate în dezvoltare pe mediile ERA5-Land/ERA5 (1991–2020).
 
 ## 0.2.4 — Pagini de hotel (15.12.2026, branch `feat/hotels-024`, nepublicat)
 

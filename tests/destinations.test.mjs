@@ -4,37 +4,23 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { loadCatalogFiles } from '../src/catalog/load-files.ts';
 import { countries } from '../src/data/countries/countries.ts';
-import { climateStations } from '../src/data/countries/climate-stations.ts';
 import { projection } from '../src/data/countries/map.ts';
-import { buildCountryCards, buildCountryPage, buildDailyPicks, climateMeta, countrySlugOf } from '../src/data/countries/view.ts';
+import { buildCountryCards, buildCountryPage, buildDailyPicks, countrySlugOf } from '../src/data/countries/view.ts';
 import { dayNumber, pickForDay } from '../src/data/countries/daily.ts';
-import climate from '../src/data/countries/climate.generated.json' with { type: 'json' };
 import maps from '../src/data/countries/maps.generated.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('../catalog-data/', import.meta.url));
 const { catalog } = loadCatalogFiles(root, 'preview');
 const NOW = new Date('2026-12-16T12:00:00Z');
 
-test('fiecare țară din catalog are o pagină de destinație, cu hartă și date de vreme', () => {
+test('fiecare țară din catalog are o pagină de destinație, cu hartă, fără vreme pe luni', () => {
   for (const d of catalog.destinations) assert.ok(countrySlugOf(d.country), `${d.country} fără pagină`);
   assert.equal(new Set(countries.map(c => c.slug)).size, countries.length);
   for (const c of countries) {
     assert.match(c.slug, /^[a-z-]+$/);
     assert.ok(maps.maps[c.slug]?.land, `${c.slug} fără hartă`);
-    assert.equal(c.climate.length, 1, `${c.slug}: un singur punct de vreme`);
-    for (const id of c.climate) {
-      const s = climateStations.find(x => x.id === id);
-      assert.equal(s?.country, c.slug, `${id} aparține altei țări`);
-      const months = climate.stations[id]?.months;
-      assert.equal(months?.length, 12, `${id} fără 12 luni`);
-      for (const m of months) {
-        assert.ok(Number.isFinite(m.tmax) && Number.isFinite(m.tmin) && m.tmax > m.tmin, `${id}: temperaturi invalide`);
-        assert.ok(m.precip >= 0 && m.rainyDays >= 0 && m.rainyDays <= 31);
-        assert.equal(m.sea !== undefined, Boolean(s.sea), `${id}: temperatura apei`);
-      }
-    }
+    assert.equal('climate' in c, false, `${c.slug}: vremea pe luni a fost scoasă (decizia proprietarului, 16.12.2026)`);
   }
-  assert.match(climateMeta.air.period, /1991–2020/);
 });
 
 test('conținutul editorial: luni valide, surse https, obiectivele pe hartă', () => {
@@ -52,14 +38,14 @@ test('conținutul editorial: luni valide, surse https, obiectivele pe hartă', (
   }
 });
 
-test('pagina unei țări: obiective numerotate pe hartă, calendar, vreme și ofertele din catalog', () => {
+test('pagina unei țări: obiective numerotate pe hartă, calendar și ofertele din catalog', () => {
   const page = buildCountryPage(catalog, 'grecia', NOW);
   const { width, height } = projection(countries.find(c => c.slug === 'grecia').map.bounds);
   assert.equal(page.highlights[0].n, 1);
   assert.ok(page.highlights.every(h => h.x >= 0 && h.x <= width && h.y >= 0 && h.y <= height));
   assert.equal(page.bestTime.calendar.length, 12);
   assert.equal(page.bestTime.calendar[5].level, 'best'); // iunie
-  assert.equal(page.climate.length, 1);
+  assert.equal('climate' in page, false);
   assert.ok(page.packages.length >= 4, 'Grecia are mai multe oferte în catalog');
   assert.ok(page.packages.every(p => !p.expired));
   assert.equal(page.offerCount, page.packages.length);

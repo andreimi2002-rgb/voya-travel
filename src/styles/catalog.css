@@ -441,35 +441,6 @@ details[open] > .search-form__toggle::after { transform: rotate(-135deg); }
 .season-advice .eyebrow { margin: 0; }
 .country-best__crowds { margin: 28px 0 0; max-width: 70ch; }
 
-.country-climate { display: grid; gap: 32px; margin-top: 24px; max-width: 760px; }
-.country-climate__intro { max-width: 70ch; }
-.country-climate__source { font-size: 0.82rem; margin-top: 24px; max-width: 90ch; }
-.climate { margin: 0; background: #fff; border-radius: var(--radius-m); padding: 20px 20px 16px; box-shadow: var(--shadow-card); }
-.climate__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; margin-bottom: 8px; }
-.climate__head h3 { margin: 0; font-size: 1.1rem; }
-.climate__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--c-muted); }
-.climate__legend li { display: flex; align-items: center; gap: 6px; }
-.climate__key { display: inline-block; }
-.climate__key--air { width: 10px; height: 16px; border-radius: 4px; background: #ea580c; }
-.climate__key--sea { width: 10px; height: 10px; border-radius: 50%; background: #0891b2; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #cbd5e1; }
-.climate__plot svg { width: 100%; height: auto; display: block; overflow: visible; }
-.climate__grid line { stroke: #e2e8f0; stroke-width: 1; }
-.climate__grid text, .climate__month { fill: var(--c-muted); font-size: 13px; font-family: var(--f-body); }
-.climate__label { fill: var(--c-text); font-size: 13px; font-weight: 700; font-family: var(--f-body); }
-.climate__hit { fill: transparent; }
-.climate__col { cursor: default; outline: none; }
-.climate__col.is-active .climate__hit, .climate__col:focus-visible .climate__hit { fill: #f1f5f9; }
-.climate__air { fill: #ea580c; }
-.climate__sea { fill: #0891b2; stroke: #fff; stroke-width: 2; }
-.climate__rain { fill: #64748b; }
-.climate__sub { margin: 14px 0 0; font-size: 0.8rem; color: var(--c-muted); }
-.climate__tip { margin: 8px 0 0; min-height: 2.6em; font-size: 0.85rem; }
-.climate__table { margin-top: 8px; font-size: 0.85rem; }
-.climate__table summary { cursor: pointer; color: var(--c-terracotta-ink); font-weight: 600; }
-.table-scroll { overflow-x: auto; }
-.climate__table table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-.climate__table th, .climate__table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--c-line); white-space: nowrap; }
-.climate__table th[scope="row"], .climate__table thead th:first-child { text-align: left; text-transform: capitalize; }
 .country-offers__more { margin-top: 24px; }
 .country-sources ul { margin: 12px 0 24px; padding-left: 1.2em; }
 
@@ -481,5 +452,4 @@ details[open] > .search-form__toggle::after { transform: rotate(-135deg); }
 @media (max-width: 560px) {
   .season-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .season-strip__m { border-radius: 0 !important; }
-  .climate { padding: 16px 12px 12px; }
 }

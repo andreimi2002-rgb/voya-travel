@@ -7,8 +7,6 @@ import { buildPackageCards } from '../../catalog/view.ts';
 import type { PackageCard } from '../../catalog/view.ts';
 import { isListable } from '../../catalog/offers.ts';
 import { foldText } from '../../catalog/normalize.ts';
-import { climateStations } from './climate-stations.ts';
-import climateData from './climate.generated.json' with { type: 'json' };
 import mapData from './maps.generated.json' with { type: 'json' };
 import { countries, countryHref, holidayTypeLabels } from './countries.ts';
 import type { Country } from './countries.ts';
@@ -18,16 +16,9 @@ import type { DailyPick } from './daily.ts';
 export const monthNames = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 export const monthShort = ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-type ClimateMonth = { tmax: number; tmin: number; precip: number; rainyDays: number; sea?: number };
-type ClimateFile = {
-  meta: { generatedAt: string; air: { source: string; period: string; license: string }; sea: { source: string; period: string; license: string } };
-  stations: Record<string, { elevation: number; months: ClimateMonth[] }>;
-};
-const climate = climateData as ClimateFile;
 type MapFile = { meta: { source: string; license: string; url: string }; maps: Record<string, { width: number; height: number; land: string; neighbors: string }> };
 const maps = mapData as MapFile;
 
-export const climateMeta = climate.meta;
 export const mapMeta = maps.meta;
 
 /** Ofertele unui pachet aparțin unei țări dacă cel puțin o destinație a pachetului este în acea țară. */
@@ -47,7 +38,6 @@ export type CountryCard = {
 export type CountryPage = CountryCard & {
   description: string[];
   highlights: (Country['highlights'][number] & { n: number; x: number; y: number })[];
-  climate: { id: string; name: string; elevation: number; hasSea: boolean; months: (ClimateMonth & { month: string; short: string })[] }[];
   bestTime: Country['bestTime'] & { calendar: { short: string; name: string; level: 'best' | 'good' | 'other' }[]; adviceLabels: string[] };
   map: { width: number; height: number; land: string; neighbors: string };
   packages: PackageCard[];
@@ -90,15 +80,6 @@ export function buildCountryPage(catalog: Catalog, slug: string, now: Date): Cou
     highlights: c.highlights.map((h, i) => {
       const [x, y] = project(h.lon, h.lat);
       return { ...h, n: i + 1, x: Math.round(x), y: Math.round(y) };
-    }),
-    climate: c.climate.map(id => {
-      const station = climateStations.find(s => s.id === id);
-      const data = climate.stations[id];
-      if (!station || !data) throw new Error(`Lipsesc datele de vreme pentru ${id}`);
-      return {
-        id, name: station.name, elevation: data.elevation, hasSea: Boolean(station.sea),
-        months: data.months.map((m, i) => ({ ...m, month: monthNames[i], short: monthShort[i] })),
-      };
     }),
     bestTime: {
       ...c.bestTime,

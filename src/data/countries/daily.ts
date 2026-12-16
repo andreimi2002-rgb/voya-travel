@@ -1,6 +1,6 @@
 /**
  * „Destinația zilei” (0.2.5): alegerea zilnică, folosită atât la build, cât și în browser.
- * Fără dependențe: scriptul din pagină nu încarcă catalogul, hărțile sau datele de vreme.
+ * Fără dependențe: scriptul din pagină nu încarcă catalogul sau hărțile.
  */
 export type DailyPick = {
   id: string;

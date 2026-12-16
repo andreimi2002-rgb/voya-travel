@@ -1,18 +1,16 @@
 ---
 /**
- * Pagina unei țări (0.2.5): descriere, „Ce poți vedea” cu hartă, „Când e cel mai bine să mergi”, vremea pe luni
- * și ofertele din catalog. Textele sunt scrise de VOYA; sursele și perioada datelor de vreme sunt afișate.
+ * Pagina unei țări (0.2.5): descriere, „Ce poți vedea” cu hartă, „Când e cel mai bine să mergi”
+ * și ofertele din catalog. Textele sunt scrise de VOYA; sursele sunt afișate.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PackageCard from '../../components/catalog/PackageCard.astro';
-import ClimateChart from '../../components/destinations/ClimateChart.astro';
 import CountryMap from '../../components/destinations/CountryMap.astro';
 import { Icon } from '../../components/brand/Icon.tsx';
 import { getCatalog } from '../../lib/catalog-build.ts';
 import { countries } from '../../data/countries/countries.ts';
-import { buildCountryPage, climateMeta } from '../../data/countries/view.ts';
+import { buildCountryPage } from '../../data/countries/view.ts';
 import { plural } from '../../lib/format.ts';
-import { formatDateRo } from '../../lib/dates.ts';
 
 export function getStaticPaths() {
   return countries.map(c => ({ params: { slug: c.slug } }));
@@ -24,7 +22,7 @@ if (!page) throw new Error(`Destinație inexistentă: ${slug}`);
 const cover = page.image;
 const levelText = { best: 'recomandat', good: 'bun', other: 'mai puțin potrivit' } as const;
 ---
-<BaseLayout title={page.name} description={`${page.name}: ce poți vedea, vremea pe luni și când e cel mai bine să mergi. VOYA Travel — în dezvoltare.`}>
+<BaseLayout title={page.name} description={`${page.name}: ce poți vedea și când e cel mai bine să mergi. VOYA Travel — în dezvoltare.`}>
   <section class="offer-hero">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Navigare">
@@ -115,23 +113,6 @@ const levelText = { best: 'recomandat', good: 'bun', other: 'mai puțin potrivit
     </div>
   </section>
 
-  <section class="section" aria-labelledby="vremea">
-    <div class="shell">
-      <p class="eyebrow">Clima</p>
-      <h2 id="vremea">Vremea pe luni</h2>
-      <p class="muted country-climate__intro">
-        Medii lunare pentru {page.climate.map(s => s.name).join(' și ')}. Sunt valori orientative: vremea dintr-un an anume poate fi diferită.
-      </p>
-      <div class="country-climate">
-        {page.climate.map(s => <ClimateChart station={s} />)}
-      </div>
-      <p class="muted country-climate__source">
-        Aer: {climateMeta.air.source}, media {climateMeta.air.period}. Apa: {climateMeta.sea.source}, media {climateMeta.sea.period}.
-        Licență: {climateMeta.air.license}. Calculat pe {formatDateRo(climateMeta.generatedAt)}.
-      </p>
-    </div>
-  </section>
-
   <section class="section hotel-offers" id="oferte" aria-labelledby="oferte-titlu">
     <div class="shell">
       <h2 id="oferte-titlu">Oferte în {page.name}</h2>
@@ -153,24 +134,3 @@ const levelText = { best: 'recomandat', good: 'bun', other: 'mai puțin potrivit
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Valorile lunii peste care se află cursorul sau focusul, afișate sub grafice.
-  document.querySelectorAll<HTMLElement>('[data-climate]').forEach(fig => {
-    const out = fig.querySelector<HTMLElement>('[data-climate-tip]');
-    const cols = [...fig.querySelectorAll<SVGGElement>('.climate__col')];
-    if (!out) return;
-    const initial = out.textContent;
-    const show = (i: number | null) => {
-      cols.forEach((c, j) => c.classList.toggle('is-active', i !== null && j % 12 === i));
-      out.textContent = i === null ? initial : cols[i].dataset.tip ?? initial;
-    };
-    cols.forEach((c, j) => {
-      const i = j % 12;
-      c.addEventListener('pointerenter', () => show(i));
-      c.addEventListener('focus', () => show(i));
-      c.addEventListener('click', () => show(i));
-    });
-    fig.addEventListener('pointerleave', () => show(null));
-  });
-</script>

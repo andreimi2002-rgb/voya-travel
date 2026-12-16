@@ -28,7 +28,7 @@ npm.cmd run preview    # servește dist/ local (http://localhost:4321)
 
 ## Ce conține 0.2.5
 
-- Pagini de destinație `/destinatii/[țară]/` pentru cele 14 țări din catalog: descriere, „Ce poți vedea” cu hartă, „Când e cel mai bine să mergi”, vremea pe luni și ofertele ([docs/DESTINATIONS.md](docs/DESTINATIONS.md)).
+- Pagini de destinație `/destinatii/[țară]/` pentru cele 14 țări din catalog: descriere, „Ce poți vedea” cu hartă, „Când e cel mai bine să mergi” și ofertele ([docs/DESTINATIONS.md](docs/DESTINATIONS.md)).
 - „Destinația zilei” pe homepage, în locul ilustrației din hero: o fotografie reală cu licență liberă, schimbată zilnic în browser, fără build zilnic.
 - Ofertele expirate din Mamaia și Sinaia, înlocuite cu oferte noi observate pe 16.12.2026.
 

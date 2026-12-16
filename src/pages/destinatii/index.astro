@@ -10,13 +10,13 @@ import { plural } from '../../lib/format.ts';
 const cards = buildCountryCards(getCatalog().catalog, new Date())
   .sort((a, b) => b.offerCount - a.offerCount || a.name.localeCompare(b.name, 'ro'));
 ---
-<BaseLayout title="Destinații" description="Destinațiile VOYA Travel: ce poți vedea, vremea pe luni și când e cel mai bine să mergi.">
+<BaseLayout title="Destinații" description="Destinațiile VOYA Travel: ce poți vedea și când e cel mai bine să mergi.">
   <section class="catalog-hero">
     <div class="shell">
       <p class="eyebrow">Destinații</p>
       <h1>Unde <em>pleci</em>?</h1>
       <p class="catalog-hero__lead">
-        Pentru fiecare țară: ce poți vedea, vremea pe luni și când e cel mai bine să mergi, plus ofertele din catalog.
+        Pentru fiecare țară: ce poți vedea și când e cel mai bine să mergi, plus ofertele din catalog.
       </p>
     </div>
   </section>

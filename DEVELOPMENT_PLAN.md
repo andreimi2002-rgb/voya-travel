@@ -60,14 +60,14 @@ Pagini de hotel cu URL propriu, galerie autorizată, facilități și ofertele a
 
 **Realizat:** câte o pagină pentru fiecare dintre cele 14 țări din catalog și „Destinația zilei” pe homepage. Detalii și pașii pentru o țară nouă: [docs/DESTINATIONS.md](docs/DESTINATIONS.md). În aceeași etapă, ofertele expirate din Mamaia și Sinaia au fost înlocuite cu oferte noi observate pe 16.12.2026.
 
-**De reconfirmat înainte de lansare:** condițiile de utilizare a datelor de vreme calculate prin API-ul gratuit Open-Meteo, care este destinat uzului necomercial (vezi documentul de mai sus).
+**Schimbare (decizia proprietarului, 16.12.2026):** secțiunea „Vremea pe luni” a fost scoasă complet; pe pagini rămâne doar „Când e cel mai bine să mergi”. Odată cu ea a dispărut și nevoia de a reconfirma licența datelor Open-Meteo.
 
 Specificația inițială:
 
 **Pagini de destinație.** Pentru început, câte o pagină pentru fiecare țară, de exemplu `/destinatii/grecia/`. Mai târziu se pot adăuga și regiuni sau orașe. Fiecare pagină are:
 - o scurtă descriere a destinației;
 - „Ce poți vedea”: principalele obiective și experiențe;
-- vremea pe luni: medii lunare de temperatură (minimă și maximă), precipitații și, unde există, temperatura apei;
+- ~~vremea pe luni~~ (scoasă pe 16.12.2026);
 - secțiunea **„Când e cel mai bine să mergi”**: recomandarea pe sezoane, explicată pe baza vremii, a aglomerației și a tipului de vacanță (plajă, circuit, city break);
 - o hartă cu destinația și locurile principale;
 - ofertele disponibile pe acea destinație, cu link către lista filtrată (folosește căutarea din 0.2.3).
