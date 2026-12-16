@@ -100,8 +100,29 @@ Variantele 2 și 3 cer aprobarea explicită a proprietarului pentru serviciul pl
 Decizie: bază de date online Supabase (plan gratuit, Frankfurt), conturi pentru echipă cu roluri, cererile de pe site salvate în baza de date (decizia proprietarului: da). Nu se stochează pașapoarte sau date de plată. Detalii: [docs/ADMIN.md](docs/ADMIN.md).
 
 - **0.3.0 (realizat):** conturi și roluri (administrator, agent), panoul `/admin/` cu cererile (status, responsabil, notițe, istoric) și echipa; fereastra „Contact” salvează cererea (telefon + acord) în baza de date; reguli RLS, limită de cereri pe oră, istoric automat (audit), păstrare 12 luni.
-- **0.3.1 (următorul pas):** administrarea ofertelor din panou: pachete, hoteluri, plecări, publicare / retragere. Site-ul citește la build ofertele publicate. Aceleași reguli: datele demo nu ajung în producție.
-- **0.3.2:** backup programat, curățarea automată după 12 luni (pg_cron), CAPTCHA pe formular și SMTP propriu pentru e-mailurile de cont, înainte de orice lansare publică.
+### Traseul spre prima vânzare (decizia proprietarului, 16.12.2026)
+
+Proprietarul vrea partea tehnică cât mai completă înainte de înființarea firmei și de începerea vânzărilor. Fluxul de lucru preia modelul cunoscut de la Paralela 45:
+- **Eurosite** (sistemul de rezervări): datele de bază ale clientului, rezervarea, documentele de călătorie;
+- **Q / Acqua** (back-office): datele complete ale clientului, contractul, factura.
+
+La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. Rolul Q îl are panoul `/admin/`. Alternativa este un back-office cumpărat, după o ofertă de preț.
+
+**Minimul pentru prima vânzare:**
+- **0.3.1:** administrarea ofertelor din panou (pachete, hoteluri, plecări, publicare / retragere); site-ul citește ofertele publicate.
+- **0.3.2:** dosarul de rezervare. Pornește dintr-o cerere sau dintr-o ofertă. Conține:
+  - datele turiștilor (setul exact se decide de proprietar);
+  - furnizorul și codul rezervării la tour-operator;
+  - prețul de vânzare, comisionul, avansul și restul de plată, statusurile.
+- **0.3.3:** documentele, adică:
+  - contractul cu turistul și formularul de informare standard (OG 2/2018), generate PDF din dosar;
+  - încărcarea documentelor de la tour-operator (bilet, voucher, informații utile);
+  - trimiterea lor clientului pe e-mail.
+- **0.3.4:** plăți și facturare: plata prin link (procesatorul se alege), factura prin API-ul unui program de facturare cu e-Factura, evidența încasărilor.
+- **0.3.5:** pagini legale (termeni, confidențialitate, cookies cu consimțământ, ANPC / SOL, datele firmei și licența), e-mailuri automate către client.
+- **0.3.6:** pregătirea producției: proiect Supabase de producție, SMTP propriu, CAPTCHA, backup automat, curățare după 12 luni, monitorizare, SEO de lansare. Publicarea rămâne numai cu aprobarea proprietarului.
+
+**Creștere (după primele vânzări):** importul automat din feed-urile furnizorilor (adaptoare), căutarea live prin API-urile furnizorilor, CRM, plata online direct pe site, contact center de tip Daktela (opțional, plătit).
 
 ## 0.4.0 — Offer Studio
 Oferte personalizate din date autorizate, comparații, export și linkuri cu acces controlat. Verificare a prețului și disponibilității înainte de confirmare.
