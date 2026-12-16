@@ -1,0 +1,175 @@
+---
+/**
+ * Pagina unei oferte. „Rezervă” deschide un ecran informativ: în prototip nu se fac rezervări
+ * și nu se colectează date personale (AGENTS.md). Ofertele observate în piață trimit către sursă.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Icon } from '../../components/brand/Icon.tsx';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildPackageDetail } from '../../catalog/view.ts';
+
+export function getStaticPaths() {
+  return getCatalog().catalog.packages.map(p => ({ params: { id: p.id } }));
+}
+
+const { id } = Astro.params;
+const detail = buildPackageDetail(getCatalog().catalog, id!, new Date());
+if (!detail) throw new Error(`Pachet inexistent: ${id}`);
+const observed = detail.observation;
+const credit = detail.image?.credit;
+const stars = detail.hotel?.stars ? '★'.repeat(detail.hotel.stars) : '';
+---
+<BaseLayout title={detail.title} description={`${detail.title} — ${detail.place}. Prototip VOYA Travel.`}>
+  <section class="offer-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Navigare">
+        <a href="/pachete/">Pachete</a> <span aria-hidden="true">/</span> <span aria-current="page">{detail.title}</span>
+      </nav>
+
+      <div class="offer-hero__grid">
+        <figure class="offer-hero__media">
+          {detail.image && <img src={detail.image.url} alt={detail.image.alt} width={detail.image.width} height={detail.image.height} />}
+          {credit && (
+            <figcaption>
+              Foto destinație: {credit.author} ·{' '}
+              {credit.licenseUrl ? <a href={credit.licenseUrl} rel="noopener license" target="_blank">{credit.license}</a> : credit.license}
+              {' '}· <a href={credit.sourceUrl} rel="noopener" target="_blank">{credit.source}</a>
+            </figcaption>
+          )}
+        </figure>
+
+        <div class="offer-hero__info">
+          <p class="eyebrow">{detail.place}</p>
+          <h1>{detail.title}</h1>
+          {detail.destinations.length > 1 && <p class="offer-hero__route">{detail.destinations.join(' → ')}</p>}
+          {detail.hotel ? (
+            <p class="offer-hero__hotel">
+              <a class="package-card__hotel-link" href={detail.hotel.href}>{detail.hotel.name}</a> {stars && <span class="stars" aria-label={`${detail.hotel.stars} stele`}>{stars}</span>}
+              {detail.hotel.area && <span class="package-card__area">· {detail.hotel.area}</span>}
+            </p>
+          ) : detail.accommodation && <p class="offer-hero__hotel">{detail.accommodation}</p>}
+          <ul class="package-card__facts">
+            <li><Icon name="calendar" size={16} /> {detail.nights}</li>
+            <li><Icon name={detail.transport === 'Fără transport' ? 'mountain' : 'route'} size={16} /> {detail.transport}</li>
+            <li><Icon name="sun" size={16} /> {detail.mealPlan}</li>
+          </ul>
+
+          {observed ? (
+            <aside class="source-note" role="note" aria-label="Sursa ofertei">
+              <span class="demo-badge demo-badge--observed">Ofertă observată în piață</span>
+              <p>
+                Văzută la <strong>{observed.seller}</strong> pe {observed.observedOn}. VOYA nu comercializează încă această ofertă:
+                o afișăm ca reper de piață, cât timp pregătim colaborările cu tour-operatorii. Prețul și locurile se pot schimba oricând.
+              </p>
+              <a href={observed.url} rel="noopener nofollow" target="_blank">Vezi oferta la sursă<span class="visually-hidden"> (se deschide într-o filă nouă)</span> ↗</a>
+              {observed.stale && <p class="source-note__stale">Observația are peste 7 zile — prețul trebuie reverificat.</p>}
+            </aside>
+          ) : (
+            <aside class="source-note" role="note"><span class="demo-badge">Date de test</span><p>Prețurile și plecările sunt date de test.</p></aside>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offer-body">
+    <div class="shell offer-body__grid">
+      <div>
+        <h2 id="plecari">Plecare și preț</h2>
+        <ul class="departure-list" aria-labelledby="plecari">
+          {detail.offers.map(o => (
+            <li class="departure">
+              <div class="departure__when">
+                <strong>{o.departure} – {o.return}</strong>
+                <span>{o.departureCity ? `Plecare din ${o.departureCity}` : 'Fără transport inclus'}</span>
+              </div>
+              <div class="departure__price">
+                {o.price.isFrom && <span>de la</span>} <strong>{o.price.label}</strong> <span>{o.price.basis}</span>
+              </div>
+              <span class="package-card__state">{o.state}</span>
+              <button type="button" class="button departure__book" disabled={!o.bookable}
+                data-book
+                data-title={detail.title}
+                data-when={`${o.departure} – ${o.return}${o.departureCity ? `, din ${o.departureCity}` : ''}`}
+                data-price={`${o.price.isFrom ? 'de la ' : ''}${o.price.label} ${o.price.basis}`}
+                data-seller={observed?.seller ?? ''}
+                data-url={observed?.url ?? ''}>
+                {o.bookable ? 'Rezervă' : 'Indisponibilă'}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {detail.offers.some(o => o.notes.length) && (
+          <div class="offer-notes">
+            <h3>De reținut</h3>
+            <ul>{detail.offers.flatMap(o => o.notes).map(n => <li>{n}</li>)}</ul>
+          </div>
+        )}
+
+        <div class="offer-services">
+          <div>
+            <h3>Include</h3>
+            <ul class="check-list">{detail.inclusions.map(i => <li>{i}</li>)}</ul>
+          </div>
+          <div>
+            <h3>Nu include</h3>
+            {detail.exclusions.length
+              ? <ul class="dash-list">{detail.exclusions.map(i => <li>{i}</li>)}</ul>
+              : <p class="muted">Sursa nu precizează serviciile neincluse.</p>}
+          </div>
+        </div>
+      </div>
+
+      <aside class="offer-side">
+        <h2>Despre destinație</h2>
+        {detail.descriptions.map(d => <p><strong>{d.name}.</strong> {d.text}</p>)}
+        {detail.conditions && <p class="muted offer-side__conditions">{detail.conditions}</p>}
+        <a class="button button--ghost" href="/pachete/">Înapoi la pachete</a>
+      </aside>
+    </div>
+  </section>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <form method="dialog" class="booking-dialog__inner">
+      <p class="eyebrow">Rezervare</p>
+      <h2 id="booking-title">Rezervările nu sunt încă active</h2>
+      <dl class="booking-dialog__summary">
+        <dt>Pachet</dt><dd data-field="title"></dd>
+        <dt>Perioada</dt><dd data-field="when"></dd>
+        <dt>Preț</dt><dd data-field="price"></dd>
+      </dl>
+      <p>
+        VOYA Travel este în curs de înființare și nu are încă contracte cu tour-operatorii, așa că nu putem prelua
+        rezervări. Nu am trimis și nu am salvat nicio informație despre tine.
+      </p>
+      <p data-when-seller hidden>Oferta a fost văzută la <strong data-field="seller"></strong>; o poți consulta direct la sursă.</p>
+      <div class="booking-dialog__actions">
+        <button class="button" value="close" autofocus>Am înțeles</button>
+        <a class="button button--ghost" data-field-href="url" rel="noopener nofollow" target="_blank" hidden>Vezi oferta la sursă ↗</a>
+      </div>
+    </form>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#booking-dialog');
+  document.querySelectorAll<HTMLButtonElement>('[data-book]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!dialog) return;
+      const data = button.dataset;
+      for (const key of ['title', 'when', 'price', 'seller'] as const) {
+        const el = dialog.querySelector<HTMLElement>(`[data-field="${key}"]`);
+        if (el) el.textContent = data[key] ?? '';
+      }
+      const link = dialog.querySelector<HTMLAnchorElement>('[data-field-href="url"]');
+      const sellerLine = dialog.querySelector<HTMLElement>('[data-when-seller]');
+      const hasSource = Boolean(data.url);
+      if (link) { link.hidden = !hasSource; if (hasSource) link.href = data.url!; }
+      if (sellerLine) sellerLine.hidden = !hasSource;
+      dialog.showModal();
+    });
+  });
+  // Închidere la clic pe fundal.
+  dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+</script>

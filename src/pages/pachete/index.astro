@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageCard from '../../components/catalog/PackageCard.astro';
+import DemoNotice from '../../components/catalog/DemoNotice.astro';
+import { getCatalog } from '../../lib/catalog-build.ts';
+import { buildPackageCards, packageGroups } from '../../catalog/view.ts';
+import { countDemo } from '../../catalog/environment.ts';
+import { budgetSteps, buildSearchIndex, durationBuckets, mealLabels, sortOptions, transportFilterLabels } from '../../catalog/search.ts';
+import { exchange } from '../../config/exchange.ts';
+
+const { catalog } = getCatalog();
+const cards = buildPackageCards(catalog, new Date());
+const index = buildSearchIndex(catalog);
+const hasDemo = countDemo(catalog) > 0;
+const counts = Object.fromEntries(packageGroups.map(g => [g.id, cards.filter(c => c.group === g.id).length]));
+const order = (id: string) => index.findIndex(e => e.packageId === id);
+const sorted = [...cards].sort((a, b) => packageGroups.findIndex(g => g.id === a.group) - packageGroups.findIndex(g => g.id === b.group) || order(a.id) - order(b.id));
+const places = [...new Set(catalog.destinations.flatMap(d => [d.country, d.name]))].sort((a, b) => a.localeCompare(b, 'ro'));
+const cities = [...new Set(catalog.offers.map(o => o.departureCity).filter((c): c is string => Boolean(c)))].sort((a, b) => a.localeCompare(b, 'ro'));
+// „<” codificat, ca JSON-ul să nu poată închide eticheta <script>
+const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
+const rate = exchange.eurRon.toLocaleString('ro-RO', { maximumFractionDigits: 4 });
+---
+<BaseLayout title="Pachete turistice" description="Catalogul de pachete VOYA Travel — în dezvoltare.">
+  <section class="catalog-hero catalog-hero--search">
+    <div class="shell">
+      <p class="eyebrow">Pachete turistice</p>
+      <h1>Catalogul <em>VOYA</em></h1>
+      <p class="catalog-hero__lead">
+        Sejururi charter, circuite, city break-uri și cazări. Filtrează după destinație, perioadă, durată și buget,
+        apoi alege o ofertă pentru detalii, servicii incluse și sursă.
+      </p>
+      {hasDemo && <DemoNotice />}
+    </div>
+  </section>
+
+  {cards.length === 0 ? (
+    <section class="section">
+      <div class="shell catalog-empty">
+        <h2>Catalogul va fi disponibil în curând.</h2>
+        <p>Pachetele vor fi publicate după încheierea contractelor cu tour-operatorii parteneri.</p>
+        <a class="button" href="/#configurator">Configurează vacanța</a>
+      </div>
+    </section>
+  ) : (
+    <section class="section catalog-search" id="rezultate" aria-label="Căutare în catalog">
+      <div class="shell catalog-search__grid">
+        <form class="search-form" id="search-form" method="get" action="/pachete/#rezultate" role="search" aria-label="Filtre">
+          <details class="search-form__panel" open>
+            <summary class="search-form__toggle">
+              <span>Filtre</span> <span class="search-form__badge" data-filter-count hidden></span>
+            </summary>
+            <div class="search-form__body">
+              <div class="search-field">
+                <label for="f-q">Destinație</label>
+                <input id="f-q" name="q" type="search" list="f-places" maxlength="80" placeholder="Țară, oraș, stațiune sau hotel" autocomplete="off" />
+                <datalist id="f-places">{places.map(p => <option value={p} />)}</datalist>
+              </div>
+
+              <fieldset class="search-field">
+                <legend>Tipul vacanței</legend>
+                <div class="search-chips">
+                  {packageGroups.filter(g => counts[g.id]).map(g => (
+                    <label class="search-chip">
+                      <input type="checkbox" name="tip" value={g.id} />
+                      <span>{g.label} <small data-group-count={g.id}>{counts[g.id]}</small></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset class="search-field">
+                <legend>Plecare între</legend>
+                <div class="search-field__pair">
+                  <label class="visually-hidden" for="f-from">De la data</label>
+                  <input id="f-from" name="de-la" type="date" />
+                  <span aria-hidden="true">–</span>
+                  <label class="visually-hidden" for="f-to">Până la data</label>
+                  <input id="f-to" name="pana-la" type="date" />
+                </div>
+              </fieldset>
+
+              <div class="search-field">
+                <label for="f-nights">Durata</label>
+                <select id="f-nights" name="nopti">
+                  <option value="">Oricâte nopți</option>
+                  {durationBuckets.map(b => <option value={b.value}>{b.label}</option>)}
+                </select>
+              </div>
+
+              <div class="search-field">
+                <label for="f-budget">Buget de persoană</label>
+                <select id="f-budget" name="buget" aria-describedby="f-budget-hint">
+                  <option value="">Oricât</option>
+                  {budgetSteps.map(v => <option value={v}>până la {v.toLocaleString('ro-RO')} €</option>)}
+                </select>
+                <p class="search-field__hint" id="f-budget-hint">Prețurile în lei sunt convertite la cursul BNR din {exchange.date.split('-').reverse().join('.')} (1 € = {rate} lei), doar pentru comparație.</p>
+              </div>
+
+              <div class="search-field">
+                <label for="f-meal">Regim de masă</label>
+                <select id="f-meal" name="masa">
+                  <option value="">Indiferent</option>
+                  {Object.entries(mealLabels).map(([v, l]) => <option value={v}>{l} sau mai mult</option>)}
+                </select>
+              </div>
+
+              <div class="search-field">
+                <label for="f-stars">Categoria hotelului</label>
+                <select id="f-stars" name="stele">
+                  <option value="">Indiferent</option>
+                  <option value="3">Minimum 3 stele</option>
+                  <option value="4">Minimum 4 stele</option>
+                  <option value="5">5 stele</option>
+                </select>
+              </div>
+
+              <div class="search-field">
+                <label for="f-transport">Transport</label>
+                <select id="f-transport" name="transport">
+                  <option value="">Indiferent</option>
+                  {Object.entries(transportFilterLabels).map(([v, l]) => <option value={v}>{l}</option>)}
+                </select>
+              </div>
+
+              <div class="search-field">
+                <label for="f-city">Oraș de plecare</label>
+                <select id="f-city" name="plecare">
+                  <option value="">Oricare</option>
+                  {cities.map(c => <option value={c}>{c}</option>)}
+                </select>
+              </div>
+
+              <div class="search-form__actions">
+                <button class="button" type="submit">Caută</button>
+                <a class="button button--ghost" href="/pachete/#rezultate" data-reset>Resetează</a>
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div class="search-results">
+          <div class="search-results__head">
+            <p class="search-results__count" aria-live="polite" data-result-count>{cards.length} oferte</p>
+            <div class="search-field search-field--inline">
+              <label for="f-sort">Sortare</label>
+              <select id="f-sort" name="sortare" form="search-form" data-sort>
+                {sortOptions.map(s => <option value={s.value}>{s.label}</option>)}
+              </select>
+            </div>
+          </div>
+          <ul class="search-active" data-active-filters aria-label="Filtre active" hidden></ul>
+          <p class="search-notice" data-category-notice hidden></p>
+
+          <div class="search-empty" data-empty hidden>
+            <h2>Nicio ofertă pentru aceste criterii.</h2>
+            <p data-empty-hint>Încearcă să renunți la unul dintre filtre:</p>
+            <ul class="search-empty__list" data-relax></ul>
+            <a class="button button--ghost" href="/pachete/#rezultate" data-reset>Vezi toate ofertele</a>
+          </div>
+
+          <div class="package-grid package-grid--search" data-results>
+            {sorted.map((card, i) => <PackageCard card={card} eager={i < 3} />)}
+          </div>
+          <div class="search-more" data-more hidden>
+            <button class="button button--ghost" type="button" data-more-button>Arată mai multe</button>
+          </div>
+          <p class="search-results__expired" data-expired hidden></p>
+        </div>
+      </div>
+      <script type="application/json" id="search-index" set:html={indexJson}></script>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  import { initCatalogSearch } from '../../scripts/catalog-search.ts';
+  initCatalogSearch();
+</script>

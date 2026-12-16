@@ -1,0 +1,23 @@
+---
+import type { HotelCard } from '../../catalog/view.ts';
+import { plural } from '../../lib/format.ts';
+
+type Props = { hotel: HotelCard };
+const { hotel } = Astro.props;
+const stars = hotel.stars ? '★'.repeat(hotel.stars) : '';
+---
+<article class="hotel-card" aria-labelledby={`hotel-${hotel.id}`}>
+  <figure class="hotel-card__media">
+    {hotel.image
+      ? <img src={hotel.image.url} alt={hotel.imageIsDestination ? `${hotel.destination} (fotografie a destinației)` : hotel.image.alt} width={hotel.image.width} height={hotel.image.height} loading="lazy" decoding="async" />
+      : <div class="package-card__placeholder" aria-hidden="true"></div>}
+  </figure>
+  <div class="hotel-card__body">
+    <p class="package-card__place">{hotel.area ? `${hotel.area}, ` : ''}{hotel.destination}</p>
+    <h3 id={`hotel-${hotel.id}`}><a class="package-card__link" href={hotel.href}>{hotel.name}</a></h3>
+    {stars && <p class="stars" aria-label={`${hotel.stars} stele`}>{stars}</p>}
+    <p class="hotel-card__offers">
+      {hotel.activeCount > 0 ? plural(hotel.activeCount, 'ofertă disponibilă', 'oferte disponibile') : 'Nicio ofertă disponibilă acum'}
+    </p>
+  </div>
+</article>
