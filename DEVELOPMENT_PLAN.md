@@ -123,6 +123,10 @@ La VOYA, rolul Eurosite îl au portalurile B2B sau API-urile tour-operatorilor. 
 - **0.3.4:** plăți și facturare: plata prin link (procesatorul se alege), factura prin API-ul unui program de facturare cu e-Factura, evidența încasărilor.
 - **0.3.5:** pagini legale (termeni, confidențialitate, cookies cu consimțământ, ANPC / SOL, datele firmei și licența), e-mailuri automate către client.
 - **0.3.6:** pregătirea producției: proiect Supabase de producție, SMTP propriu, CAPTCHA, backup automat, curățare după 12 luni, monitorizare, SEO de lansare. Publicarea rămâne numai cu aprobarea proprietarului.
+  - **Adăugat la 0.3.6 (decizia proprietarului, 16.12.2026):** afișarea live a ofertelor pe `/pachete/` (fără build la fiecare modificare din panou); analytics (Google Analytics / Search Console) și pixelii de reclame Google / Meta, numai după consimțământul pentru cookies din 0.3.5.
+  - **Găzduirea:** rămânem pe Netlify; la 0.3.6 reevaluăm după volumul de build-uri (alternativa: Cloudflare Pages). Orice plan plătit se decide de proprietar.
+
+**În paralel, la proprietar:** Google Business Profile (în lucru), domeniul și e-mailul pe domeniu, licența de turism și asigurarea de insolvență, contractele cu tour-operatorii, procesatorul de plăți și programul de facturare (oferte de preț), modelul de contract.
 
 **Creștere (după primele vânzări):** importul automat din feed-urile furnizorilor (adaptoare), căutarea live prin API-urile furnizorilor, CRM, plata online direct pe site, contact center de tip Daktela (opțional, plătit).
 
